@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: gdg unn
 description: the campus gdg website for events, community updates, and motion-led storytelling.
 logo: logo.png

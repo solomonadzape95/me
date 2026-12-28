@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: trivia-arena
 description: a lightweight multiplayer trivia game built to explore real-time game state.
 logo: logo.svg

@@ -9,7 +9,7 @@ import { SocialLinks } from "@/components/social-links";
 import { getAllProjects } from "@/lib/projects";
 
 // Hand-curated — all three have real logo files in their content folders.
-const SELECTED_SLUGS = ["offhrs", "kai", "crypt"];
+const SELECTED_SLUGS = ["offhrs", "call-bs", "gauntlet-base"];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -37,7 +37,7 @@ export default async function HomePage() {
         </header>
 
         <Section
-          label="side projects"
+          label="selected work"
           action={
           <Link
             href="/projects"

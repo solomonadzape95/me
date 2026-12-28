@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: lisk-dashboard
 description: an analytics dashboard for lzar and lusd activity on the lisk chain.
 thumbnail: Screenshot_From_2025-10-03_15-20-09.png

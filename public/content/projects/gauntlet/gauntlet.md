@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: gauntlet — football
 description: the original Sui football survival pool, preserved as Gauntlet’s first onchain game.
 thumbnail: thumb.webp

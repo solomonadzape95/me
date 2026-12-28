@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: echo
 description: a real-time chat app with a bun-powered react client and a separate server.
 logo: logo.png

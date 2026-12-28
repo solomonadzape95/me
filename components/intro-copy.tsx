@@ -10,8 +10,9 @@ export const IntroCopy = () => {
         they want to keep using it.
       </p>
       <p>
-        lately, i&apos;ve been working across ai, desktop apps, and financial
-        systems, mostly with typescript.
+        lately, i&apos;ve been working across real-time markets, onchain
+        products, games, and local-first tools — mostly with typescript,
+        next.js, and rust.
       </p>
     </div>
   );

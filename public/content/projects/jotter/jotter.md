@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: jotter
 description: a tool that turns recorded lessons into editable notes and assessments.
 thumbnail: Screenshot_From_2025-10-03_14-28-55.png

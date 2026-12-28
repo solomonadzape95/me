@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: rizzlr
 description: a voice-first dating game with an ai host and optional solana stakes for player challenges.
 logo: logo.svg

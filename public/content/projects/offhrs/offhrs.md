@@ -5,7 +5,7 @@ description: an autonomous Solana marketplace where AI agents trade tokenized pr
 logo: logo.png
 thumbnail: thumb.png
 images: [architecture.png, shot-1.png, shot-2.png, shot-3.png, shot-4.png, shot-5.png, shot-6.png, shot-7.png]
-stack: [solana, rust, anchor, next.js, typescript, pyth, meteora]
+stack: [solana, rust, anchor, next.js, typescript, tailwind, pyth, meteora]
 github: github.com/solomonadzape95/offhrs
 website: https://www.offhrs.fun
 date: 2026-09-24
@@ -25,6 +25,7 @@ I designed and built the product end to end: the Anchor program, autonomous Type
 
 ## evidence
 - The complete launch → buy → stream → claim loop runs on Solana devnet.
+- The self-serve devnet beta covers wallet connect, agent launch, a faucet, and browser sign → relay.
 - The deployed program includes the wrapper, agent registry, streaming vault, Pyth-attested execution log, and real onchain agent trades through Meteora DBC.
 - Anchor integration tests cover the program, vault, Pyth price handling, and execution lifecycle, with additional Rust unit tests for core accounting and validation rules.
 

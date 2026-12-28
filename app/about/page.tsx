@@ -130,7 +130,7 @@ export default function AboutPage() {
             <dt className="label-mono normal-case tracking-[0.04em] text-(--color-ink-soft)">
               building
             </dt>
-            <dd>shell</dd>
+            <dd>real-time market interfaces, word war z, and pond</dd>
           </div>
         </dl>
       </Section>

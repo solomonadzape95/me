@@ -6,7 +6,7 @@ import { PDFViewer } from "@/components/pdf-viewer";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "View or download Solomon Adzape's software engineering resume, including product experience, technical skills, and selected projects.",
+    "View or download Solomon Adzape's frontend and product engineering resume, focused on real-time market and prediction products, technical skills, and selected projects.",
   alternates: { canonical: "/resume" },
   openGraph: { url: "/resume" },
 };

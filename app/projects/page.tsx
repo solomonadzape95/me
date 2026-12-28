@@ -7,7 +7,7 @@ import { getAllProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected software engineering projects by Solomon Adzape across AI agents, desktop apps, fintech, developer tools, and onchain products.",
+    "Selected software engineering projects by Solomon Adzape across real-time markets, prediction games, AI agents, desktop apps, fintech, developer tools, and onchain products.",
   alternates: { canonical: "/projects" },
   openGraph: { url: "/projects" },
 };

@@ -31,26 +31,38 @@ const matchesType = (project: ProjectListItem, type?: ProjectType) => {
   const stack = project.stack.map((item) => item.toLowerCase());
   const description = project.description.toLowerCase();
   const isDesktop =
-    stack.some((item) => item.includes("tauri") || item.includes("electron")) ||
-    description.includes("desktop");
+    stack.some(
+      (item) =>
+        ["tauri", "electron", "tui", "cli"].some((token) =>
+          item.includes(token),
+        ) ||
+        item === "go" ||
+        item === "golang",
+    ) ||
+    description.includes("desktop") ||
+    description.includes("terminal");
   const isExtension =
     stack.some(
       (item) => item.includes("plasmo") || item.includes("chrome ext"),
     ) || description.includes("extension");
   const isOnchain =
-    stack.some((item) =>
-      [
-        "soroban",
-        "stellar",
-        "solana",
-        "anchor",
-        "sui",
-        "walrus",
-        "wagmi",
-        "viem",
-        "celo",
-        "web3",
-      ].some((token) => item.includes(token)),
+    stack.some(
+      (item) =>
+        [
+          "soroban",
+          "stellar",
+          "solana",
+          "anchor",
+          "sui",
+          "walrus",
+          "wagmi",
+          "viem",
+          "celo",
+          "web3",
+          "chainlink",
+        ].some((token) => item.includes(token)) ||
+        item === "base" ||
+        item === "0x",
     ) || description.includes("onchain");
 
   if (type === "desktop") return isDesktop;

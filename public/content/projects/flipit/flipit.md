@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: flipit
 description: a memory-card game on celo with cusd entry fees, power-ups, and a daily leaderboard payout.
 thumbnail: thumb.png

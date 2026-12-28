@@ -25,7 +25,9 @@ export type ProjectCardData = {
 const PROJECT_COLORS: Record<string, string> = {
   aria: "#575d32",
   blockhive: "#253b59",
+  "call-bs": "#3f4a12",
   crypt: "#24384f",
+  decode: "#252a2c",
   echo: "#6a4038",
   envelope: "#71462f",
   flipit: "#68412f",
@@ -38,8 +40,12 @@ const PROJECT_COLORS: Record<string, string> = {
   lisk: "#4b374f",
   nebula: "#52374f",
   offhrs: "#17364a",
+  pond: "#1e2a30",
   practice: "#4e5832",
   rizzlr: "#28545a",
+  tiles: "#26282a",
+  workbench: "#544126",
+  wwz: "#3b2f6e",
 };
 
 const FALLBACK_COLORS = [
