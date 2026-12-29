@@ -2,17 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Solomon Adzape — Frontend &amp; Product Engineer, Prediction Markets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solomon Adzape — Software Engineer</title>
     <style>
       :root {
         --ink: #1a1a1a;
         --muted: #565656;
-        --link: #1a1a1a;
+        --body: #2a2a2a;
       }
 
       @page {
         size: A4;
-        margin: 12mm 13mm;
+        margin: 13mm 13mm;
       }
 
       * {
@@ -29,20 +30,21 @@
       body {
         font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
         color: var(--ink);
-        font-size: 10.6px;
-        line-height: 1.4;
+        font-size: 10.8px;
+        line-height: 1.43;
         max-width: 840px;
         margin: 0 auto;
       }
 
       a {
-        color: var(--link);
+        color: var(--ink);
+        text-decoration: none;
       }
 
       /* ---------- header ---------- */
       header {
         text-align: center;
-        margin-bottom: 11px;
+        margin-bottom: 13px;
       }
 
       h1 {
@@ -55,9 +57,9 @@
 
       .role {
         color: var(--muted);
-        font-size: 10.4px;
+        font-size: 10px;
         font-weight: 600;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.09em;
         text-transform: uppercase;
         margin-bottom: 7px;
       }
@@ -66,29 +68,37 @@
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 14px;
+        gap: 5px 11px;
         color: var(--muted);
-        font-size: 10.2px;
+        font-size: 9.6px;
       }
+
       .contact a {
         color: var(--muted);
-        text-decoration: none;
       }
+
+      .contact a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
       .contact span {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
+        white-space: nowrap;
       }
+
       .contact svg {
-        width: 12px;
-        height: 12px;
+        width: 11px;
+        height: 11px;
         fill: var(--muted);
         flex-shrink: 0;
       }
 
       /* ---------- sections ---------- */
       section {
-        margin-top: 10px;
+        margin-top: 13px;
       }
 
       h2 {
@@ -101,16 +111,17 @@
         margin-bottom: 7px;
       }
 
-      p.about {
-        color: #2a2a2a;
-        text-align: justify;
+      p.summary {
+        color: var(--body);
       }
 
-      /* experience entry */
-      .entry {
-        margin-bottom: 8px;
+      .entry,
+      .proj {
+        margin-bottom: 9px;
       }
-      .entry:last-child {
+
+      .entry:last-child,
+      .proj:last-child {
         margin-bottom: 0;
       }
 
@@ -120,13 +131,15 @@
         align-items: baseline;
         gap: 12px;
       }
+
       .row .left {
         font-weight: 700;
         font-size: 11.7px;
       }
+
       .row .right {
-        font-weight: 700;
-        font-size: 10.2px;
+        font-weight: 600;
+        font-size: 10px;
         white-space: nowrap;
       }
 
@@ -136,20 +149,22 @@
         gap: 12px;
         font-style: italic;
         color: var(--muted);
-        font-size: 10.2px;
-        margin-bottom: 2px;
+        font-size: 10px;
+        margin: 1px 0 2px;
       }
 
       ul {
         list-style: none;
         margin-top: 1px;
       }
+
       li {
         position: relative;
         padding-left: 12px;
         margin-bottom: 1.5px;
-        color: #2a2a2a;
+        color: var(--body);
       }
+
       li::before {
         content: "";
         position: absolute;
@@ -161,53 +176,78 @@
         background: var(--ink);
       }
 
-      /* projects */
-      .proj {
-        margin-bottom: 7px;
+      code {
+        font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 9.3px;
+        color: var(--ink);
       }
-      .proj:last-child {
-        margin-bottom: 0;
-      }
+
+      /* ---------- projects ---------- */
       .proj-head {
         display: flex;
-        justify-content: space-between;
         align-items: baseline;
-        gap: 12px;
+        gap: 10px;
       }
+
       .proj-head .name {
         font-weight: 700;
         font-size: 11.7px;
+        white-space: nowrap;
       }
-      .proj-head .name a {
-        text-decoration: none;
-      }
+
       .proj-head .stack {
         color: var(--muted);
         font-style: italic;
-        font-size: 9.8px;
+        font-size: 9.6px;
         flex: 1;
+        min-width: 0;
       }
+
       .proj-head .links {
-        font-size: 9.8px;
+        font-size: 9.6px;
         white-space: nowrap;
       }
+
       .proj-head .links a {
         color: var(--muted);
-        text-decoration: none;
       }
+
+      .proj-head .links a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
       .proj-head .links .divider {
         color: var(--muted);
         padding: 0 3px;
       }
-      .proj-desc {
-        color: #2a2a2a;
-        margin: 0.5px 0;
+
+      .proj ul {
+        margin-top: 1.5px;
       }
 
+      /* ---------- open source ---------- */
+      .oss li b {
+        font-weight: 700;
+      }
+
+      /* ---------- education ---------- */
+      .edu .subrow {
+        font-style: normal;
+      }
+
+      /* ---------- skills ---------- */
       .skills-line {
+        color: var(--body);
         margin-bottom: 2.5px;
       }
+
+      .skills-line:last-child {
+        margin-bottom: 0;
+      }
+
       .skills-line b {
+        color: var(--ink);
         font-weight: 700;
       }
     </style>
@@ -215,10 +255,10 @@
   <body>
     <header>
       <h1>Solomon Adzape</h1>
-      <div class="role">Frontend &amp; Product Engineer · Prediction Markets &amp; Real-time Web</div>
+      <div class="role">Software Engineer · TypeScript, Rust, Go</div>
       <div class="contact">
         <span>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M2 4h20v16H2V4zm10 7L3.5 6h17L12 11zm0 2.2L3 7.3V18h18V7.3L12 13.2z"
             />
@@ -226,30 +266,36 @@
           <a href="mailto:adzapesolomon@gmail.com">adzapesolomon@gmail.com</a>
         </span>
         <span>
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
-            />
-          </svg>
-          <a href="https://github.com/solomonadzape95"
-            >github.com/solomonadzape95</a
-          >
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.7 15.7 0 0 0-1.2-3.3A8 8 0 0 1 18.9 8zM12 4c.7 1 1.3 2.3 1.6 4h-3.2c.3-1.7.9-3 1.6-4zM4.3 14a8 8 0 0 1 0-4h3a18.5 18.5 0 0 0 0 4h-3zm.8 2h2.6c.3 1.2.7 2.3 1.2 3.3A8 8 0 0 1 5.1 16zM7.7 8H5.1a8 8 0 0 1 3.8-3.3C8.4 5.7 8 6.8 7.7 8zM12 20c-.7-1-1.3-2.3-1.6-4h3.2c-.3 1.7-.9 3-1.6 4zm2-6h-4a16.5 16.5 0 0 1 0-4h4a16.5 16.5 0 0 1 0 4zm1 5.3c.5-1 .9-2.1 1.2-3.3h2.6a8 8 0 0 1-3.8 3.3zM16.7 14a18.5 18.5 0 0 0 0-4h3a8 8 0 0 1 0 4h-3z"
             />
           </svg>
-          <a href="https://solenoid.me">solenoid.me</a>
+          <a href="https://www.thesolenoid.space">thesolenoid.space</a>
         </span>
         <span>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"
+            />
+          </svg>
+          <a href="https://github.com/solomonadzape95">github.com/solomonadzape95</a>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+            />
+          </svg>
+          <a href="https://x.com/0xsolenoid">x.com/0xsolenoid</a>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm6 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9V9z"
             />
           </svg>
-          <a href="https://linkedin.com/in/solomon-adzape"
+          <a href="https://www.linkedin.com/in/solomon-adzape/"
             >linkedin.com/in/solomon-adzape</a
           >
         </span>
@@ -257,16 +303,147 @@
     </header>
 
     <section>
-      <h2>About</h2>
-      <p class="about">
-        Frontend and product engineer with 4+ years shipping responsive,
-        high-trust web products. I build React, Next.js, and TypeScript
-        interfaces for real-time market and prediction products — live pricing,
-        wallet-signed trades, match and settlement states, and data-dense
-        dashboards. I pair frontend depth with full-stack ownership across APIs,
-        PostgreSQL, and onchain systems, with a bias for clear UX, performance,
-        and maintainable code.
+      <h2>Summary</h2>
+      <p class="summary">
+        Computer Science graduate (First Class Honours) building developer
+        tools, local-first applications, and cross-platform software in
+        TypeScript, Rust, and Go. Focused on clean architecture, automated
+        verification, and open-source engineering.
       </p>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <div class="proj">
+        <div class="proj-head">
+          <span class="name">Pond</span>
+          <span class="stack"
+            >Next.js, TypeScript, WXT, IndexedDB, SQLite, WebAuthn</span
+          >
+          <span class="links">
+            <a href="https://github.com/solomonadzape95/pond">GitHub</a>
+            <span class="divider">·</span>
+            <a href="https://pond.thesolenoid.space">Live</a>
+          </span>
+        </div>
+        <ul>
+          <li>
+            Built a local-first, end-to-end encrypted bookmark wall and
+            Chrome/Firefox extension sharing a core
+            <code>@pinboard/core</code> monorepo package.
+          </li>
+          <li>
+            Implemented on-device 256-bit DEK encryption wrapped by WebAuthn
+            passkey PRF and recovery codes, ciphertext-only SQLite sync, and
+            hybrid MiniSearch + in-browser MiniLM semantic search.
+          </li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <span class="name">Workbench</span>
+          <span class="stack">Go, TUI, CLI, HTTP API, MCP, Homebrew</span>
+          <span class="links">
+            <a href="https://github.com/solomonadzape95/workbench">GitHub</a>
+            <span class="divider">·</span>
+            <a href="https://workbench.thesolenoid.space">Live</a>
+          </span>
+        </div>
+        <ul>
+          <li>
+            Engineered a keyboard-driven Go terminal workbench for batch local
+            file pipelines with 65 operations across image, audio, video, and
+            document workflows.
+          </li>
+          <li>
+            Backed TUI, CLI (<code>wb run</code> / <code>wb watch</code>),
+            local HTTP API, and an MCP server with one shared runner, atomic
+            output handling, and Homebrew tap + curl installer distribution.
+          </li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <span class="name">Kai</span>
+          <span class="stack"
+            >Rust, Tauri, React, TypeScript, llama.cpp, PostgreSQL</span
+          >
+          <span class="links">
+            <a href="https://github.com/solomonadzape95/kai">GitHub</a>
+            <span class="divider">·</span>
+            <a href="https://kai.thesolenoid.space">Live</a>
+          </span>
+        </div>
+        <ul>
+          <li>
+            Built a local-first desktop assistant with on-device inference,
+            reminders, voice notes, and explicit confirmation gates before tool
+            execution.
+          </li>
+          <li>
+            Implemented the Rust-owned agent loop, native Tauri bridge, and
+            automated GitHub Actions release pipeline shipping macOS, Windows,
+            and Linux installers.
+          </li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <span class="name">Word War Z</span>
+          <span class="stack">Expo, React Native, TypeScript, Convex, Kotlin</span>
+          <span class="links">
+            <a href="https://github.com/solomonadzape95/word-war-z-releases"
+              >Releases</a
+            >
+            <span class="divider">·</span>
+            <a href="https://wwz.thesolenoid.space">Live</a>
+          </span>
+        </div>
+        <ul>
+          <li>
+            Built a cross-platform two-player word-territory game for web and
+            Android with real-time Convex multiplayer, 24 campaign levels, and
+            daily seeded boards.
+          </li>
+          <li>
+            Wrote a custom Kotlin <code>SoundPool</code> Expo native module for
+            Android audio, ran a 600-game bot simulation to balance first-player
+            win rate (83.7% → 45.5%), and verified online play with 28
+            <code>convex-test</code> tests.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Open Source</h2>
+      <ul class="oss">
+        <li>
+          <b>117 merged external pull requests (92% merge rate)</b> across
+          public developer tooling, data infrastructure, and protocol
+          repositories.
+        </li>
+        <li>
+          <b
+            ><a href="https://github.com/datahub-project/datahub/pull/19038"
+              ><code>datahub-project/datahub</code> (PR #19038)</a
+            ></b
+          >: Fixed Python ingestion packaging so datapack resources are bundled
+          cleanly in <code>package_data</code>.
+        </li>
+        <li>
+          <b>Protocol &amp; Web Contributions</b>: Shipped Rust/Soroban safety
+          fixes (same-block borrow-to-liquidation guard in
+          <code>Credence-Contracts</code>, AMM callback validation and nonce
+          replay protection in <code>stellarlend-contracts</code>) and
+          TypeScript settlement UI flows in
+          <code>StellarState/SS-frontend</code>.
+        </li>
+      </ul>
     </section>
 
     <section>
@@ -274,170 +451,24 @@
 
       <div class="entry">
         <div class="row">
-          <span class="left">Founding Engineer</span
-          ><span class="right">Aug 2024 - Apr 2025</span>
-        </div>
-        <div class="subrow"><span>Vendeor</span><span>Nsukka, Enugu</span></div>
-        <ul>
-          <li>
-            Shipped a responsive storefront and reusable React / Next.js
-            component system directly from product designs.
-          </li>
-          <li>
-            Owned Paystack checkout, order status, and admin analytics flows
-            across the frontend and REST integration, including loading and
-            failure states.
-          </li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="row">
-          <span class="left">Software Engineer</span
-          ><span class="right">Mar 2023 - May 2024</span>
-        </div>
-        <div class="subrow"><span>Lumina</span><span>Nsukka, Enugu</span></div>
-        <ul>
-          <li>
-            Co-led the frontend of a Web3 learning platform, building
-            interactive React lessons, dashboards, and wallet-backed
-            certificate and reward flows.
-          </li>
-          <li>
-            Helped set component standards through code review and worked with
-            backend and contract engineers on API and transaction states.
-          </li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="row">
-          <span class="left">Software Engineer &amp; Creative Technologist</span
-          ><span class="right">Jun 2022 - Jul 2024</span>
+          <span class="left">Animator &amp; Motion Designer</span>
+          <span class="right">Jun 2022 – Jul 2024</span>
         </div>
         <div class="subrow">
-          <span>Accave</span><span>Abakaliki, Ebonyi</span>
+          <span
+            ><a href="https://accave.com">Accave</a> · accave.com</span
+          >
+          <span>Abakaliki, Nigeria</span>
         </div>
         <ul>
           <li>
-            Co-led an interactive learning platform, translating complex
-            content workflows into intuitive cross-device web experiences.
+            Produced animated curriculum explainer videos simplifying
+            secondary-school STEM and exam-prep topics (WAEC/JAMB) for Accave's
+            mobile and web learning platform.
           </li>
           <li>
-            Built performant content, user-journey, and analytics dashboards
-            with product designers and engineers.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Projects</h2>
-
-      <div class="proj">
-        <div class="proj-head">
-          <span class="name"
-            ><a href="https://callbs.lol">call bs</a></span
-          >
-          <span class="stack"
-            >Next.js 16, React 19, TypeScript, Solana, Anchor, Supabase</span
-          >
-          <span class="links">
-            <a href="https://github.com/solomonadzape95/call-bs">GitHub</a>
-            <span class="divider">•</span>
-            <a href="https://callbs.lol">Live</a>
-          </span>
-        </div>
-        <p class="proj-desc">
-          A live game where players spot the AI-mutated detail in real
-          headlines, play free, or stake a 1v1 duel.
-        </p>
-        <ul>
-          <li>
-            Built the full web product: round UI, wallet auth, async match
-            lifecycle, sealed reveals, receipts, and a 95/5 escrow settlement
-            flow.
-          </li>
-        </ul>
-      </div>
-
-      <div class="proj">
-        <div class="proj-head">
-          <span class="name"
-            ><a href="https://www.offhrs.fun">Offhrs</a></span
-          >
-          <span class="stack"
-            >Next.js 16, React 19, TypeScript, Tailwind, Solana, Pyth</span
-          >
-          <span class="links">
-            <a href="https://github.com/solomonadzape95/offhrs">GitHub</a>
-            <span class="divider">•</span>
-            <a href="https://www.offhrs.fun">Live</a>
-          </span>
-        </div>
-        <p class="proj-desc">
-          A tokenized-equity marketplace where agents trade after the bell and
-          stream proceeds to holders.
-        </p>
-        <ul>
-          <li>
-            Owned the market UI: live Pyth pricing, wallet-signed trades,
-            streaming-rewards dashboard, agent launch flow, and operator
-            console.
-          </li>
-        </ul>
-      </div>
-
-      <div class="proj">
-        <div class="proj-head">
-          <span class="name"
-            ><a href="https://deadair-30303.web.app">Decode</a></span
-          >
-          <span class="stack"
-            >React, TypeScript, Vite, Firebase, Gemini, IndexedDB</span
-          >
-          <span class="links">
-            <a href="https://github.com/solomonadzape95/decode">GitHub</a>
-            <span class="divider">•</span>
-            <a href="https://deadair-30303.web.app">Live</a>
-          </span>
-        </div>
-        <p class="proj-desc">
-          A hybrid-AI murder mystery told in a group chat, with on-device
-          interviews and cloud voice notes.
-        </p>
-        <ul>
-          <li>
-            Built the editorial chat interface, evidence board, per-message
-            route indicators, offline queue, and judge-mode trace.
-          </li>
-        </ul>
-      </div>
-
-      <div class="proj">
-        <div class="proj-head">
-          <span class="name"
-            ><a href="https://thegauntlet-psi.vercel.app">Gauntlet</a></span
-          >
-          <span class="stack"
-            >Next.js 15, React 19, TypeScript, Tether WDK, Convex</span
-          >
-          <span class="links">
-            <a href="https://github.com/solomonadzape95/gauntlet-tether"
-              >GitHub</a
-            >
-            <span class="divider">•</span>
-            <a href="https://thegauntlet-psi.vercel.app">Live</a>
-          </span>
-        </div>
-        <p class="proj-desc">
-          A World Cup survival pool where players stake USDt through
-          self-custodial wallets.
-        </p>
-        <ul>
-          <li>
-            Built the selection, funding, staking, settlement, and
-            transaction-feedback UI for a self-custodial pool.
+            Partnered with curriculum writers and product teams to turn dense
+            subjects into clear, low-bandwidth visual lessons.
           </li>
         </ul>
       </div>
@@ -445,31 +476,38 @@
 
     <section>
       <h2>Education</h2>
-      <div class="row">
-        <span class="left">B.Sc. Computer Science, University of Nigeria</span>
-        <span class="right">Expected Nov 2026</span>
-      </div>
-      <div class="subrow">
-        <span>Nsukka, Nigeria</span><span>GPA: 4.73 / 5.00</span>
+
+      <div class="edu">
+        <div class="row">
+          <span class="left"
+            >B.Sc. Computer Science, University of Nigeria, Nsukka</span
+          >
+          <span class="right">Nov 2026</span>
+        </div>
+        <div class="subrow">
+          <span>First Class Honours</span>
+          <span><b>GPA: 4.73 / 5.00</b></span>
+        </div>
       </div>
     </section>
 
     <section>
       <h2>Skills</h2>
       <div class="skills-line">
-        <b>Languages:</b> TypeScript / JavaScript, HTML5, CSS3 / SCSS, SQL, Rust
+        <b>Languages:</b> TypeScript, JavaScript, Rust, Go, SQL, Kotlin,
+        HTML/CSS
       </div>
       <div class="skills-line">
-        <b>Frontend:</b> React, Next.js, Tailwind CSS, Vite, responsive layouts,
-        accessibility, animation, data visualization
+        <b>Systems &amp; Tools:</b> Tauri, Node.js, Bun, SQLite, PostgreSQL,
+        CLI/TUI, MCP, WebAuthn, Git, Homebrew, Linux
       </div>
       <div class="skills-line">
-        <b>Product &amp; Data:</b> real-time price feeds, wallet auth, REST APIs,
-        PostgreSQL, Supabase, React Query, Zustand, Zod
+        <b>Web &amp; Mobile:</b> React, Next.js, Expo / React Native, Tailwind
+        CSS, IndexedDB, WXT Browser Extensions, Convex, Supabase
       </div>
       <div class="skills-line">
-        <b>Quality &amp; Onchain:</b> Vitest, React Testing Library, Playwright,
-        Git, Solana / Anchor, Stellar / Soroban
+        <b>Testing &amp; CI:</b> Vitest, Playwright, <code>convex-test</code>,
+        Rust unit tests, GitHub Actions
       </div>
     </section>
   </body>
