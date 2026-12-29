@@ -114,6 +114,8 @@ export const SolenoidName = ({ className = "" }: Props) => {
                 </p>
                 <a
                   href="https://en.wikipedia.org/wiki/Solenoid"
+                  target="_blank"
+                  rel="noreferrer"
                   className="text-(--color-ink) link-underline"
                 >
                   read about solenoids on wikipedia

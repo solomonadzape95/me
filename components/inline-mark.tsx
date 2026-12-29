@@ -7,6 +7,7 @@ type Props = {
   children: ReactNode;
   href?: string;
   alt?: string;
+  darkBackdrop?: boolean;
   className?: string;
 };
 
@@ -19,6 +20,7 @@ export const InlineMark = ({
   children,
   href,
   alt = "",
+  darkBackdrop = false,
   className = "",
 }: Props) => {
   const inner = (
@@ -29,7 +31,10 @@ export const InlineMark = ({
         width={24}
         height={24}
         unoptimized
-        className="inline-block h-[1.15em] w-[1.15em] shrink-0 -translate-y-[0.04em] rounded-[4px] object-contain"
+        className={
+          "inline-block h-[1.15em] w-[1.15em] shrink-0 -translate-y-[0.04em] rounded-[4px] object-contain " +
+          (darkBackdrop ? "bg-[#1e2a30] p-[2px]" : "")
+        }
       />
       <span>{children}</span>
     </>

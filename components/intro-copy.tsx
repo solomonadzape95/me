@@ -12,6 +12,7 @@ export const IntroCopy = () => {
           src="/content/projects/pond/logo.svg"
           href="/projects/pond"
           alt="pond"
+          darkBackdrop
         >
           pond
         </InlineMark>
