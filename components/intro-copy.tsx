@@ -1,18 +1,46 @@
+import accavePng from "@/assets/accave.png";
+
+import { InlineMark } from "./inline-mark";
 import { SolenoidName } from "./solenoid-name";
 
 export const IntroCopy = () => {
   return (
-    <div className="max-w-[66ch] space-y-4 text-[1.02rem] leading-relaxed text-(--color-ink-soft)">
+    <div className="prose-lead max-w-[64ch] space-y-4">
       <p>
-        i&apos;m known as <SolenoidName /> on the internet. i&apos;m a software
-        engineer in nigeria. i like building things and solving problems,
-        especially when the result helps people and feels good enough that
-        they want to keep using it.
+        i&apos;m <SolenoidName />, a software engineer in nigeria. i build{" "}
+        <InlineMark
+          src="/content/projects/pond/logo.svg"
+          href="/projects/pond"
+          alt="pond"
+        >
+          pond
+        </InlineMark>
+        , a local-first bookmark wall;{" "}
+        <InlineMark
+          src="/content/projects/workbench/logo.svg"
+          href="/projects/workbench"
+          alt="workbench"
+        >
+          workbench
+        </InlineMark>
+        , a go terminal workbench; and{" "}
+        <InlineMark
+          src="/content/projects/kai/logo.png"
+          href="/projects/kai"
+          alt="kai"
+        >
+          kai
+        </InlineMark>
+        , a desktop assistant that runs on-device.
       </p>
       <p>
-        lately, i&apos;ve been working across real-time markets, onchain
-        products, games, and local-first tools — mostly with typescript,
-        next.js, and rust.
+        before software i animated educational videos at{" "}
+        <InlineMark src={accavePng} href="https://accave.com" alt="accave">
+          accave
+        </InlineMark>
+        . now i care about <strong>fast local tools</strong>,{" "}
+        <strong>honest interfaces</strong>, and systems that keep working when
+        the network doesn&apos;t.
       </p>
     </div>
   );

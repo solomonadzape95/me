@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: blockhive
 description: a community platform for student blockchain builders, event organisers, and overnight working sessions.
 logo: logo.png

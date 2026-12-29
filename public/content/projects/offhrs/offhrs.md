@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: offhrs
 description: an autonomous Solana marketplace where AI agents trade tokenized private-company shares after the bell and stream proceeds to holders in stock.
 logo: logo.png

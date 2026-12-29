@@ -7,12 +7,14 @@
 @theme {
   /* Roles, not values. Components reference these. Values live in the
      [data-theme] blocks below. */
-  --color-paper: #f4f2ec;
-  --color-ink: #11110f;
-  --color-ink-soft: #68665f;
-  --color-rule: rgb(17 17 15 / 0.14);
+  --color-paper: #eae8e3;
+  --color-surface: #f4f3f0;
+  --color-inset: #d2d1ca;
+  --color-ink: #1a1919;
+  --color-ink-soft: #6c6a64;
+  --color-rule: rgb(26 25 25 / 0.18);
   --color-accent: #c84f32;
-  --color-accent-soft: rgb(200 79 50 / 0.16);
+  --color-accent-soft: rgb(200 79 50 / 0.14);
 
   --font-display: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
   --font-body: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
@@ -29,41 +31,60 @@
 
   --measure-prose: 65ch;
   --measure-narrow: 56ch;
-
-  --rail-width: 16rem;
 }
 
 /* Light theme is the default. */
 :root,
 :root[data-theme="light"] {
-  --color-paper: #f4f2ec;
-  --color-ink: #11110f;
-  --color-ink-soft: #68665f;
-  --color-rule: rgb(17 17 15 / 0.14);
+  --color-paper: #eae8e3;
+  --color-surface: #f4f3f0;
+  --color-inset: #d2d1ca;
+  --color-ink: #1a1919;
+  --color-ink-soft: #6c6a64;
+  --color-rule: rgb(26 25 25 / 0.18);
   --color-accent: #c84f32;
-  --color-accent-soft: rgb(200 79 50 / 0.16);
+  --color-accent-soft: rgb(200 79 50 / 0.14);
 }
 
 :root[data-theme="dark"] {
-  --color-paper: #090909;
-  --color-ink: #f4f2ec;
-  --color-ink-soft: #aaa79f;
-  --color-rule: rgb(244 242 236 / 0.16);
+  --color-paper: #111110;
+  --color-surface: #191917;
+  --color-inset: #252422;
+  --color-ink: #f0eee9;
+  --color-ink-soft: #96938b;
+  --color-rule: rgb(240 238 233 / 0.16);
   --color-accent: #ff7959;
-  --color-accent-soft: rgb(255 121 89 / 0.2);
+  --color-accent-soft: rgb(255 121 89 / 0.18);
 }
 
 /* If the visitor has not chosen, follow the system. The toggle sets
    [data-theme] explicitly and that wins. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --color-paper: #090909;
-    --color-ink: #f4f2ec;
-    --color-ink-soft: #aaa79f;
-    --color-rule: rgb(244 242 236 / 0.16);
+    --color-paper: #111110;
+    --color-surface: #191917;
+    --color-inset: #252422;
+    --color-ink: #f0eee9;
+    --color-ink-soft: #96938b;
+    --color-rule: rgb(240 238 233 / 0.16);
     --color-accent: #ff7959;
-    --color-accent-soft: rgb(255 121 89 / 0.2);
+    --color-accent-soft: rgb(255 121 89 / 0.18);
   }
+}
+
+/* Typeface family. Maple Mono ships with the site; Menlo is the native
+   fallback for anyone who prefers a quieter system monospace. */
+:root,
+:root[data-font="maple"] {
+  --font-display: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-body: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root[data-font="menlo"] {
+  --font-display: Menlo, Monaco, ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-body: Menlo, Monaco, ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-mono: Menlo, Monaco, ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 /* -----------------------------------------------------------------------------
@@ -145,12 +166,12 @@ a[href] {
   cursor: pointer;
 }
 
-.rail-link:hover,
-.rail-link:focus-visible {
+.nav-link:hover,
+.nav-link:focus-visible {
   color: var(--color-accent);
 }
 
-.rail-link[aria-current="page"] {
+.nav-link[aria-current="page"] {
   color: var(--color-accent) !important;
 }
 
@@ -229,12 +250,29 @@ a[href] {
 
 .page-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 300;
-  line-height: 1.05;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--color-ink);
   text-transform: lowercase;
+}
+
+.em-ink {
+  color: var(--color-ink);
+}
+
+.prose-lead {
+  font-size: clamp(1.1rem, 1.05vw + 0.85rem, 1.325rem);
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+
+.prose-lead strong,
+.prose-lead .em-ink,
+.prose-lead a {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 .link-underline {

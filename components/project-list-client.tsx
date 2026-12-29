@@ -123,7 +123,7 @@ export const ProjectListClient = ({ projects, initialType }: Props) => {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="search projects"
+            placeholder="search dev tools, local-first apps, desktop, games…"
             className="w-full rounded-[10px] border border-(--color-rule) bg-transparent py-3.5 pl-12 pr-12 text-[0.95rem] text-(--color-ink) outline-none transition-colors placeholder:text-(--color-ink-soft) focus:border-(--color-accent)"
           />
           {query && (

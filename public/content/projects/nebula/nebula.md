@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: nebula
 description: an unaudited Stellar testnet vault that supplies XLM to Blend and issues liquid, value-accruing nXLM shares.
 logo: logo.svg

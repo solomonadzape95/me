@@ -93,4 +93,7 @@ export const getAllProjects = async (): Promise<Project[]> => {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 };
 
-export const getProject = (slug: string) => loadOne(slug);
+export const getProject = async (slug: string): Promise<Project | null> => {
+  const project = await loadOne(slug);
+  return project && project.published ? project : null;
+};

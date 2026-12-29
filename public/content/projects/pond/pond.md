@@ -4,8 +4,9 @@ name: pond
 description: a local-first, end-to-end encrypted bookmark wall and browser extension with passkey-wrapped sync and in-browser semantic search.
 logo: logo.svg
 thumbnail: thumb.png
-images: [shot-1.png, shot-2.png, shot-3.png, shot-4.png]
+images: [shot-2.png, shot-3.png, shot-4.png]
 stack: [next.js, typescript, wxt, chrome ext, indexeddb, sqlite, webauthn]
+github: github.com/solomonadzape95/pond
 website: https://pond.thesolenoid.space
 date: 2026-12-28
 status: shipped
@@ -29,4 +30,4 @@ I designed and built the monorepo end to end: the Next.js dashboard (`apps/web`)
 - The shared core keeps encryption, sync state, tagging, and search independent of either client, so the extension and dashboard stay in lockstep.
 
 ## limitations
-The extension store listings are packaged for submission but are not yet publicly listed; Chromium and Firefox builds work today, while Safari still requires Apple's Web Extension Converter. The source repository is currently private. The sync server is designed for single-person scale, and auto-tagging starts heuristic until the optional local embedding model is enabled.
+The extension store listings are packaged for submission but are not yet publicly listed; Chromium and Firefox builds work today, while Safari still requires Apple's Web Extension Converter. The sync server is designed for single-person scale, and auto-tagging starts heuristic until the optional local embedding model is enabled.

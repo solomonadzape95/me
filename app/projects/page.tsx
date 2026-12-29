@@ -7,7 +7,7 @@ import { getAllProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected software engineering projects by Solomon Adzape across real-time markets, prediction games, AI agents, desktop apps, fintech, developer tools, and onchain products.",
+    "Selected software engineering projects by Solomon Adzape across developer tools, local-first apps, desktop, games, and the web.",
   alternates: { canonical: "/projects" },
   openGraph: { url: "/projects" },
 };
@@ -31,6 +31,9 @@ export default async function ProjectsIndexPage({
     <SiteShell>
       <header className="space-y-5">
         <h1 className="page-title">things i&apos;ve built.</h1>
+        <p className="prose-lead max-w-[58ch]">
+          developer tools, local-first apps, desktop, games, and web.
+        </p>
       </header>
 
       <Section label="projects" count={initialType ? undefined : projects.length}>

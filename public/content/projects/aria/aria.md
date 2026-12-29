@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: aria
 description: a chrome extension that adds an ambient voice layer to the browser — tab briefs, page discussion, and focus-guard alerts powered by elevenlabs.
 logo: logo.png

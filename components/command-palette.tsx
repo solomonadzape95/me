@@ -16,10 +16,6 @@ const PAGES: { label: string; href: string }[] = [
   { label: "projects", href: "/projects" },
   { label: "videos", href: "/videos" },
   { label: "blog", href: "/blog" },
-  { label: "contact", href: "/contact" },
-  { label: "resume", href: "/resume" },
-  { label: "changelog", href: "/changelog" },
-  { label: "colophon", href: "/colophon" },
 ];
 
 const applyTheme = (theme: "light" | "dark") => {
@@ -30,6 +26,18 @@ const applyTheme = (theme: "light" | "dark") => {
     /* ignore */
   }
 };
+
+const applyFont = (font: "maple" | "menlo") => {
+  document.documentElement.setAttribute("data-font", font);
+  try {
+    localStorage.setItem("font", font);
+  } catch {
+    /* ignore */
+  }
+};
+
+const ITEM_CLASS =
+  "px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)";
 
 export const CommandPalette = ({ projects }: Props) => {
   const router = useRouter();
@@ -58,6 +66,9 @@ export const CommandPalette = ({ projects }: Props) => {
     // Defer so the dialog closes cleanly before we navigate.
     setTimeout(fn, 0);
   };
+
+  const openExternal = (href: string) =>
+    run(() => window.open(href, "_blank", "noreferrer"));
 
   return (
     <Command.Dialog
@@ -155,49 +166,63 @@ export const CommandPalette = ({ projects }: Props) => {
           <Command.Item
             value="action theme light"
             onSelect={() => run(() => applyTheme("light"))}
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             theme — light
           </Command.Item>
           <Command.Item
             value="action theme dark"
             onSelect={() => run(() => applyTheme("dark"))}
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             theme — dark
           </Command.Item>
           <Command.Item
+            value="action font maple mono"
+            onSelect={() => run(() => applyFont("maple"))}
+            className={ITEM_CLASS}
+          >
+            font — maple mono
+          </Command.Item>
+          <Command.Item
+            value="action font menlo"
+            onSelect={() => run(() => applyFont("menlo"))}
+            className={ITEM_CLASS}
+          >
+            font — menlo
+          </Command.Item>
+          <Command.Item
             value="action search projects"
             onSelect={() => run(() => router.push("/projects?focus=search"))}
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             search projects
           </Command.Item>
           <Command.Item
             value="action filter web projects"
             onSelect={() => run(() => router.push("/projects?type=web"))}
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             show web projects
           </Command.Item>
           <Command.Item
             value="action filter desktop projects"
             onSelect={() => run(() => router.push("/projects?type=desktop"))}
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             show desktop projects
           </Command.Item>
           <Command.Item
             value="action filter browser extension projects"
             onSelect={() => run(() => router.push("/projects?type=extension"))}
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             show browser extensions
           </Command.Item>
           <Command.Item
             value="action filter onchain projects"
             onSelect={() => run(() => router.push("/projects?type=onchain"))}
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             show onchain projects
           </Command.Item>
@@ -212,54 +237,52 @@ export const CommandPalette = ({ projects }: Props) => {
                 );
               })
             }
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             about the name “solenoid”
           </Command.Item>
           <Command.Item
+            value="action open resume pdf"
+            onSelect={() =>
+              openExternal("/content/resume/resume.pdf")
+            }
+            className={ITEM_CLASS}
+          >
+            open resume pdf
+          </Command.Item>
+          <Command.Item
             value="action open github"
             onSelect={() =>
-              run(() =>
-                window.open(
-                  "https://github.com/solomonadzape95",
-                  "_blank",
-                  "noreferrer",
-                ),
-              )
+              openExternal("https://github.com/solomonadzape95")
             }
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             open github
           </Command.Item>
           <Command.Item
-            value="action open instagram"
-            onSelect={() =>
-              run(() =>
-                window.open(
-                  "https://www.instagram.com/0xsolenoid/",
-                  "_blank",
-                  "noreferrer",
-                ),
-              )
-            }
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            value="action open x twitter"
+            onSelect={() => openExternal("https://x.com/0xsolenoid")}
+            className={ITEM_CLASS}
           >
-            open instagram
+            open x
           </Command.Item>
           <Command.Item
             value="action open discord"
             onSelect={() =>
-              run(() =>
-                window.open(
-                  "https://discordapp.com/users/0xsolenoid",
-                  "_blank",
-                  "noreferrer",
-                ),
-              )
+              openExternal("https://discord.com/users/1146837971375505428")
             }
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             open discord
+          </Command.Item>
+          <Command.Item
+            value="action open linkedin"
+            onSelect={() =>
+              openExternal("https://www.linkedin.com/in/solomon-adzape/")
+            }
+            className={ITEM_CLASS}
+          >
+            open linkedin
           </Command.Item>
           <Command.Item
             value="action email"
@@ -268,7 +291,7 @@ export const CommandPalette = ({ projects }: Props) => {
                 window.location.href = "mailto:adzapesolomon@gmail.com";
               })
             }
-            className="px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)"
+            className={ITEM_CLASS}
           >
             email me
           </Command.Item>

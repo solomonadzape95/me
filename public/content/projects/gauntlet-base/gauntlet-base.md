@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: gauntlet — draft2own
 description: a fantasy-stock game where players draft a virtual lineup, battle friends, and can own a small real version on Base.
 logo: logo.png

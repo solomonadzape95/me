@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: crypt
 description: parametric SLA escrow that collateralises API uptime promises and settles sustained downtime on Stellar testnet.
 logo: logo.svg

@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: tiles
 description: printable, ed25519-signed qr microfiche that turns documents into self-verifying optical artefacts readable offline with zero servers.
 logo: logo.svg

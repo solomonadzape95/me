@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: lexis
 description: an autonomous i18n agent — paste a next.js repo url, choose target languages, get a pull request with strings extracted and translated.
 logo: logo.svg

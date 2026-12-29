@@ -106,14 +106,14 @@ function validateProject(projectDir, file) {
   try {
     data = parseFrontmatter(readFileSync(file, "utf8"));
   } catch (error) {
-    return { errors: [`frontmatter: ${error.message}`], published: false };
+    return { errors: [`frontmatter: ${error.message}`], published: false, data: null };
   }
 
   const published = !(
     data.published === false ||
     (typeof data.published === "string" && data.published.toLowerCase() === "false")
   );
-  if (!published) return { errors, published: false };
+  if (!published) return { errors, published: false, data };
 
   for (const field of REQUIRED_FIELDS) {
     const value = data[field];
@@ -198,7 +198,7 @@ function validateProject(projectDir, file) {
     }
   }
 
-  return { errors, published: true };
+  return { errors, published: true, data };
 }
 
 function findProjectFiles() {
@@ -225,14 +225,16 @@ let checked = 0;
 let skipped = 0;
 let failed = 0;
 const failures = [];
+const publishedProjects = [];
 
 for (const { projectDir, file, slug } of findProjectFiles()) {
-  const { errors, published } = validateProject(projectDir, file);
+  const { errors, published, data } = validateProject(projectDir, file);
   if (!published) {
     skipped += 1;
     continue;
   }
   checked += 1;
+  publishedProjects.push({ slug, projectDir, data });
   if (errors.length > 0) {
     failed += 1;
     failures.push({ slug, file: path.relative(ROOT, file), errors });
@@ -248,9 +250,99 @@ if (checked === 0) {
   failed += 1;
 }
 
-if (failures.length > 0) {
-  console.error(`\n${failed} of ${checked} published project(s) failed validation.`);
+// --- Regression checks -------------------------------------------------------
+
+const regressionErrors = [];
+
+// 1. Exactly 6 curated published projects.
+const EXPECTED_PUBLISHED = ["call-bs", "decode", "kai", "pond", "workbench", "wwz"];
+const actualPublished = publishedProjects.map((p) => p.slug).sort();
+if (
+  actualPublished.length !== EXPECTED_PUBLISHED.length ||
+  actualPublished.some((slug, i) => slug !== EXPECTED_PUBLISHED[i])
+) {
+  regressionErrors.push(
+    `expected exactly ${EXPECTED_PUBLISHED.length} published projects (${EXPECTED_PUBLISHED.join(", ")}), got ${actualPublished.length} (${actualPublished.join(", ") || "none"})`
+  );
+}
+
+// 2. pond exposes its public GitHub repository.
+const pond = publishedProjects.find((p) => p.slug === "pond");
+const pondGithub =
+  pond && typeof pond.data.github === "string" ? pond.data.github.trim() : "";
+if (
+  !/^(?:https?:\/\/)?(?:www\.)?github\.com\/solomonadzape95\/pond(?:\.git)?\/?$/i.test(
+    pondGithub
+  )
+) {
+  regressionErrors.push(
+    `pond "github" must point to solomonadzape95/pond (got ${JSON.stringify(pondGithub)})`
+  );
+}
+
+// 3. No published project has an image byte-identical to its thumbnail.
+for (const { slug, projectDir, data } of publishedProjects) {
+  if (typeof data.thumbnail !== "string" || !Array.isArray(data.images)) continue;
+  const thumbPath = resolveAssetPath(projectDir, data.thumbnail);
+  if (!thumbPath || !existsSync(thumbPath)) continue;
+  const thumbBytes = readFileSync(thumbPath);
+  for (const image of data.images) {
+    const imagePath = resolveAssetPath(projectDir, image);
+    if (!imagePath || !existsSync(imagePath)) continue;
+    if (readFileSync(imagePath).equals(thumbBytes)) {
+      regressionErrors.push(
+        `${slug}: image "${image}" is byte-identical to thumbnail "${data.thumbnail}"`
+      );
+    }
+  }
+}
+
+// 4. Removed social handles must not reappear in app/ or components/.
+const FORBIDDEN = [
+  "discordapp.com/users/0xsolenoid",
+  "linkedin.com/in/solomonadzape/",
+];
+function walkSourceFiles(dir) {
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...walkSourceFiles(full));
+    } else if (/\.(?:ts|tsx|js|jsx|mjs|css|mdx?)$/.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+for (const root of ["app", "components"]) {
+  for (const file of walkSourceFiles(path.join(ROOT, root))) {
+    const source = readFileSync(file, "utf8");
+    for (const needle of FORBIDDEN) {
+      if (source.includes(needle)) {
+        regressionErrors.push(
+          `${path.relative(ROOT, file)} references removed handle "${needle}"`
+        );
+      }
+    }
+  }
+}
+
+if (regressionErrors.length > 0) {
+  failed += 1;
+  console.error("FAIL regression checks");
+  for (const error of regressionErrors) console.error(`  - ${error}`);
+} else {
+  console.log("ok   regression checks (curated 6 projects, pond github, unique thumbnails, clean socials)");
+}
+
+if (failures.length > 0 || regressionErrors.length > 0) {
+  console.error(
+    `\n${failed} failure(s): ${failures.length} published project(s) failed validation, ${regressionErrors.length} regression check(s) failed.`
+  );
   process.exitCode = 1;
 } else {
-  console.log(`\nAll ${checked} published project(s) passed validation (${skipped} unpublished skipped).`);
+  console.log(
+    `\nAll ${checked} published project(s) passed validation (${skipped} unpublished skipped), plus all regression checks.`
+  );
 }

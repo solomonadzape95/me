@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 name: envelope
 description: a cli for encrypting and sharing environment secrets without leaving the terminal.
 thumbnail: ascii-art-text.png

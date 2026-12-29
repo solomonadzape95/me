@@ -28,8 +28,8 @@ export default function NotFound() {
             </Link>
           </li>
           <li>
-            <Link href="/contact" className="link-underline">
-              contact
+            <Link href="/videos" className="link-underline">
+              videos
             </Link>
           </li>
         </ul>

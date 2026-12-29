@@ -7,9 +7,9 @@ import "./globals.css";
 import { CommandPaletteMount } from "@/components/command-palette-mount";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { MobileNav } from "@/components/mobile-nav";
-import { NowPlayingProvider } from "@/components/now-playing";
 import { RouteAnimator } from "@/components/route-animator";
-import { SiteRail } from "@/components/site-rail";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { ThemeBootstrap } from "@/components/theme-bootstrap";
 import { UMAMI_WEBSITE_ID } from "@/lib/analytics";
 
@@ -30,14 +30,16 @@ const mapleMono = localFont({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Portfolio of Solomon Adzape (solenoid), a software engineer building local-first apps, developer tools, and systems with TypeScript, Rust, Go, React, Next.js, SQLite, PostgreSQL, and Tauri.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.thesolenoid.space"),
   title: {
     default: "Solomon Adzape (solenoid) — Software Engineer",
     template: "%s · Solomon Adzape",
   },
-  description:
-    "Portfolio of Solomon Adzape (solenoid), a software engineer building AI, desktop, fintech, and onchain products with React, Next.js, TypeScript, Node.js, and Rust.",
+  description: DESCRIPTION,
   applicationName: "Solomon Adzape — Software Engineer",
   authors: [{ name: "Solomon Adzape", url: "https://www.thesolenoid.space" }],
   creator: "Solomon Adzape",
@@ -47,13 +49,15 @@ export const metadata: Metadata = {
     "Solomon Adzape",
     "solenoid",
     "software engineer",
-    "product engineer",
+    "TypeScript developer",
+    "Rust developer",
+    "Go developer",
     "React developer",
     "Next.js developer",
-    "TypeScript developer",
+    "Tauri developer",
+    "developer tools",
+    "local-first software",
     "Nigeria software engineer",
-    "AI engineer",
-    "fintech engineer",
   ],
   robots: {
     index: true,
@@ -69,7 +73,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solomon Adzape (solenoid) — Software Engineer",
     description:
-      "Software engineer building AI, desktop, fintech, and onchain products.",
+      "Software engineer building local-first apps, developer tools, and systems.",
     url: "https://www.thesolenoid.space",
     siteName: "Solomon Adzape",
     locale: "en_NG",
@@ -80,7 +84,7 @@ export const metadata: Metadata = {
     creator: "@0xsolenoid",
     title: "Solomon Adzape (solenoid) — Software Engineer",
     description:
-      "Software engineer building AI, desktop, fintech, and onchain products.",
+      "Software engineer building local-first apps, developer tools, and systems.",
   },
 };
 
@@ -88,8 +92,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f2ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#090909" },
+    { media: "(prefers-color-scheme: light)", color: "#eae8e3" },
+    { media: "(prefers-color-scheme: dark)", color: "#111110" },
   ],
 };
 
@@ -110,19 +114,21 @@ export default function RootLayout({
         email: "mailto:adzapesolomon@gmail.com",
         sameAs: [
           "https://github.com/solomonadzape95",
-          "https://www.linkedin.com/in/solomonadzape/",
+          "https://www.linkedin.com/in/solomon-adzape/",
           "https://x.com/0xsolenoid",
-          "https://www.instagram.com/0xsolenoid/",
-          "https://discordapp.com/users/0xsolenoid",
+          "https://discord.com/users/1146837971375505428",
         ],
         knowsAbout: [
+          "TypeScript",
+          "Rust",
+          "Go",
           "React",
           "Next.js",
-          "TypeScript",
-          "Node.js",
-          "Rust",
-          "Artificial intelligence",
-          "Financial technology",
+          "SQLite",
+          "PostgreSQL",
+          "Tauri",
+          "Developer tools",
+          "Local-first software",
         ],
       },
       {
@@ -153,23 +159,14 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
-        <NowPlayingProvider>
-          <div className="w-full max-w-[92rem] px-6 lg:pl-16 lg:pr-12 py-10 lg:py-16 overflow-x-clip">
-            <div className="relative">
-              {/* Rail is desktop-only. On smaller viewports MobileNav renders
-                  the floating buttons + drawer instead. */}
-              <aside className="hidden lg:block lg:fixed lg:left-16 lg:top-6 lg:w-56">
-                <SiteRail />
-              </aside>
-              <main className="min-w-0 lg:ml-[17.5rem]">
-                <RouteAnimator>{children}</RouteAnimator>
-              </main>
-            </div>
-          </div>
-          <MobileNav />
-          <AnalyticsTracker />
-          <CommandPaletteMount />
-        </NowPlayingProvider>
+        <SiteHeader />
+        <main className="mx-auto w-full max-w-[68rem] px-6 md:px-10 pt-8 pb-20 md:pt-14 md:pb-28">
+          <RouteAnimator>{children}</RouteAnimator>
+        </main>
+        <SiteFooter />
+        <MobileNav />
+        <AnalyticsTracker />
+        <CommandPaletteMount />
         <Script
           src="https://cloud.umami.is/script.js"
           data-website-id={UMAMI_WEBSITE_ID}

@@ -4,7 +4,7 @@ name: workbench
 description: a keyboard-driven go terminal workbench for batch local file pipelines, backed by one runner across tui, cli, http api, and an mcp server.
 logo: logo.svg
 thumbnail: thumb.png
-images: [shot-1.png, shot-2.png]
+images: [shot-2.png]
 stack: [go, tui, cli, mcp, http api, homebrew]
 github: github.com/solomonadzape95/workbench
 website: https://workbench.thesolenoid.space
