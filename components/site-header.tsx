@@ -23,6 +23,70 @@ const isActive = (pathname: string, href: string) =>
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /**
+ * Half-pyramid of squares peaking on the right side (5x5 grid) with a few
+ * intentionally missing squares. Each filled square acts as a window into the
+ * site's accent-colored `/patterns/pattern.svg` doodle pattern.
+ */
+const PYRAMID_CELLS: Array<{ row: number; col: number } | null> = [
+  // row 0 (peak on right)
+  null, null, null, null, { row: 0, col: 4 },
+  // row 1
+  null, null, null, { row: 1, col: 3 }, { row: 1, col: 4 },
+  // row 2 (one missing)
+  null, null, { row: 2, col: 2 }, null, { row: 2, col: 4 },
+  // row 3 (one missing)
+  null, { row: 3, col: 1 }, { row: 3, col: 2 }, null, { row: 3, col: 4 },
+  // row 4 (base, one missing)
+  { row: 4, col: 0 }, null, { row: 4, col: 2 }, { row: 4, col: 3 }, { row: 4, col: 4 },
+];
+
+const MenuPyramidPattern = ({ open }: { open: boolean }) => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none grid grid-cols-5 gap-1.5 select-none"
+  >
+    {PYRAMID_CELLS.map((cell, index) => {
+      if (!cell) {
+        return <span key={`empty-${index}`} className="h-7 w-7 sm:h-9 sm:w-9" />;
+      }
+      const delay = open ? `${100 + (cell.row * 4 + (4 - cell.col)) * 22}ms` : "0ms";
+      const posX = `${cell.col * 25}%`;
+      const posY = `${cell.row * 25}%`;
+      return (
+        <span
+          key={`tile-${cell.row}-${cell.col}`}
+          style={{
+            transitionTimingFunction: EASE,
+            transitionDelay: delay,
+            backgroundColor:
+              "color-mix(in srgb, var(--color-accent) 20%, var(--color-paper))",
+          }}
+          className={
+            "relative block h-7 w-7 overflow-hidden rounded-[5px] transition-[opacity,transform] duration-350 sm:h-9 sm:w-9 " +
+            (open ? "scale-100 opacity-100" : "scale-75 opacity-0")
+          }
+        >
+          <span
+            style={{
+              backgroundColor: "var(--color-accent)",
+              maskImage: 'url("/patterns/pattern.svg")',
+              WebkitMaskImage: 'url("/patterns/pattern.svg")',
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+              maskSize: "240px auto",
+              WebkitMaskSize: "240px auto",
+              maskPosition: `${posX} ${posY}`,
+              WebkitMaskPosition: `${posX} ${posY}`,
+            }}
+            className="absolute inset-0"
+          />
+        </span>
+      );
+    })}
+  </div>
+);
+
+/**
  * Kinetic all-caps MENU <-> CLOSE trigger:
  * - Left slot rolls `M` <-> `CL`
  * - Center SVG morphs the 3 hamburger bars (`≡`) directly into `×`
@@ -170,7 +234,7 @@ export const SiteHeader = () => {
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
-            className="group inline-flex items-center gap-2.5 text-(--color-ink) transition-colors hover:text-(--color-accent)"
+            className="group inline-flex items-center gap-2.5 text-(--color-ink) hover:text-(--color-accent)"
           >
             <Avatar size={30} />
             <span className="font-brand text-[1.9rem] leading-none tracking-[0.02em]">
@@ -228,38 +292,44 @@ export const SiteHeader = () => {
             : "pointer-events-none opacity-0")
         }
       >
-        <nav
-          aria-label="mobile primary"
-          className="my-auto flex flex-col gap-4"
-        >
-          {NAV.map((item, index) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                tabIndex={menuOpen ? 0 : -1}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  transitionTimingFunction: EASE,
-                  transitionDelay: menuOpen ? `${index * 45 + 60}ms` : "0ms",
-                }}
-                className={
-                  "font-display text-[clamp(2rem,9vw,3rem)] font-semibold lowercase leading-[1.15] tracking-[-0.025em] transition-[opacity,transform,color] duration-350 " +
-                  (menuOpen
-                    ? "translate-y-0 opacity-100 "
-                    : "translate-y-3 opacity-0 ") +
-                  (active
-                    ? "text-(--color-accent)"
-                    : "text-(--color-ink-soft) hover:text-(--color-ink)")
-                }
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="relative my-auto flex items-center justify-between gap-4">
+          <nav
+            aria-label="mobile primary"
+            className="relative z-10 flex flex-col gap-4"
+          >
+            {NAV.map((item, index) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  tabIndex={menuOpen ? 0 : -1}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  style={{
+                    transitionTimingFunction: EASE,
+                    transitionDelay: menuOpen ? `${index * 45 + 60}ms` : "0ms",
+                  }}
+                  className={
+                    "font-display text-[clamp(2rem,8.5vw,3rem)] font-semibold lowercase leading-[1.15] tracking-[-0.025em] transition-[opacity,transform,color] duration-350 " +
+                    (menuOpen
+                      ? "translate-y-0 opacity-100 "
+                      : "translate-y-3 opacity-0 ") +
+                    (active
+                      ? "text-(--color-accent)"
+                      : "text-(--color-ink-soft) hover:text-(--color-ink)")
+                  }
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="shrink-0 self-center">
+            <MenuPyramidPattern open={menuOpen} />
+          </div>
+        </div>
 
         <div
           style={{

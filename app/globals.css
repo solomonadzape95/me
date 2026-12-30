@@ -135,7 +135,6 @@ body {
   color: var(--color-ink);
   min-height: 100dvh;
   margin: 0;
-  transition: background-color 220ms ease, color 220ms ease;
 }
 
 /* Display + mono OpenType. Tabular figures and lining numerals on mono so
