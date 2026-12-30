@@ -6,7 +6,6 @@ import "./globals.css";
 
 import { CommandPaletteMount } from "@/components/command-palette-mount";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
-import { RouteAnimator } from "@/components/route-animator";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeBootstrap } from "@/components/theme-bootstrap";
@@ -159,8 +158,8 @@ export default function RootLayout({
           }}
         />
         <SiteHeader />
-        <main className="w-full pb-20 md:pb-28">
-          <RouteAnimator>{children}</RouteAnimator>
+        <main className="flex w-full flex-col gap-10 pb-20 md:pb-28 lg:gap-14">
+          {children}
         </main>
         <SiteFooter />
         <AnalyticsTracker />

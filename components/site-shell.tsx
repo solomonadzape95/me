@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
 /**
- * Page container. The header, footer and route-animator live in
- * `app/layout.tsx` so they persist across navigations. Regular pages keep the
- * 68rem reading measure; showcase pages opt into `fullWidth`.
+ * Page container. The header and footer live in `app/layout.tsx` so they
+ * persist across navigations. Regular pages keep the 68rem reading measure;
+ * showcase pages opt into `fullWidth`.
  */
 export const SiteShell = ({
   children,
