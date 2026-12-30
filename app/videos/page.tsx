@@ -14,9 +14,6 @@ export default function VideosPage() {
     <SiteShell>
       <header className="space-y-5">
         <h1 className="page-title">videos.</h1>
-        <p className="max-w-[58ch] text-[1.05rem] leading-relaxed text-(--color-ink-soft)">
-          walkthroughs, explainers, and the occasional visual experiment.
-        </p>
       </header>
 
       <Section label="videos">

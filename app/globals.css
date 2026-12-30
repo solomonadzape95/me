@@ -159,31 +159,31 @@ body {
 }
 
 .project-card {
-  background: var(--card-mat-bg);
+  background: transparent;
 }
 
 /* Organic pattern frame surface behind each project card & hero banner.
-   Cards rest in neutral monochrome (`.card-doodle-neutral`) and reveal the
-   project's coloured pattern (`.card-doodle-color`) on hover. Hero banners
-   show the coloured pattern directly. */
+   Cards rest in crisp black-and-white monochrome (`.card-doodle-neutral`)
+   and burst into the project's coloured pattern (`.card-doodle-hover`) on
+   hover. Hero banners show the coloured pattern directly. */
 .card-doodle-neutral {
-  background-color: #e3e0d8;
+  background-color: #f7f6f2;
 }
 .card-doodle-neutral .card-doodle-waves {
-  background-color: rgb(26 25 25 / 0.24);
+  background-color: #1a1919;
 }
 :root[data-theme="dark"] .card-doodle-neutral {
-  background-color: #191917;
+  background-color: #0d0d0c;
 }
 :root[data-theme="dark"] .card-doodle-neutral .card-doodle-waves {
-  background-color: rgb(240 238 233 / 0.22);
+  background-color: #eceae4;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .card-doodle-neutral {
-    background-color: #191917;
+    background-color: #0d0d0c;
   }
   :root:not([data-theme]) .card-doodle-neutral .card-doodle-waves {
-    background-color: rgb(240 238 233 / 0.22);
+    background-color: #eceae4;
   }
 }
 

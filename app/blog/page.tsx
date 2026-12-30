@@ -14,9 +14,6 @@ export default function BlogPage() {
     <SiteShell>
       <header className="space-y-5">
         <h1 className="page-title">notes.</h1>
-        <p className="max-w-[58ch] text-[1.05rem] leading-relaxed text-(--color-ink-soft)">
-          writing about software, things i&apos;m learning, and work in progress.
-        </p>
       </header>
 
       <Section label="blog">

@@ -31,9 +31,6 @@ export default async function ProjectsIndexPage({
     <SiteShell>
       <header className="space-y-5">
         <h1 className="page-title">things i&apos;ve built.</h1>
-        <p className="prose-lead max-w-[58ch]">
-          developer tools, local-first apps, desktop, games, and web.
-        </p>
       </header>
 
       <Section label="projects" count={initialType ? undefined : projects.length}>
