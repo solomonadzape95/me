@@ -35,12 +35,12 @@ export const CardDoodlePattern = ({ slug, wide = false }: Props) => {
   const maskStyle: CSSProperties = {
     maskImage: `url("${file}")`,
     WebkitMaskImage: `url("${file}")`,
-    maskRepeat: "repeat",
-    WebkitMaskRepeat: "repeat",
-    maskPosition: pos,
-    WebkitMaskPosition: pos,
-    maskSize: wide ? "560px auto" : "340px auto",
-    WebkitMaskSize: wide ? "560px auto" : "340px auto",
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+    maskPosition: wide ? "center" : pos,
+    WebkitMaskPosition: wide ? "center" : pos,
+    maskSize: "cover",
+    WebkitMaskSize: "cover",
   };
 
   return (

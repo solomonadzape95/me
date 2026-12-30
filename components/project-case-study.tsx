@@ -662,14 +662,17 @@ export const ProjectCaseStudy = ({
             {project.stack.length > 0 ? (
               <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-start gap-3">
                 <dt className="label-mono pt-0.5 text-[0.68rem]">stack</dt>
-                <dd className="font-mono text-[0.78rem] leading-relaxed text-(--color-ink)">
+                <dd className="min-w-0 break-words font-mono text-[0.78rem] leading-relaxed text-(--color-ink)">
                   {project.stack.map((tag, index) => (
                     <span key={tag}>
                       {tag}
                       {index < project.stack.length - 1 ? (
-                        <span className="mx-1 font-normal text-(--color-ink-soft) opacity-55">
-                          *
-                        </span>
+                        <>
+                          {" "}
+                          <span className="font-normal text-(--color-ink-soft) opacity-55">
+                            *
+                          </span>{" "}
+                        </>
                       ) : null}
                     </span>
                   ))}
