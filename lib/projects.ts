@@ -97,3 +97,40 @@ export const getProject = async (slug: string): Promise<Project | null> => {
   const project = await loadOne(slug);
   return project && project.published ? project : null;
 };
+
+export type ProjectSection = {
+  heading: string;
+  body: string;
+};
+
+/**
+ * Splits a project markdown body into `## ` headed sections while preserving
+ * their order. Any content before the first heading becomes an "overview"
+ * section so nothing is lost.
+ */
+export const splitProjectSections = (body: string): ProjectSection[] => {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const sections: { heading: string; lines: string[] }[] = [];
+  const intro: string[] = [];
+  let current: { heading: string; lines: string[] } | null = null;
+
+  for (const line of lines) {
+    const match = line.match(/^##\s+(.+?)\s*$/);
+    if (match) {
+      if (current) sections.push(current);
+      current = { heading: match[1], lines: [] };
+      continue;
+    }
+    if (current) current.lines.push(line);
+    else intro.push(line);
+  }
+  if (current) sections.push(current);
+
+  const parsed: ProjectSection[] = sections.map((section) => ({
+    heading: section.heading,
+    body: section.lines.join("\n").trim(),
+  }));
+  const introBody = intro.join("\n").trim();
+  if (introBody) parsed.unshift({ heading: "overview", body: introBody });
+  return parsed.filter((section) => section.body.length > 0);
+};

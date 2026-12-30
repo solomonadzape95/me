@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 import accavePng from "@/assets/accave.png";
+import listaccPng from "@/assets/listacc.png";
 import { InlineMark } from "@/components/inline-mark";
 import { Section, SiteShell } from "@/components/site-shell";
 import { SolenoidName } from "@/components/solenoid-name";
@@ -14,6 +15,23 @@ export const metadata: Metadata = {
   openGraph: { url: "/about" },
 };
 
+const EXPERIENCE = [
+  {
+    company: "Listacc",
+    href: "https://listacc.com",
+    logo: listaccPng,
+    role: "Software Engineering Intern",
+    period: "Jun 2025 — Jan 2026",
+  },
+  {
+    company: "Accave",
+    href: "https://accave.com",
+    logo: accavePng,
+    role: "Animator & Motion Designer",
+    period: "Jun 2022 — Jul 2024",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
     <SiteShell>
@@ -24,9 +42,8 @@ export default function AboutPage() {
       <Section label="bio">
         <div className="prose-lead max-w-[66ch] space-y-5">
           <p>
-            i&apos;m <SolenoidName />, an <strong>engineer</strong> from
-            nigeria who studied computer science. i like{" "}
-            <strong>solving problems</strong> and{" "}
+            i&apos;m <SolenoidName />, a <strong>cs grad</strong> from nigeria.
+            i like <strong>solving problems</strong> and{" "}
             <strong>good design</strong>.
           </p>
           <p>
@@ -63,49 +80,76 @@ export default function AboutPage() {
             >
               word war z
             </InlineMark>
-            , and contributing to open source. mostly typescript, rust, and go
-            for now — hardware next.
+            . i also build <strong>hardware</strong> products and contribute to{" "}
+            <strong>foss</strong>.
           </p>
           <p>
-            before writing code i animated lessons at{" "}
+            previously i animated lessons at{" "}
             <InlineMark src={accavePng} href="https://accave.com" alt="accave">
               accave
+            </InlineMark>{" "}
+            and built software at its parent company{" "}
+            <InlineMark
+              src={listaccPng}
+              href="https://listacc.com"
+              alt="listacc"
+            >
+              listacc
             </InlineMark>
             . when i&apos;m not building, i&apos;m into{" "}
-            <strong>football</strong>, <strong>learning random stuff</strong>,{" "}
-            <strong>music</strong>, and <strong>chess</strong>.
+            <span className="whitespace-nowrap">
+              ⚽ <strong>football</strong>
+            </span>
+            ,{" "}
+            <span className="whitespace-nowrap">
+              🧠 <strong>learning random stuff</strong>
+            </span>
+            ,{" "}
+            <span className="whitespace-nowrap">
+              🎵 <strong>music</strong>
+            </span>
+            , and{" "}
+            <span className="whitespace-nowrap">
+              ♟️ <strong>chess</strong>
+            </span>
+            .
           </p>
         </div>
       </Section>
 
       <Section label="experience">
-        <a
-          href="https://accave.com"
-          target="_blank"
-          rel="noreferrer"
-          className="group flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="flex items-center gap-4">
-            <Image
-              src={accavePng}
-              alt="Accave"
-              width={44}
-              height={44}
-              className="h-11 w-11 shrink-0 rounded-lg object-contain transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110 group-focus-visible:-rotate-6 group-focus-visible:scale-110"
-            />
-            <div>
-              <span className="inline-block rounded-[6px] px-1 -mx-1 font-display text-[1.15rem] font-semibold leading-tight text-(--color-ink) transition-all duration-200 group-hover:bg-(--color-accent-soft) group-hover:text-(--color-accent) group-hover:underline underline-offset-[3px]">
-                Accave
+        <div className="space-y-4">
+          {EXPERIENCE.map((item) => (
+            <a
+              key={item.company}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex items-center gap-4">
+                <Image
+                  src={item.logo}
+                  alt={item.company}
+                  width={44}
+                  height={44}
+                  className="h-11 w-11 shrink-0 rounded-lg object-contain transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110 group-focus-visible:-rotate-6 group-focus-visible:scale-110"
+                />
+                <div>
+                  <span className="inline-block rounded-[6px] px-1 -mx-1 font-display text-[1.15rem] font-semibold leading-tight text-(--color-ink) transition-all duration-200 group-hover:bg-(--color-accent-soft) group-hover:text-(--color-accent) group-hover:underline underline-offset-[3px] group-focus-visible:bg-(--color-accent-soft) group-focus-visible:text-(--color-accent) group-focus-visible:underline">
+                    {item.company}
+                  </span>
+                  <span className="block text-[0.9rem] text-(--color-ink-soft)">
+                    {item.role}
+                  </span>
+                </div>
+              </div>
+              <span className="label-mono whitespace-nowrap">
+                {item.period}
               </span>
-              <span className="block text-[0.9rem] text-(--color-ink-soft)">
-                Animator &amp; Motion Designer
-              </span>
-            </div>
-          </div>
-          <span className="label-mono whitespace-nowrap">
-            Jun 2022 — Jul 2024
-          </span>
-        </a>
+            </a>
+          ))}
+        </div>
       </Section>
     </SiteShell>
   );

@@ -12,12 +12,10 @@ export const HomeHero = () => {
             solomon.
           </span>
         </span>
-        <span className="mt-2 block text-(--color-ink-soft)">
+        <span className="mt-2 block max-w-[24ch] text-(--color-ink-soft)">
           i&apos;m an <span className="text-(--color-ink)">engineer</span>. i
-          build stuff
-        </span>
-        <span className="block text-(--color-ink-soft)">
-          across <span className="text-(--color-ink)">software</span> and{" "}
+          build stuff across{" "}
+          <span className="text-(--color-ink)">software</span> and{" "}
           <span className="text-(--color-ink)">hardware</span>.
         </span>
       </h1>

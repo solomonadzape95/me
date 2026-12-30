@@ -51,7 +51,9 @@
   --card-inner-muted: #66645e;
 
   --social-github: #3b4252;
+  --social-github-soft: rgb(59 66 82 / 0.14);
   --social-x: #1a1919;
+  --social-x-soft: rgb(26 25 25 / 0.12);
 }
 
 :root[data-theme="dark"] {
@@ -70,7 +72,9 @@
   --card-inner-muted: #9c9991;
 
   --social-github: #f0eee9;
+  --social-github-soft: rgb(240 238 233 / 0.14);
   --social-x: #f0eee9;
+  --social-x-soft: rgb(240 238 233 / 0.14);
 }
 
 /* If the visitor has not chosen, follow the system. The toggle sets
@@ -92,7 +96,9 @@
     --card-inner-muted: #9c9991;
 
     --social-github: #f0eee9;
+    --social-github-soft: rgb(240 238 233 / 0.14);
     --social-x: #f0eee9;
+    --social-x-soft: rgb(240 238 233 / 0.14);
   }
 }
 
@@ -206,6 +212,14 @@ a[href] {
 
 .nav-link[aria-current="page"] {
   color: var(--color-accent) !important;
+}
+
+.footer-social-icon {
+  color: var(--color-ink-soft);
+}
+.footer-social-icon:hover,
+.footer-social-icon:focus-visible {
+  color: var(--social-brand);
 }
 
 /* -----------------------------------------------------------------------------
@@ -365,29 +379,3 @@ a[href] {
   }
 }
 
-/* -----------------------------------------------------------------------------
-   Screenshot strip — horizontal scroll on project detail pages. The strip
-   extends past the right edge of its parent column into the viewport
-   gutter (where the map used to live).
-   ---------------------------------------------------------------------------*/
-
-.scroll-strip {
-  width: 100%;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-rule) transparent;
-  cursor: grab;
-  overscroll-behavior-x: contain;
-}
-.scroll-strip:active {
-  cursor: grabbing;
-}
-.scroll-strip::-webkit-scrollbar {
-  height: 6px;
-}
-.scroll-strip::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scroll-strip::-webkit-scrollbar-thumb {
-  background: var(--color-rule);
-  border-radius: 999px;
-}
