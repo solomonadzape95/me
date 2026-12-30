@@ -24,41 +24,38 @@ const isActive = (pathname: string, href: string) =>
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /**
- * Half-pyramid of large squares peaking on the right side (4x4 grid) with
- * intentionally missing tiles. Filled tiles show the site's accent-colored
- * `/patterns/pattern.svg` doodle pattern, and one featured tile displays the
- * site avatar/logo.
+ * Bold asymmetrical Bauhaus mosaic of large squares on the right side of the
+ * mobile menu. Pattern tiles window into the site's accent-colored
+ * `/patterns/pattern.svg`, and one featured square displays the site logo.
  */
-type PyramidCell = { row: number; col: number; logo?: true };
+type MosaicCell = { row: number; col: number; logo?: true };
 
-const PYRAMID_CELLS: Array<PyramidCell | null> = [
-  // row 0 (peak on right)
-  null, null, null, { row: 0, col: 3 },
-  // row 1
-  null, null, { row: 1, col: 2 }, { row: 1, col: 3 },
-  // row 2 (col 2 missing; site logo in col 3)
-  null, { row: 2, col: 1 }, null, { row: 2, col: 3, logo: true },
-  // row 3 (base, col 1 missing)
-  { row: 3, col: 0 }, null, { row: 3, col: 2 }, { row: 3, col: 3 },
+const MOSAIC_CELLS: Array<MosaicCell | null> = [
+  // row 0
+  null, { row: 0, col: 1 },
+  // row 1 (site logo in right tile)
+  { row: 1, col: 0 }, { row: 1, col: 1, logo: true },
+  // row 2
+  null, { row: 2, col: 1 },
+  // row 3
+  { row: 3, col: 0 }, null,
 ];
 
 const TILE_SIZE =
-  "h-12 w-12 min-[420px]:h-14 min-[420px]:w-14 sm:h-[4.25rem] sm:w-[4.25rem]";
+  "h-[4.75rem] w-[4.75rem] min-[420px]:h-24 min-[420px]:w-24 sm:h-28 sm:w-28";
 
-const MenuPyramidPattern = ({ open }: { open: boolean }) => (
+const MenuMosaic = ({ open }: { open: boolean }) => (
   <div
     aria-hidden="true"
-    className="pointer-events-none grid grid-cols-4 gap-2 select-none"
+    className="pointer-events-none grid grid-cols-2 gap-2.5 select-none"
   >
-    {PYRAMID_CELLS.map((cell, index) => {
+    {MOSAIC_CELLS.map((cell, index) => {
       if (!cell) {
         return <span key={`empty-${index}`} className={TILE_SIZE} />;
       }
-      const delay = open
-        ? `${90 + (cell.row * 3 + (3 - cell.col)) * 28}ms`
-        : "0ms";
-      const posX = `${cell.col * 30}%`;
-      const posY = `${cell.row * 30}%`;
+      const delay = open ? `${80 + index * 32}ms` : "0ms";
+      const posX = `${cell.col * 45 + 15}%`;
+      const posY = `${cell.row * 28 + 5}%`;
       return (
         <span
           key={`tile-${cell.row}-${cell.col}`}
@@ -70,7 +67,7 @@ const MenuPyramidPattern = ({ open }: { open: boolean }) => (
               : "color-mix(in srgb, var(--color-accent) 20%, var(--color-paper))",
           }}
           className={
-            "relative block overflow-hidden rounded-[8px] transition-[opacity,transform] duration-350 " +
+            "relative block overflow-hidden rounded-[12px] transition-[opacity,transform] duration-350 " +
             TILE_SIZE +
             " " +
             (open ? "scale-100 opacity-100" : "scale-75 opacity-0")
@@ -81,7 +78,7 @@ const MenuPyramidPattern = ({ open }: { open: boolean }) => (
               src="/avatar.jpeg"
               alt=""
               fill
-              sizes="72px"
+              sizes="112px"
               className="object-cover"
             />
           ) : (
@@ -92,8 +89,8 @@ const MenuPyramidPattern = ({ open }: { open: boolean }) => (
                 WebkitMaskImage: 'url("/patterns/pattern.svg")',
                 maskRepeat: "no-repeat",
                 WebkitMaskRepeat: "no-repeat",
-                maskSize: "280px auto",
-                WebkitMaskSize: "280px auto",
+                maskSize: "340px auto",
+                WebkitMaskSize: "340px auto",
                 maskPosition: `${posX} ${posY}`,
                 WebkitMaskPosition: `${posX} ${posY}`,
               }}
@@ -347,7 +344,7 @@ export const SiteHeader = () => {
           </nav>
 
           <div className="shrink-0 self-center">
-            <MenuPyramidPattern open={menuOpen} />
+            <MenuMosaic open={menuOpen} />
           </div>
         </div>
 
