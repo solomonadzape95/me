@@ -3,7 +3,7 @@
 import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -46,9 +46,14 @@ type ShotBlock = {
   images: string[];
 };
 
-type RadiusMode = "soft" | "none";
-type LayoutMode = "reference" | "reimagined";
-type StackMode = "star" | "hash";
+type LightboxImage = {
+  src: string;
+  alt: string;
+};
+
+type FlowItem =
+  | { kind: "block"; block: ShotBlock }
+  | { kind: "section"; section: CaseStudySection; id: string };
 
 /**
  * Pairs screenshots into alternating full-width frames and 2-column pairs.
@@ -80,6 +85,16 @@ const groupShots = (shots: string[]): ShotBlock[] => {
   return blocks;
 };
 
+const slugifyHeading = (heading: string) =>
+  heading
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const markClassFor = (slug: string) =>
+  slug === "pond" ? "pond-card-logo rounded-[8px]" : "rounded-[8px]";
+
 const ProjectProse = ({
   markdown,
   className = "",
@@ -106,7 +121,7 @@ const ProjectProse = ({
         p: (props) => (
           <p
             {...props}
-            className="text-[0.98rem] leading-relaxed text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
+            className="text-[1.02rem] leading-relaxed text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
           />
         ),
         ul: (props) => <ul {...props} className="list-none space-y-2 pl-0" />,
@@ -116,7 +131,7 @@ const ProjectProse = ({
         li: (props) => (
           <li
             {...props}
-            className="grid grid-cols-[1ch_minmax(0,1fr)] gap-2 text-[0.98rem] leading-relaxed text-(--color-ink-soft) before:content-['·'] before:text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
+            className="grid grid-cols-[1ch_minmax(0,1fr)] gap-2 text-[1.02rem] leading-relaxed text-(--color-ink-soft) before:content-['·'] before:text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
           />
         ),
         a: (props) => (
@@ -139,7 +154,7 @@ const ProjectProse = ({
         blockquote: (props) => (
           <blockquote
             {...props}
-            className="border-l-2 border-(--color-rule) pl-4 text-[0.98rem] italic text-(--color-ink-soft)"
+            className="border-l-2 border-(--color-rule) pl-4 text-[1.02rem] italic text-(--color-ink-soft)"
           />
         ),
       }}
@@ -153,161 +168,45 @@ const ShotFigure = ({
   src,
   alt,
   sizes,
-  radiusClass,
   pair = false,
+  onOpen,
 }: {
   src: string;
   alt: string;
   sizes: string;
-  radiusClass: string;
   pair?: boolean;
+  onOpen: (image: LightboxImage) => void;
 }) => (
   <figure
     className={
-      "overflow-hidden bg-(--color-surface) " +
-      radiusClass +
-      (pair ? " aspect-[16/10]" : "")
-    }
-  >
-    <Image
-      src={src}
-      alt={alt}
-      width={1600}
-      height={1000}
-      sizes={sizes}
-      className={
-        pair
-          ? "block h-full w-full object-cover"
-          : "block h-auto w-full"
-      }
-    />
-  </figure>
-);
-
-const markClassFor = (slug: string) =>
-  slug === "pond" ? "pond-card-logo rounded-[8px]" : "rounded-[8px]";
-
-const LeadQa = ({
-  section,
-  variant,
-}: {
-  section: CaseStudySection;
-  variant: LayoutMode;
-}) => (
-  <section
-    className={
-      "grid gap-5 border-b border-(--color-rule) pb-8 " +
-      (variant === "reference"
-        ? "md:grid-cols-2 md:gap-10"
-        : "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12")
-    }
-  >
-    <h2 className="text-balance font-display text-[clamp(1.5rem,2.7vw,2.35rem)] font-semibold leading-[1.14] tracking-[-0.025em] text-(--color-ink)">
-      {section.heading}
-    </h2>
-    <div className="md:pt-1">
-      <ProjectProse markdown={section.body} />
-    </div>
-  </section>
-);
-
-const QaBlock = ({
-  heading,
-  body,
-  open,
-  onToggle,
-  number,
-  card = false,
-}: {
-  heading: string;
-  body: string;
-  open: boolean;
-  onToggle: () => void;
-  number?: string;
-  card?: boolean;
-}) => (
-  <section
-    className={
-      "transition-colors " +
-      (card
-        ? "rounded-[10px] border border-(--color-rule) bg-(--color-surface)/60"
-        : "border-b border-(--color-rule) last:border-b-0")
+      "overflow-hidden rounded-[6px] border-0 bg-(--color-surface) outline-none ring-0 " +
+      (pair ? "aspect-[16/10]" : "")
     }
   >
     <button
       type="button"
-      onClick={onToggle}
-      aria-expanded={open}
+      onClick={() => onOpen({ src, alt })}
+      aria-label={`enlarge screenshot: ${alt}`}
       className={
-        "group flex w-full items-start justify-between gap-4 text-left " +
-        (card ? "px-4 py-4 sm:px-5" : "py-4")
+        "block w-full cursor-zoom-in border-0 p-0 text-left outline-none ring-0 focus-visible:outline-none " +
+        (pair ? "h-full" : "")
       }
     >
-      <span className="flex min-w-0 items-start gap-3">
-        {number ? (
-          <span className="label-mono shrink-0 pt-1 text-[0.68rem] tabular-nums">
-            {number}
-          </span>
-        ) : null}
-        <span className="font-display text-[1.02rem] font-semibold leading-snug tracking-[-0.01em] text-(--color-ink) transition-colors group-hover:text-(--color-accent)">
-          {heading}
-        </span>
-      </span>
-      <span
-        aria-hidden="true"
-        className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-(--color-rule) font-mono text-[0.78rem] leading-none text-(--color-ink-soft) transition-colors group-hover:border-(--color-accent) group-hover:text-(--color-accent)"
-      >
-        {open ? "−" : "+"}
-      </span>
+      <Image
+        src={src}
+        alt={alt}
+        width={1600}
+        height={1000}
+        sizes={sizes}
+        className={
+          "border-0 outline-none ring-0 " +
+          (pair
+            ? "block h-full w-full object-cover"
+            : "block h-auto w-full")
+        }
+      />
     </button>
-    <div
-      className={
-        "grid transition-[grid-template-rows] duration-300 ease-out " +
-        (open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")
-      }
-    >
-      <div className="overflow-hidden">
-        <div className={card ? "px-4 pb-4 sm:px-5" : "pb-4"}>
-          <ProjectProse markdown={body} />
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-const QaToolbar = ({
-  allOpen,
-  allClosed,
-  onExpandAll,
-  onCollapseAll,
-}: {
-  allOpen: boolean;
-  allClosed: boolean;
-  onExpandAll: () => void;
-  onCollapseAll: () => void;
-}) => (
-  <div className="flex items-center justify-between gap-4">
-    <span className="label-mono text-[0.68rem]">q&amp;a</span>
-    <div className="flex items-center gap-2 font-mono text-[0.72rem] text-(--color-ink-soft)">
-      <button
-        type="button"
-        onClick={onExpandAll}
-        disabled={allOpen}
-        className="link-underline transition-colors hover:text-(--color-accent) disabled:opacity-35"
-      >
-        expand all
-      </button>
-      <span className="opacity-40">/</span>
-      <button
-        type="button"
-        onClick={onCollapseAll}
-        disabled={allClosed}
-        className="link-underline transition-colors hover:text-(--color-accent) disabled:opacity-35"
-      >
-        collapse all
-      </button>
-    </div>
-  </div>
+  </figure>
 );
 
 const ProjectLinks = ({ project }: { project: CaseStudyProject }) => {
@@ -338,61 +237,6 @@ const ProjectLinks = ({ project }: { project: CaseStudyProject }) => {
           <span className="link-underline">source</span>
         </a>
       ) : null}
-    </div>
-  );
-};
-
-const StackDisplay = ({
-  stack,
-  mode,
-  onToggle,
-  compact = false,
-}: {
-  stack: string[];
-  mode: StackMode;
-  onToggle: () => void;
-  compact?: boolean;
-}) => {
-  const text =
-    mode === "star"
-      ? stack.join(" * ")
-      : stack.map((tag) => `#${tag}`).join(" ");
-  return (
-    <div
-      className={
-        compact
-          ? "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"
-          : "space-y-1.5"
-      }
-    >
-      <div className="flex shrink-0 items-center gap-2">
-        <span className="label-mono text-[0.66rem]">stack</span>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-label={`stack format: ${
-            mode === "star" ? "asterisk separated" : "hash prefixed"
-          }; click to switch`}
-          className="inline-flex items-center gap-0.5 font-mono text-[0.72rem] leading-none text-(--color-ink-soft) transition-colors hover:text-(--color-ink)"
-        >
-          <span className={mode === "star" ? "text-(--color-ink)" : "opacity-40"}>
-            *
-          </span>
-          <span className="opacity-25">/</span>
-          <span className={mode === "hash" ? "text-(--color-ink)" : "opacity-40"}>
-            #
-          </span>
-        </button>
-      </div>
-      <p
-        title={text}
-        className={
-          "font-mono leading-relaxed text-(--color-ink-soft) " +
-          (compact ? "max-w-[26rem] truncate text-[0.72rem]" : "text-[0.78rem]")
-        }
-      >
-        {text}
-      </p>
     </div>
   );
 };
@@ -439,167 +283,52 @@ const Switch = ({
   </div>
 );
 
-const Segmented = <T extends string,>({
+const EditorialSection = ({
+  section,
   id,
-  label,
-  value,
-  options,
-  onChange,
 }: {
+  section: CaseStudySection;
   id: string;
-  label: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (next: T) => void;
 }) => (
-  <div className="flex items-center gap-2">
-    <span id={id} className="label-mono text-[0.66rem]">
-      {label}
-    </span>
-    <div
-      role="group"
-      aria-labelledby={id}
-      className="inline-flex items-center rounded-full border border-(--color-rule) p-0.5 font-mono text-[0.7rem] leading-none"
-    >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={value === option.value}
-          onClick={() => onChange(option.value)}
-          className={
-            "rounded-full px-2.5 py-1 transition-colors " +
-            (value === option.value
-              ? "bg-(--color-ink) text-(--color-paper)"
-              : "text-(--color-ink-soft) hover:text-(--color-ink)")
-          }
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  </div>
-);
-
-const Toggles = ({
-  tldr,
-  setTldr,
-  radius,
-  setRadius,
-  layout,
-  setLayout,
-  compact = false,
-}: {
-  tldr: boolean;
-  setTldr: (next: boolean) => void;
-  radius: RadiusMode;
-  setRadius: (next: RadiusMode) => void;
-  layout: LayoutMode;
-  setLayout: (next: LayoutMode) => void;
-  compact?: boolean;
-}) => (
-  <div
-    className={
-      compact ? "flex flex-wrap items-center gap-x-4 gap-y-2" : "space-y-3"
-    }
+  <section
+    id={id}
+    className="scroll-mt-8 border-t border-(--color-rule) pt-8"
   >
-    <Switch id="tldr-switch" label="tldr" checked={tldr} onChange={setTldr} />
-    <Segmented
-      id="radius-toggle"
-      label="radius"
-      value={radius}
-      onChange={setRadius}
-      options={[
-        { value: "soft", label: "soft" },
-        { value: "none", label: "none" },
-      ]}
-    />
-    <Segmented
-      id="layout-toggle"
-      label="layout"
-      value={layout}
-      onChange={setLayout}
-      options={[
-        { value: "reference", label: "reference" },
-        { value: "reimagined", label: "reimagined" },
-      ]}
-    />
-  </div>
+    <h2 className="font-display text-[clamp(1.25rem,1.7vw,1.55rem)] font-semibold leading-snug tracking-[-0.02em] text-(--color-ink)">
+      {section.heading}
+    </h2>
+    <div className="mt-4">
+      <ProjectProse markdown={section.body} />
+    </div>
+  </section>
 );
-
-const MediaBlock = ({
-  block,
-  altBase,
-  shots,
-  radiusClass,
-  stacked = false,
-  sizesFull,
-  sizesPair,
-}: {
-  block: ShotBlock;
-  altBase: string;
-  shots: string[];
-  radiusClass: string;
-  stacked?: boolean;
-  sizesFull: string;
-  sizesPair: string;
-}) => {
-  if (block.kind === "pair") {
-    return (
-      <div
-        className={
-          stacked ? "grid grid-cols-1 gap-3" : "grid grid-cols-2 gap-3 sm:gap-4"
-        }
-      >
-        {block.images.map((src) => (
-          <ShotFigure
-            key={src}
-            src={src}
-            alt={`${altBase} screenshot ${shots.indexOf(src) + 1}`}
-            sizes={sizesPair}
-            radiusClass={radiusClass}
-            pair
-          />
-        ))}
-      </div>
-    );
-  }
-  return (
-    <ShotFigure
-      src={block.images[0]}
-      alt={`${altBase} screenshot ${shots.indexOf(block.images[0]) + 1}`}
-      sizes={sizesFull}
-      radiusClass={radiusClass}
-    />
-  );
-};
 
 const Gallery = ({
   blocks,
   name,
   shots,
-  radiusClass,
+  onOpen,
 }: {
   blocks: ShotBlock[];
   name: string;
   shots: string[];
-  radiusClass: string;
+  onOpen: (image: LightboxImage) => void;
 }) => (
   <div className="space-y-5">
     {blocks.map((block) =>
       block.kind === "pair" ? (
         <div
           key={`gallery-${block.images[0]}`}
-          className="grid gap-4 sm:grid-cols-2 sm:gap-5"
+          className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5"
         >
           {block.images.map((src) => (
             <ShotFigure
               key={src}
               src={src}
               alt={`${name} screenshot ${shots.indexOf(src) + 1}`}
-              sizes="(min-width: 1024px) 28rem, 50vw"
-              radiusClass={radiusClass}
+              sizes="(min-width: 768px) 50vw, calc(100vw - 3rem)"
               pair
+              onOpen={onOpen}
             />
           ))}
         </div>
@@ -609,11 +338,42 @@ const Gallery = ({
           src={block.images[0]}
           alt={`${name} screenshot ${shots.indexOf(block.images[0]) + 1}`}
           sizes="(min-width: 1024px) 60rem, calc(100vw - 3rem)"
-          radiusClass={radiusClass}
+          onOpen={onOpen}
         />
       ),
     )}
   </div>
+);
+
+const NeighborMark = ({ project }: { project: NeighborProject }) => (
+  <>
+    <span className="inline-flex shrink-0 sm:hidden">
+      <ProjectMark
+        name={project.name}
+        slug={project.slug}
+        logo={project.logo}
+        size={32}
+        colorful
+        className={
+          markClassFor(project.slug) +
+          " transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
+        }
+      />
+    </span>
+    <span className="hidden shrink-0 sm:inline-flex">
+      <ProjectMark
+        name={project.name}
+        slug={project.slug}
+        logo={project.logo}
+        size={48}
+        colorful
+        className={
+          markClassFor(project.slug) +
+          " transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
+        }
+      />
+    </span>
+  </>
 );
 
 export const ProjectCaseStudy = ({
@@ -625,380 +385,387 @@ export const ProjectCaseStudy = ({
   nextProject,
 }: Props) => {
   const [tldr, setTldr] = useState(false);
-  const [radius, setRadius] = useState<RadiusMode>("soft");
-  const [layout, setLayout] = useState<LayoutMode>("reference");
-  const [stackMode, setStackMode] = useState<StackMode>("star");
-  const [collapsed, setCollapsed] = useState<Record<number, boolean>>({});
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
+  const [activeSection, setActiveSection] = useState("section-overview");
 
-  const radiusClass = radius === "soft" ? "rounded-[6px]" : "rounded-none";
-  const shotBlocks = groupShots(shots);
-  const lead = sections[0];
-  const storySections = sections.slice(1);
-
-  const isOpen = (index: number) => !collapsed[index];
-  const toggleSection = (index: number) =>
-    setCollapsed((prev) => ({ ...prev, [index]: !prev[index] }));
-  const allOpen = storySections.every((_, index) => !collapsed[index]);
-  const allClosed =
-    storySections.length > 0 &&
-    storySections.every((_, index) => Boolean(collapsed[index]));
-  const expandAll = () => setCollapsed({});
-  const collapseAll = () =>
-    setCollapsed(
-      storySections.reduce<Record<number, boolean>>((acc, _, index) => {
-        acc[index] = true;
-        return acc;
-      }, {}),
-    );
-
-  const flowCount = Math.max(shotBlocks.length, storySections.length);
-  const flow: Array<
-    | { kind: "shots"; block: ShotBlock }
-    | { kind: "section"; section: CaseStudySection; index: number }
-  > = [];
-  for (let i = 0; i < flowCount; i += 1) {
-    if (i < shotBlocks.length) {
-      flow.push({ kind: "shots", block: shotBlocks[i] });
-    }
-    if (i < storySections.length) {
-      flow.push({ kind: "section", section: storySections[i], index: i });
-    }
-  }
-
-  const rowCount = Math.max(shotBlocks.length, storySections.length);
-  const mediaByRow = new Map<number, ShotBlock>();
-  if (shotBlocks.length > 0 && rowCount > 0) {
-    if (shotBlocks.length >= rowCount) {
-      shotBlocks.forEach((block, index) => mediaByRow.set(index, block));
-    } else {
-      shotBlocks.forEach((block, index) => {
-        const position =
-          shotBlocks.length === 1
-            ? 0
-            : Math.round(
-                (index * (rowCount - 1)) / (shotBlocks.length - 1),
-              );
-        mediaByRow.set(position, block);
-      });
-    }
-  }
-
-  const toggleStackMode = () =>
-    setStackMode((value) => (value === "star" ? "hash" : "star"));
-
-  const togglesNode = (
-    <Toggles
-      tldr={tldr}
-      setTldr={setTldr}
-      radius={radius}
-      setRadius={setRadius}
-      layout={layout}
-      setLayout={setLayout}
-    />
+  const problemSection =
+    sections.find((s) => s.heading.trim().toLowerCase() === "problem") ??
+    sections[0];
+  const solutionSection =
+    sections.find((s) => s.heading.trim().toLowerCase() === "solution") ??
+    sections.find((s) => s !== problemSection);
+  const storySections = sections.filter(
+    (s) => s !== problemSection && s !== solutionSection,
   );
+
+  const storySectionIds = storySections.map(
+    (section, index) =>
+      `section-${slugifyHeading(section.heading) || String(index + 1)}`,
+  );
+  const storyIdsKey = storySectionIds.join(",");
+
+  const shotBlocks = groupShots(shots);
+
+  const navItems = [
+    { id: "section-overview", label: "problem & solution" },
+    ...storySections.map((section, index) => ({
+      id: storySectionIds[index],
+      label: section.heading.toLowerCase(),
+    })),
+  ];
+
+  useEffect(() => {
+    if (tldr) return;
+    const ids = ["section-overview", ...storyIdsKey.split(",").filter(Boolean)];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        if (visible.size > 0) {
+          const firstVisible = ids.find((id) => visible.has(id));
+          if (firstVisible) setActiveSection(firstVisible);
+        }
+      },
+      { rootMargin: "-15% 0px -60% 0px", threshold: 0 },
+    );
+    elements.forEach((element) => observer.observe(element));
+
+    const onScroll = () => {
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+        setActiveSection(ids[ids.length - 1]);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [tldr, storyIdsKey]);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [lightbox]);
+
+  const flow: FlowItem[] = [];
+  {
+    let sectionCursor = 0;
+    shotBlocks.forEach((block, index) => {
+      flow.push({ kind: "block", block });
+      if (sectionCursor >= storySections.length) return;
+      const isPair = block.kind === "pair";
+      const isLastBlock = index === shotBlocks.length - 1;
+      const remainingPairsAfter = shotBlocks
+        .slice(index + 1)
+        .filter((b) => b.kind === "pair").length;
+      const remainingSections = storySections.length - sectionCursor;
+      if (isPair || remainingSections >= remainingPairsAfter || isLastBlock) {
+        flow.push({
+          kind: "section",
+          section: storySections[sectionCursor],
+          id: storySectionIds[sectionCursor],
+        });
+        sectionCursor += 1;
+      }
+    });
+    while (sectionCursor < storySections.length) {
+      flow.push({
+        kind: "section",
+        section: storySections[sectionCursor],
+        id: storySectionIds[sectionCursor],
+      });
+      sectionCursor += 1;
+    }
+  }
+
+  const flowNodes: ReactNode[] = [];
+  for (let i = 0; i < flow.length; i += 1) {
+    const item = flow[i];
+    if (item.kind === "block") {
+      const next = flow[i + 1];
+      if (item.block.kind === "pair" && next?.kind === "section") {
+        const [first, second] = item.block.images;
+        flowNodes.push(
+          <div
+            key={`pair-section-${first}`}
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-4 md:gap-y-10"
+          >
+            <div className="order-1 min-w-0 md:order-1">
+              <ShotFigure
+                src={first}
+                alt={`${project.name} screenshot ${shots.indexOf(first) + 1}`}
+                sizes="(min-width: 1024px) 23rem, (min-width: 768px) 50vw, calc(100vw - 3rem)"
+                pair
+                onOpen={setLightbox}
+              />
+            </div>
+            <div className="order-3 min-w-0 md:order-2">
+              <ShotFigure
+                src={second}
+                alt={`${project.name} screenshot ${shots.indexOf(second) + 1}`}
+                sizes="(min-width: 1024px) 23rem, (min-width: 768px) 50vw, calc(100vw - 3rem)"
+                pair
+                onOpen={setLightbox}
+              />
+            </div>
+            <div className="order-2 min-w-0 md:order-3 md:col-span-2">
+              <EditorialSection section={next.section} id={next.id} />
+            </div>
+          </div>,
+        );
+        i += 1;
+        continue;
+      }
+
+      if (item.block.kind === "pair") {
+        flowNodes.push(
+          <div
+            key={`shots-${item.block.images[0]}`}
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5"
+          >
+            {item.block.images.map((src) => (
+              <ShotFigure
+                key={src}
+                src={src}
+                alt={`${project.name} screenshot ${shots.indexOf(src) + 1}`}
+                sizes="(min-width: 1024px) 23rem, (min-width: 768px) 50vw, calc(100vw - 3rem)"
+                pair
+                onOpen={setLightbox}
+              />
+            ))}
+          </div>,
+        );
+        continue;
+      }
+
+      const src = item.block.images[0];
+      flowNodes.push(
+        <ShotFigure
+          key={`shots-${src}`}
+          src={src}
+          alt={`${project.name} screenshot ${shots.indexOf(src) + 1}`}
+          sizes="(min-width: 1024px) 46rem, calc(100vw - 3rem)"
+          onOpen={setLightbox}
+        />,
+      );
+      continue;
+    }
+
+    flowNodes.push(
+      <EditorialSection
+        key={`section-${item.id}`}
+        section={item.section}
+        id={item.id}
+      />,
+    );
+  }
 
   return (
     <article className="w-full space-y-8">
       {heroImage ? (
-        <div
-          className={
-            "relative h-[45vh] max-h-[540px] min-h-[280px] w-full overflow-hidden bg-(--color-surface) " +
-            radiusClass
-          }
-        >
+        <div className="relative aspect-[21/8] w-full overflow-hidden rounded-[6px] border-0 bg-(--color-surface) outline-none ring-0 lg:aspect-auto lg:h-[45vh] lg:min-h-[300px] lg:max-h-[520px]">
           <Image
             src={heroImage}
             alt={`${project.name} project preview`}
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="border-0 object-cover outline-none ring-0"
           />
         </div>
       ) : null}
 
-      {layout === "reference" ? (
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-12">
-          <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <ProjectMark
-                  name={project.name}
-                  slug={project.slug}
-                  logo={project.logo}
-                  size={40}
-                  colorful
-                  className={markClassFor(project.slug)}
-                />
-                <h1 className="font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.02em] text-(--color-ink)">
-                  {project.name}
-                </h1>
-              </div>
-              <p className="text-[0.88rem] leading-relaxed text-(--color-ink-soft)">
-                {project.description}
-              </p>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-12">
+        <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <ProjectMark
+                name={project.name}
+                slug={project.slug}
+                logo={project.logo}
+                size={40}
+                colorful
+                className={markClassFor(project.slug)}
+              />
+              <h1 className="font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.02em] text-(--color-ink)">
+                {project.name}
+              </h1>
             </div>
+            <p className="text-[0.88rem] leading-relaxed text-(--color-ink-soft)">
+              {project.description}
+            </p>
+          </div>
 
-            <dl className="space-y-2 border-t border-(--color-rule) pt-4 text-[0.82rem]">
-              {project.year ? (
-                <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-baseline gap-3">
-                  <dt className="label-mono text-[0.68rem]">year</dt>
-                  <dd className="font-mono text-(--color-ink)">
-                    {project.year}
-                  </dd>
-                </div>
-              ) : null}
-              {project.status ? (
-                <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-baseline gap-3">
-                  <dt className="label-mono text-[0.68rem]">status</dt>
-                  <dd className="font-mono text-(--color-ink)">
-                    {project.status.replace("-", " ")}
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-
-            <ProjectLinks project={project} />
-
+          <dl className="space-y-2.5 border-t border-(--color-rule) pt-5 text-[0.82rem]">
+            {project.year ? (
+              <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-baseline gap-3">
+                <dt className="label-mono text-[0.68rem]">year</dt>
+                <dd className="font-mono text-(--color-ink)">{project.year}</dd>
+              </div>
+            ) : null}
+            {project.status ? (
+              <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-baseline gap-3">
+                <dt className="label-mono text-[0.68rem]">status</dt>
+                <dd className="font-mono text-(--color-ink)">
+                  {project.status.replace("-", " ")}
+                </dd>
+              </div>
+            ) : null}
             {project.stack.length > 0 ? (
-              <StackDisplay
-                stack={project.stack}
-                mode={stackMode}
-                onToggle={toggleStackMode}
-              />
-            ) : null}
-
-            <div className="space-y-3 border-t border-(--color-rule) pt-5">
-              {togglesNode}
-            </div>
-          </aside>
-
-          <div className="min-w-0 space-y-10">
-            {lead ? (
-              <LeadQa section={lead} variant="reference" />
-            ) : (
-              <p className="max-w-[34ch] font-display text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-(--color-ink)">
-                {project.description}
-              </p>
-            )}
-
-            {!tldr && storySections.length > 0 ? (
-              <QaToolbar
-                allOpen={allOpen}
-                allClosed={allClosed}
-                onExpandAll={expandAll}
-                onCollapseAll={collapseAll}
-              />
-            ) : null}
-
-            {tldr ? (
-              <Gallery
-                blocks={shotBlocks}
-                name={project.name}
-                shots={shots}
-                radiusClass={radiusClass}
-              />
-            ) : (
-              flow.map((item) => {
-                if (item.kind === "section") {
-                  return (
-                    <QaBlock
-                      key={`section-${item.index}`}
-                      heading={item.section.heading}
-                      body={item.section.body}
-                      open={isOpen(item.index)}
-                      onToggle={() => toggleSection(item.index)}
-                    />
-                  );
-                }
-                return (
-                  <MediaBlock
-                    key={`shots-${item.block.images[0]}`}
-                    block={item.block}
-                    altBase={project.name}
-                    shots={shots}
-                    radiusClass={radiusClass}
-                    sizesFull="(min-width: 1024px) 46rem, calc(100vw - 3rem)"
-                    sizesPair="(min-width: 1024px) 22rem, 50vw"
-                  />
-                );
-              })
-            )}
-          </div>
-        </div>
-      ) : (
-        <>
-          <div className="sticky top-0 z-30 -mx-4 border-b border-(--color-rule) bg-(--color-paper) px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-            <div className="flex flex-col gap-3 py-3 xl:flex-row xl:items-center xl:justify-between">
-              <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-                <div className="flex items-center gap-2.5">
-                  <ProjectMark
-                    name={project.name}
-                    slug={project.slug}
-                    logo={project.logo}
-                    size={28}
-                    colorful
-                    className={markClassFor(project.slug)}
-                  />
-                  <h1 className="font-display text-[1.25rem] font-semibold leading-none tracking-[-0.02em] text-(--color-ink)">
-                    {project.name}
-                  </h1>
-                </div>
-                <span className="label-mono text-[0.68rem]">
-                  {project.year}
-                  {project.status
-                    ? ` · ${project.status.replace("-", " ")}`
-                    : ""}
-                </span>
-                {project.stack.length > 0 ? (
-                  <div className="min-w-0">
-                    <StackDisplay
-                      stack={project.stack}
-                      mode={stackMode}
-                      onToggle={toggleStackMode}
-                      compact
-                    />
-                  </div>
-                ) : null}
-                <ProjectLinks project={project} />
+              <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-start gap-3">
+                <dt className="label-mono pt-0.5 text-[0.68rem]">stack</dt>
+                <dd className="font-mono text-[0.78rem] leading-relaxed text-(--color-ink-soft)">
+                  {project.stack.map((tag, index) => (
+                    <span key={tag}>
+                      {tag}
+                      {index < project.stack.length - 1 ? (
+                        <span className="mx-0.5 font-semibold text-(--color-ink)">
+                          *
+                        </span>
+                      ) : null}
+                    </span>
+                  ))}
+                </dd>
               </div>
-              <div className="shrink-0">
-                <Toggles
-                  tldr={tldr}
-                  setTldr={setTldr}
-                  radius={radius}
-                  setRadius={setRadius}
-                  layout={layout}
-                  setLayout={setLayout}
-                  compact
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-10 pt-2">
-            {lead ? (
-              <LeadQa section={lead} variant="reimagined" />
-            ) : (
-              <p className="max-w-[34ch] font-display text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-(--color-ink)">
-                {project.description}
-              </p>
-            )}
-
-            {!tldr && storySections.length > 0 ? (
-              <QaToolbar
-                allOpen={allOpen}
-                allClosed={allClosed}
-                onExpandAll={expandAll}
-                onCollapseAll={collapseAll}
-              />
             ) : null}
+          </dl>
 
-            {tldr ? (
-              <Gallery
-                blocks={shotBlocks}
-                name={project.name}
-                shots={shots}
-                radiusClass={radiusClass}
-              />
-            ) : (
-              <div className="space-y-10 lg:space-y-14">
-                {Array.from({ length: rowCount }, (_, index) => {
-                  const section = storySections[index];
-                  const media = mediaByRow.get(index);
-                  const mediaFirst = index % 2 === 0;
-                  const number = String(index + 1).padStart(2, "0");
+          <ProjectLinks project={project} />
 
-                  const mediaNode = media ? (
-                    <MediaBlock
-                      block={media}
-                      altBase={project.name}
-                      shots={shots}
-                      radiusClass={radiusClass}
-                      stacked
-                      sizesFull="(min-width: 1024px) 34rem, calc(100vw - 3rem)"
-                      sizesPair="(min-width: 1024px) 34rem, calc(100vw - 3rem)"
-                    />
-                  ) : null;
-                  const qaNode = section ? (
-                    <QaBlock
-                      heading={section.heading}
-                      body={section.body}
-                      open={isOpen(index)}
-                      onToggle={() => toggleSection(index)}
-                      number={number}
-                      card
-                    />
-                  ) : null;
-
+          {!tldr ? (
+            <nav
+              aria-label="article sections"
+              className="border-t border-(--color-rule) pt-5"
+            >
+              <p className="label-mono text-[0.66rem]">index</p>
+              <ul className="mt-3 space-y-1">
+                {navItems.map((item) => {
+                  const active = activeSection === item.id;
                   return (
-                    <div
-                      key={`row-${index}`}
-                      className="grid items-start gap-5 lg:grid-cols-12 lg:gap-8"
-                    >
-                      {mediaNode && qaNode ? (
-                        mediaFirst ? (
-                          <>
-                            <div className="lg:col-span-5">{mediaNode}</div>
-                            <div className="lg:col-span-7">{qaNode}</div>
-                          </>
-                        ) : (
-                          <>
-                            <div className="lg:col-span-7">{qaNode}</div>
-                            <div className="lg:col-span-5">{mediaNode}</div>
-                          </>
-                        )
-                      ) : (
-                        <div
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        aria-current={active ? "location" : undefined}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          document
+                            .getElementById(item.id)
+                            ?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
+                          setActiveSection(item.id);
+                          window.history.replaceState(
+                            null,
+                            "",
+                            `#${item.id}`,
+                          );
+                        }}
+                        className={
+                          "relative flex items-center py-0.5 pl-3 font-mono text-[0.78rem] leading-snug transition-colors " +
+                          (active
+                            ? "text-(--color-accent)"
+                            : "text-(--color-ink-soft) hover:text-(--color-ink)")
+                        }
+                      >
+                        <span
+                          aria-hidden="true"
                           className={
-                            mediaNode
-                              ? mediaFirst
-                                ? "lg:col-span-5"
-                                : "lg:col-span-7"
-                              : mediaFirst
-                                ? "lg:col-span-7"
-                                : "lg:col-span-7 lg:col-start-6"
+                            "absolute left-0 top-0 h-full w-[2px] rounded-full transition-colors " +
+                            (active
+                              ? "bg-(--color-accent)"
+                              : "bg-transparent")
                           }
-                        >
-                          {mediaNode ?? qaNode}
-                        </div>
-                      )}
-                    </div>
+                        />
+                        {item.label}
+                      </a>
+                    </li>
                   );
                 })}
-              </div>
-            )}
+              </ul>
+            </nav>
+          ) : null}
+
+          <div className="border-t border-(--color-rule) pt-5">
+            <Switch
+              id="tldr-switch"
+              label="tldr"
+              checked={tldr}
+              onChange={setTldr}
+            />
           </div>
-        </>
-      )}
+        </aside>
+
+        <div className="min-w-0 space-y-10 lg:space-y-12">
+          {problemSection || solutionSection ? (
+            <section id="section-overview" className="scroll-mt-8">
+              <div className="grid gap-8 md:grid-cols-2">
+                {problemSection ? (
+                  <div className="space-y-2.5">
+                    <h2 className="label-mono text-[0.68rem]">problem</h2>
+                    <ProjectProse markdown={problemSection.body} />
+                  </div>
+                ) : null}
+                {solutionSection ? (
+                  <div className="space-y-2.5">
+                    <h2 className="label-mono text-[0.68rem]">solution</h2>
+                    <ProjectProse markdown={solutionSection.body} />
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          ) : (
+            <p className="max-w-[34ch] font-display text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-(--color-ink)">
+              {project.description}
+            </p>
+          )}
+
+          {tldr ? (
+            <Gallery
+              blocks={shotBlocks}
+              name={project.name}
+              shots={shots}
+              onOpen={setLightbox}
+            />
+          ) : (
+            flowNodes
+          )}
+        </div>
+      </div>
 
       {prevProject || nextProject ? (
         <nav
           aria-label="project navigation"
-          className="grid gap-8 border-t border-(--color-rule) pt-8 sm:grid-cols-2 sm:gap-10"
+          className="grid grid-cols-2 items-center gap-3 border-t border-(--color-rule) pt-8 sm:gap-8"
         >
           {prevProject ? (
             <Link
               href={`/projects/${prevProject.slug}`}
-              className="group flex min-w-0 flex-col gap-2"
+              className="group flex min-w-0 flex-col justify-start gap-2 text-left"
             >
               <span className="label-mono text-[0.68rem]">← prev</span>
-              <span className="flex min-w-0 items-center gap-3">
-                <ProjectMark
-                  name={prevProject.name}
-                  slug={prevProject.slug}
-                  logo={prevProject.logo}
-                  size={52}
-                  colorful
-                  className={
-                    markClassFor(prevProject.slug) +
-                    " transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
-                  }
-                />
-                <span
-                  className="min-w-0 font-display font-semibold leading-[1.02] tracking-[-0.03em] text-(--color-ink) transition-colors group-hover:text-(--color-accent)"
-                  style={{ fontSize: "clamp(1.6rem, 3.2vw, 2.75rem)" }}
-                >
+              <span className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <NeighborMark project={prevProject} />
+                <span className="min-w-0 truncate font-display text-[1.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-(--color-ink) transition-colors group-hover:text-(--color-accent) sm:text-[clamp(1.6rem,3vw,2.6rem)]">
                   {prevProject.name}
                 </span>
               </span>
@@ -1009,33 +776,40 @@ export const ProjectCaseStudy = ({
           {nextProject ? (
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="group flex min-w-0 flex-col gap-2 sm:items-end"
+              className="group flex min-w-0 flex-col justify-end gap-2 text-right"
             >
               <span className="label-mono text-[0.68rem]">next →</span>
-              <span className="flex min-w-0 items-center gap-3">
-                <span
-                  className="min-w-0 font-display font-semibold leading-[1.02] tracking-[-0.03em] text-(--color-ink) transition-colors group-hover:text-(--color-accent)"
-                  style={{ fontSize: "clamp(1.6rem, 3.2vw, 2.75rem)" }}
-                >
+              <span className="flex min-w-0 items-center justify-end gap-2 sm:gap-3">
+                <span className="min-w-0 truncate font-display text-[1.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-(--color-ink) transition-colors group-hover:text-(--color-accent) sm:text-[clamp(1.6rem,3vw,2.6rem)]">
                   {nextProject.name}
                 </span>
-                <ProjectMark
-                  name={nextProject.name}
-                  slug={nextProject.slug}
-                  logo={nextProject.logo}
-                  size={52}
-                  colorful
-                  className={
-                    markClassFor(nextProject.slug) +
-                    " transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
-                  }
-                />
+                <NeighborMark project={nextProject} />
               </span>
             </Link>
           ) : (
             <span aria-hidden="true" />
           )}
         </nav>
+      ) : null}
+
+      {lightbox ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightbox.alt} enlarged`}
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-8"
+        >
+          <div className="pointer-events-none relative h-[88vh] w-[92vw]">
+            <Image
+              src={lightbox.src}
+              alt={lightbox.alt}
+              fill
+              sizes="92vw"
+              className="border-0 object-contain outline-none ring-0"
+            />
+          </div>
+        </div>
       ) : null}
     </article>
   );

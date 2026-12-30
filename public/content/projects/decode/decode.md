@@ -12,21 +12,26 @@ date: 2026-11-28
 status: shipped
 ---
 ## problem
-Murder-mystery games usually depend on a cloud model for every suspect reply, which adds latency, cost, and a network dependency. Decode splits the work: suspect interviews run on-device through Firebase AI Logic, while voice notes and the final verdict use the cloud.
 
-## my role
-I built the product end to end: the React and TypeScript interface, deterministic room director and intent graph, case data, on-device and cloud routing, evidence board, voice-note pipeline, IndexedDB persistence, and judge-mode trace.
+Murder-mystery games usually depend on a cloud model for every suspect reply, adding latency, cost, and a network dependency. Decode splits the work: suspect interviews run on-device through Firebase AI Logic, while voice notes and the final verdict use the cloud.
+
+## solution
+
+Decode is a **group-chat murder mystery** with **hybrid on-device + cloud routing** via the Chrome Prompt API and Firebase AI Logic. Suspect interviews run on-device with the full dossier, and the cloud fallback receives only a public-safe profile that omits culprit fields.
 
 ## decisions
-- Suspect dialogue runs on-device with the full dossier; the cloud fallback gets a public-safe profile that omits the culprit fields.
-- Priya and Rosa are authored and deterministic, so witness beats never depend on a model.
-- The verdict is a cloud call against the sealed truth sheet. The case itself is hand-authored and shipped as a sealed file for demo reliability.
-- Every reply is stamped ON-DEVICE, CLOUD, SCRIPTED, or CACHED with measured latency, and judge mode exposes the route trace.
+
+- Suspect dialogue runs **on-device** with the full dossier; the **cloud fallback** gets a public-safe profile that omits culprit fields.
+- Priya and Rosa are authored and **deterministic**, so witness beats never depend on a model.
+- The verdict is a cloud call against a **sealed case truth sheet**; the case is hand-authored and shipped sealed for demo reliability.
+- Every reply carries a per-message route stamp—`ON-DEVICE`, `CLOUD`, `SCRIPTED`, or `CACHED`—with measured latency, and **judge mode (`?judge=1`)** exposes the full route trace.
 
 ## evidence
-- Live at deadair-30303.web.app, with judge mode at `?judge=1`.
+
+- Live at `deadair-30303.web.app`, with **judge mode at `?judge=1`**.
 - The hybrid path is visible in the product: header uplink lamp, per-message route stamps, signal log, and an offline queue.
-- Typecheck and Vitest coverage cover routing, prompting, sanitization, and contact logic.
+- Typecheck and Vitest coverage verify routing, prompting, sanitization, and contact logic.
 
 ## limitations
-The on-device path needs Chrome 139+ with the Prompt API and a downloaded model. The demo uses an App Check debug token, two cases remain sealed, and a cold offline first run without pre-baked audio falls back to a transcript.
+
+The on-device path requires **Chrome 139+** with the Prompt API and a downloaded local model; the demo uses an App Check debug token, two cases remain sealed, and a cold offline first run without pre-baked audio falls back to a transcript.

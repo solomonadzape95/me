@@ -11,20 +11,26 @@ website: https://pond.thesolenoid.space
 date: 2026-12-28
 status: shipped
 ---
-## What if saving the web didn't mean handing your reading history to another cloud?
-Pond starts in your browser with no account required. Save pages in one click, search them locally by meaning, and turn on end-to-end encrypted sync only when you want another device.
+## problem
 
-## Why local-first?
-Bookmarks shouldn't vanish when a service shuts down. Drops live in IndexedDB first; sync is opt-in, and every record leaves your device encrypted with a random 256-bit key.
+Bookmark apps force a bad trade: lock your reading history in someone else's cloud, or trap it in one browser.
 
-## How does sync stay blind?
-Your pond key is wrapped by a WebAuthn passkey PRF or a one-time recovery code. The SQLite server stores only ciphertext and a sequence cursor — never plaintext or keys.
+## solution
 
-## How do you find anything later?
-MiniSearch handles instant title and tag recall, paired with optional in-browser MiniLM embeddings and reciprocal rank fusion to connect drops by meaning.
+Pond keeps **drops local in IndexedDB** first with zero account required. Turn on sync and every record is **encrypted on-device with a 256-bit key** before touching the SQLite server.
 
-## What's shipped today?
-The Next.js web app is live at pond.thesolenoid.space, the cross-browser WXT extension builds cleanly for Chrome and Firefox, and both clients share `@pinboard/core` with passing sync and encryption tests.
+## decisions
 
-## What's still rough?
-Store listings are packaged for submission but not public yet, Safari needs Apple's converter, and the SQLite sync server is built for single-person scale.
+- **WebAuthn passkey PRF** or a one-time recovery code wraps the pond key; the SQLite server stores only ciphertext and a sequence cursor.
+- A narrow-permission **WXT extension** ships with no `<all_urls>` access.
+- Search is hybrid: **MiniSearch** for instant title and tag recall, plus optional **in-browser MiniLM embeddings** fused with reciprocal rank fusion.
+- **Deterministic drop IDs** and a sequence cursor keep sync safe under clock skew.
+
+## evidence
+
+- Live at `pond.thesolenoid.space`, with the Chrome and Firefox extension packaged.
+- Both clients share `@pinboard/core`, whose encryption and sync tests pass.
+
+## limitations
+
+Store listings are packaged but not yet live, Safari needs Apple's converter, and the SQLite sync server targets single-person scale.

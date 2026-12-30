@@ -12,22 +12,26 @@ date: 2026-12-23
 status: shipped
 ---
 ## problem
-Word games usually hide their board generation and their balance behind a single-player loop, and real-time turn-based play adds clocks, reconnects, and fair openings on top. Word War Z explores a two-player word-territory game where every word claims tiles, reinforced tiles hold their owner, and the same rules power local battles, a 24-level campaign, a daily board, and online matches.
 
-## my role
-I designed and built the game end to end: the pure TypeScript rules engine and bots, the Expo interface and animations, board and word-pack generation, the campaign and daily systems, the Convex multiplayer backend, and the Android and web release pipeline.
+Word games usually hide balance and board generation behind a single-player loop, while real-time turn-based play adds clocks, reconnects, and fair openings. Word War Z is a **two-player word-territory battle**: every word claims tiles, reinforced tiles hold their owner, and the same rules power local battles, a 24-level campaign, a daily board, and online matches.
+
+## solution
+
+Word War Z is a **real-time two-player word-territory game** for web and Android, built on a pure TypeScript rules engine shared by bots, campaign, daily, and online play.
 
 ## decisions
-- Nine board shapes are fixed and precomputed at 24 boards each (216 total), so Random and Daily only deal from unlocked shapes and each deal can be rotated or flipped by a symmetry of its shape.
-- A 600-game bot-vs-bot simulation showed an unconstrained first player won 83.7% of matches; requiring a 3-letter opener brought the first-player win rate to 45.5%, so the rule stayed.
-- Online matches use optimistic word plays validated by the shared engine on the server, with matchmaking, invite links, rematches, and turn timers handled by scheduled Convex functions.
+
+- Nine board shapes are precomputed at 24 boards each (216 total), so Random and Daily deal only from unlocked shapes and each deal can be rotated or flipped by a symmetry of its shape.
+- A **600-game bot simulation** showed an unconstrained first player won **83.7%** of matches; a **3-letter opener rule** cut that to **45.5%**, so the rule stayed.
+- Online matches use optimistic word plays validated by the shared engine on the server, with matchmaking, invite links, rematches, and turn timers handled by scheduled **Convex** functions.
 - Ten themed word packs are dealt on-device with shared letters, while the Daily board is seeded by date so every player gets the same board and can build streaks with shop-bought freezes.
-- Android audio runs through a custom Kotlin Expo module (`modules/game-sound`) wrapping `SoundPool`; web uses Web Audio and iOS keeps `expo-audio`.
+- Android audio runs through a custom **Kotlin `SoundPool`** Expo module (`modules/game-sound`); web uses Web Audio and iOS keeps `expo-audio`.
 
 ## evidence
-- The engine, move timeline, level-balance simulation (every star reachable with normal and hard bots), pack dealing (1,080 boards), and 28 online tests using `convex-test` pass.
-- Live web play is available at wwz.thesolenoid.space, and public Android APK releases are published on GitHub.
-- The 600-game simulation and an Android performance pass are documented with measured results, including frame-time and UI-thread improvements from moving decorative loops to the native driver.
+
+- The engine, move timeline, level-balance simulation, pack dealing (1,080 boards), and **28 `convex-test` tests** pass.
+- Live web play is at `wwz.thesolenoid.space`, with direct **Android APK** releases on GitHub; the 600-game simulation and an Android performance pass document measured frame-time and UI-thread improvements from moving decorative loops to the native driver.
 
 ## limitations
-The iOS App Store build is not yet published, and Android is distributed as direct APK releases rather than through Google Play. A worldwide online daily ladder is still planned; the current Daily ladder compares against Robo's seeded runs.
+
+iOS is **not yet on the App Store**, Android ships as direct APK releases rather than Google Play, and a worldwide online daily ladder is still planned—the current Daily ladder compares against Robo's seeded runs.

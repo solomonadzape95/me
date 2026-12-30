@@ -12,21 +12,25 @@ date: 2026-08-02
 status: in-progress
 ---
 ## problem
-Most assistants depend on a cloud account and treat tool access as an invisible capability. Kai explores a different model: local conversation and inference by default, with networked models and account-connected services introduced as explicit, optional boundaries.
 
-## my role
-I designed and built the desktop experience, native Tauri bridge, local model lifecycle, reminders, voice-note flow, approval states, and cross-platform release process. I also built the supporting website, device authorisation flow, and optional gateway for connected services.
+Most assistants depend on a cloud account and treat tool access as an invisible capability. Kai explores a different model: **local conversation and inference by default**, with networked models and connected services as explicit, optional boundaries.
+
+## solution
+
+Kai is a **local-first desktop assistant** built with Tauri and React. A **Rust-owned agent loop** drives local inference through `llama.cpp` and verifies real tool results before the interface claims success.
 
 ## decisions
-- Rust owns the agent loop and verifies real tool results before the interface claims an action succeeded.
-- Sensitive actions pass through confirmation gates instead of allowing a model to act silently.
-- Local chat, reminders, and preferences work without an account; hosted inference and connected services remain optional and visibly distinct.
-- Installers are produced for macOS, Windows, and Linux through one automated release workflow.
+
+- **Rust owns the agent loop** and checks actual tool results before the UI reports an action as done.
+- Sensitive tool actions pass through **confirmation gates**; the model cannot act silently.
+- Local chat, reminders, and preferences work without an account; hosted inference and connected services stay optional and visibly distinct.
+- One automated CI release workflow produces **macOS, Windows, and Linux installers**.
 
 ## evidence
-- Public cross-platform installers and versioned GitHub releases.
-- Separate desktop, web, Rust, and packaging verification suites run in CI.
-- Architecture and installation documentation describe the model runtime, tool registry, cloud boundary, and current operating-system warnings.
+
+- Public cross-platform installers and versioned GitHub releases ship from the automated workflow.
+- Separate desktop, web, Rust, and packaging verification suites run in CI, backed by architecture docs covering the model runtime, tool registry, and cloud boundary.
 
 ## limitations
-Kai is an early build. macOS and Windows packages are not yet backed by production distribution certificates, automatic updates are not enabled, and connected services still require careful deployment and consent configuration.
+
+Kai is an **early, unsigned build**: macOS and Windows packages lack production distribution certificates, automatic updates are not enabled, and connected services still need careful deployment and consent configuration.
