@@ -78,7 +78,8 @@ export default function AboutPage() {
               >
                 word war z
               </InlineMark>
-              . i also build <strong>hardware</strong> products.
+              . i also build <strong>hardware</strong> products and contribute
+              to <strong>foss</strong>.
             </p>
             <p>
               previously i animated lessons at{" "}

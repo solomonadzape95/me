@@ -83,11 +83,14 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
         slug={project.slug}
         name={project.name}
         logo={project.logo}
+        tone="neutral"
       />
-      <span
-        aria-hidden="true"
-        style={{ backgroundColor: color }}
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+      <CardDoodlePattern
+        slug={project.slug}
+        name={project.name}
+        logo={project.logo}
+        tone="hover"
+        className="opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
       />
 
       <div className="project-card-inner relative z-10 flex h-full w-full flex-col justify-between rounded-[14px] p-5 transition-colors duration-200">

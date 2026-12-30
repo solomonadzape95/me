@@ -5,6 +5,8 @@ type Props = {
   name?: string;
   logo?: string;
   wide?: boolean;
+  tone?: "color" | "neutral" | "hover";
+  className?: string;
 };
 
 const POS_BY_SLUG: Record<string, string> = {
@@ -21,10 +23,15 @@ const hashSlug = (slug: string) =>
 
 /**
  * Renders the vectorized organic wave pattern (`/patterns/pattern.svg`)
- * tinted via CSS `mask-image` to lighter versions of each project's
- * `--project-color`.
+ * via CSS `mask-image`. Supports neutral B&W (`neutral`), soft tinted
+ * (`color`), and rich hover (`hover`) tones.
  */
-export const CardDoodlePattern = ({ slug, wide = false }: Props) => {
+export const CardDoodlePattern = ({
+  slug,
+  wide = false,
+  tone = "color",
+  className = "",
+}: Props) => {
   const hash = hashSlug(slug);
   const pos = POS_BY_SLUG[slug] ?? `${(hash * 17) % 100}% ${(hash * 31) % 100}%`;
 
@@ -39,15 +46,24 @@ export const CardDoodlePattern = ({ slug, wide = false }: Props) => {
     WebkitMaskSize: wide ? "100% auto" : "cover",
   };
 
+  const toneClass =
+    tone === "neutral"
+      ? "card-doodle-neutral"
+      : tone === "hover"
+        ? "card-doodle-hover"
+        : "card-doodle-mat";
+
   return (
     <div
       aria-hidden="true"
-      className="card-doodle-mat pointer-events-none absolute inset-0 select-none overflow-hidden"
+      className={
+        "pointer-events-none absolute inset-0 select-none overflow-hidden " +
+        toneClass +
+        " " +
+        className
+      }
     >
-      <div
-        className="card-doodle-waves absolute inset-0"
-        style={maskStyle}
-      />
+      <div className="card-doodle-waves absolute inset-0" style={maskStyle} />
     </div>
   );
 };
