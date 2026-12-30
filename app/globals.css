@@ -196,25 +196,26 @@ body {
   }
 }
 
-/* Zero-flash ThemeToggle icon visibility: show Moon in light mode (click to go
-   dark), Sun in dark mode (click to go light). */
-.theme-icon-sun {
+/* Zero-flash ThemeToggle label visibility: displays current theme ("light" /
+   "dark") immediately from [data-theme] and prefers-color-scheme before React
+   hydrates. */
+.theme-label-dark {
   display: none;
 }
-.theme-icon-moon {
-  display: block;
+.theme-label-light {
+  display: inline;
 }
-:root[data-theme="dark"] .theme-icon-sun {
-  display: block;
+:root[data-theme="dark"] .theme-label-dark {
+  display: inline;
 }
-:root[data-theme="dark"] .theme-icon-moon {
+:root[data-theme="dark"] .theme-label-light {
   display: none;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .theme-icon-sun {
-    display: block;
+  :root:not([data-theme]) .theme-label-dark {
+    display: inline;
   }
-  :root:not([data-theme]) .theme-icon-moon {
+  :root:not([data-theme]) .theme-label-light {
     display: none;
   }
 }

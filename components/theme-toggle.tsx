@@ -1,6 +1,5 @@
 "use client";
 
-import { Moon, Sun } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
@@ -32,9 +31,9 @@ const applyTheme = (next: Theme) => {
 };
 
 /**
- * Zero-flash icon theme toggle: CSS `.theme-icon-moon` / `.theme-icon-sun`
- * rules choose the visible icon immediately from `[data-theme]` and
- * `prefers-color-scheme` so SSR never flashes the wrong icon before hydration.
+ * Zero-flash text theme toggle ("LIGHT" / "DARK"). CSS switches the visible
+ * label immediately from `[data-theme]` and `prefers-color-scheme` so SSR
+ * never flashes the wrong word before hydration.
  */
 export const ThemeToggle = () => {
   const [theme, setTheme] = useState<Theme>("light");
@@ -77,21 +76,11 @@ export const ThemeToggle = () => {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-      title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-      className="grid h-8 w-8 cursor-pointer place-items-center rounded-md text-(--color-ink-soft) transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent)"
+      title={`Current theme: ${theme}`}
+      className="cursor-pointer px-1.5 py-1 font-mono text-[0.74rem] uppercase tracking-[0.06em] text-(--color-ink-soft) transition-colors hover:text-(--color-accent)"
     >
-      <Moon
-        size={17}
-        weight="bold"
-        aria-hidden="true"
-        className="theme-icon-moon"
-      />
-      <Sun
-        size={17}
-        weight="bold"
-        aria-hidden="true"
-        className="theme-icon-sun"
-      />
+      <span className="theme-label-light">light</span>
+      <span className="theme-label-dark">dark</span>
     </button>
   );
 };

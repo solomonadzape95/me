@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { Avatar } from "./avatar";
 import { CommandHint } from "./command-hint";
+import { FooterSocialIcons } from "./site-footer";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV: { label: string; href: string }[] = [
@@ -18,6 +19,46 @@ const NAV: { label: string; href: string }[] = [
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+/**
+ * Stylized all-caps MENU / CLOSE wordmark trigger:
+ * - Closed: M [≡] N U  (3-bar hamburger stands in for the E)
+ * - Open:   C L [×] S E (X icon stands in for the O)
+ */
+const MenuWordmark = ({ open }: { open: boolean }) =>
+  open ? (
+    <span className="inline-flex items-center font-mono text-[0.82rem] font-semibold uppercase tracking-[0.09em]">
+      <span>CL</span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 12 12"
+        className="mx-[0.08em] inline-block h-[0.76em] w-[0.76em] shrink-0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      >
+        <path d="M2 2L10 10M10 2L2 10" />
+      </svg>
+      <span>SE</span>
+    </span>
+  ) : (
+    <span className="inline-flex items-center font-mono text-[0.82rem] font-semibold uppercase tracking-[0.09em]">
+      <span>M</span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 12 12"
+        className="mx-[0.09em] inline-block h-[0.76em] w-[0.76em] shrink-0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      >
+        <path d="M1.5 2.4H10.5M1.5 6H10.5M1.5 9.6H10.5" />
+      </svg>
+      <span>NU</span>
+    </span>
+  );
 
 export const SiteHeader = () => {
   const pathname = usePathname();
@@ -47,10 +88,16 @@ export const SiteHeader = () => {
 
   return (
     <>
-      <header className="mx-auto w-full max-w-[68rem] px-6 pt-6 md:px-10 md:pt-8">
+      <header
+        className={
+          "z-50 mx-auto w-full max-w-[68rem] px-6 pt-6 md:px-10 md:pt-8 " +
+          (menuOpen ? "fixed inset-x-0 top-0" : "relative")
+        }
+      >
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
+            onClick={() => setMenuOpen(false)}
             className="group inline-flex items-center gap-2.5 text-(--color-ink) transition-colors hover:text-(--color-accent)"
           >
             <Avatar size={30} />
@@ -91,85 +138,53 @@ export const SiteHeader = () => {
               aria-label={menuOpen ? "close menu" : "open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="cursor-pointer px-1.5 py-1 font-mono text-[0.82rem] lowercase text-(--color-ink) transition-colors hover:text-(--color-accent) md:hidden"
+              className="inline-flex cursor-pointer items-center px-1.5 py-1 text-(--color-ink) transition-colors hover:text-(--color-accent) md:hidden"
             >
-              {menuOpen ? "close" : "menu"}
+              <MenuWordmark open={menuOpen} />
             </button>
           </div>
         </div>
       </header>
 
-      <div className="md:hidden">
-        {menuOpen && (
-          <button
-            type="button"
-            aria-label="close menu backdrop"
-            onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-40 animate-[fade-in_180ms_ease-out_both] bg-(--color-ink)/30 backdrop-blur-[2px]"
-          />
-        )}
-
-        <aside
-          aria-hidden={!menuOpen}
-          aria-label="site menu"
-          className={
-            "fixed inset-y-0 right-0 z-50 w-[min(19rem,84vw)] overflow-y-auto border-l border-(--color-rule) bg-(--color-paper) " +
-            "transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] " +
-            (menuOpen ? "translate-x-0" : "translate-x-full")
-          }
+      <div
+        aria-hidden={!menuOpen}
+        className={
+          "fixed inset-0 z-40 flex flex-col justify-between bg-(--color-paper) px-6 pb-8 pt-28 transition-opacity duration-250 ease-out md:hidden " +
+          (menuOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0")
+        }
+      >
+        <nav
+          aria-label="mobile primary"
+          className="my-auto flex flex-col gap-4"
         >
-          <div className="space-y-8 px-6 pb-12 pt-6 font-mono text-[0.86rem] leading-relaxed">
-            <div className="flex items-center justify-between border-b border-(--color-rule) pb-5">
+          {NAV.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
               <Link
-                href="/"
+                key={item.href}
+                href={item.href}
+                tabIndex={menuOpen ? 0 : -1}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex items-center gap-2.5 text-(--color-ink)"
+                className={
+                  "font-display text-[clamp(2rem,9vw,3rem)] font-semibold lowercase leading-[1.15] tracking-[-0.025em] transition-colors duration-150 " +
+                  (active
+                    ? "text-(--color-accent)"
+                    : "text-(--color-ink-soft) hover:text-(--color-ink)")
+                }
               >
-                <Avatar size={30} />
-                <span className="font-brand text-[1.9rem] leading-none tracking-[0.02em]">
-                  solenoid
-                </span>
+                {item.label}
               </Link>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(false)}
-                className="cursor-pointer px-1.5 py-1 font-mono text-[0.82rem] lowercase text-(--color-ink-soft) transition-colors hover:text-(--color-accent)"
-              >
-                close
-              </button>
-            </div>
+            );
+          })}
+        </nav>
 
-            <nav
-              aria-label="mobile primary"
-              className="space-y-2 border-b border-(--color-rule) pb-6 text-[0.98rem]"
-            >
-              {NAV.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={
-                      "nav-link block py-0.5 transition-colors duration-150 " +
-                      (active
-                        ? "text-(--color-accent) link-underline"
-                        : "text-(--color-ink)")
-                    }
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center justify-between pt-1">
-              <ThemeToggle />
-              <CommandHint />
-            </div>
-          </div>
-        </aside>
+        <div className="flex flex-col gap-4 border-t border-dotted border-(--color-rule) pt-6 text-[0.78rem] text-(--color-ink-soft)">
+          <FooterSocialIcons />
+          <p>© {new Date().getFullYear()} solomon adzape</p>
+        </div>
       </div>
     </>
   );
