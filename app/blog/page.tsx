@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Section, SiteShell } from "@/components/site-shell";
+import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -12,15 +12,13 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <SiteShell>
-      <header className="space-y-5">
-        <h1 className="page-title">notes.</h1>
-      </header>
+      <div className="space-y-10">
+        <header>
+          <h1 className="page-title">notes.</h1>
+        </header>
 
-      <Section label="blog">
-        <div className="py-4">
-          <p className="label-mono">content coming soon.</p>
-        </div>
-      </Section>
+        <p className="label-mono">content coming soon.</p>
+      </div>
     </SiteShell>
   );
 }

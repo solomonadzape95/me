@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ProjectListClient } from "@/components/project-list-client";
-import { Section, SiteShell } from "@/components/site-shell";
+import { SiteShell } from "@/components/site-shell";
 import { getAllProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -29,11 +29,11 @@ export default async function ProjectsIndexPage({
 
   return (
     <SiteShell>
-      <header className="space-y-5">
-        <h1 className="page-title">things i&apos;ve built.</h1>
-      </header>
+      <div className="space-y-10">
+        <header>
+          <h1 className="page-title">things i&apos;ve built.</h1>
+        </header>
 
-      <Section label="projects" count={initialType ? undefined : projects.length}>
         <ProjectListClient
           initialType={initialType}
           projects={projects.map((p) => ({
@@ -49,7 +49,7 @@ export default async function ProjectsIndexPage({
             thumb: p.thumbnail ?? p.images[0],
           }))}
         />
-      </Section>
+      </div>
     </SiteShell>
   );
 }
