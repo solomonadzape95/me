@@ -254,8 +254,8 @@ if (checked === 0) {
 
 const regressionErrors = [];
 
-// 1. Exactly 6 curated published projects.
-const EXPECTED_PUBLISHED = ["call-bs", "decode", "kai", "pond", "workbench", "wwz"];
+// 1. Exactly 7 curated published projects.
+const EXPECTED_PUBLISHED = ["call-bs", "decode", "kai", "owambe", "pond", "workbench", "wwz"];
 const actualPublished = publishedProjects.map((p) => p.slug).sort();
 if (
   actualPublished.length !== EXPECTED_PUBLISHED.length ||
@@ -333,7 +333,7 @@ if (regressionErrors.length > 0) {
   console.error("FAIL regression checks");
   for (const error of regressionErrors) console.error(`  - ${error}`);
 } else {
-  console.log("ok   regression checks (curated 6 projects, pond github, unique thumbnails, clean socials)");
+  console.log("ok   regression checks (curated 7 projects, pond github, unique thumbnails, clean socials)");
 }
 
 if (failures.length > 0 || regressionErrors.length > 0) {

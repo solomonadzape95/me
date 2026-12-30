@@ -40,6 +40,7 @@ const PROJECT_COLORS: Record<string, string> = {
   lisk: "#4b374f",
   nebula: "#52374f",
   offhrs: "#17364a",
+  owambe: "#1f6f3e",
   pond: "#2f6f80",
   practice: "#4e5832",
   rizzlr: "#28545a",

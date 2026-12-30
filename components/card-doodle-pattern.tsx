@@ -16,6 +16,7 @@ const POS_BY_SLUG: Record<string, string> = {
   wwz: "85% 70%",
   "call-bs": "50% 45%",
   decode: "10% 80%",
+  owambe: "60% 35%",
 };
 
 const hashSlug = (slug: string) =>
