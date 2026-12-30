@@ -20,6 +20,10 @@ const PAGES: { label: string; href: string }[] = [
 
 const applyTheme = (theme: "light" | "dark") => {
   document.documentElement.setAttribute("data-theme", theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", theme === "dark" ? "#111110" : "#eae8e3");
+  }
   try {
     localStorage.setItem("theme", theme);
   } catch {
@@ -28,7 +32,7 @@ const applyTheme = (theme: "light" | "dark") => {
 };
 
 const ITEM_CLASS =
-  "px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)";
+  "cmdk-item flex items-center justify-between gap-4 rounded-[8px] px-3 py-2 cursor-pointer transition-colors duration-100";
 
 export const CommandPalette = ({ projects }: Props) => {
   const router = useRouter();
@@ -67,93 +71,53 @@ export const CommandPalette = ({ projects }: Props) => {
       onOpenChange={setOpen}
       label="Command palette"
       shouldFilter
-      className="
-        fixed inset-0 z-[60]
-        data-[state=open]:animate-in
-        data-[state=closed]:animate-out
-      "
-      overlayClassName="fixed inset-0 z-[59] bg-(--color-paper)/70 backdrop-blur-sm"
-      contentClassName="
-        fixed left-1/2 top-[20vh] z-[60] w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2
-        border border-(--color-rule) bg-(--color-paper) shadow-2xl
-        font-mono text-sm text-(--color-ink)
-      "
+      className="flex flex-col overflow-hidden"
+      overlayClassName="cmdk-overlay fixed inset-0 z-[59]"
+      contentClassName="cmdk-dialog fixed left-1/2 top-[16vh] z-[60] w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[14px] font-mono text-sm outline-none"
     >
       <Command.Input
         autoFocus
         placeholder="search pages, projects, actions…"
-        className="
-          w-full bg-transparent border-b border-(--color-rule)
-          px-4 py-3 outline-none
-          placeholder:text-(--color-ink-soft)
-        "
+        className="cmdk-input w-full bg-transparent px-4 py-3.5 text-[0.9rem] outline-none"
       />
-      <Command.List className="max-h-[60vh] overflow-y-auto p-1">
-        <Command.Empty className="px-4 py-6 text-(--color-ink-soft) text-center">
+      <Command.List className="max-h-[58vh] overflow-y-auto p-1.5">
+        <Command.Empty className="px-4 py-8 text-center text-(--color-ink-soft)">
           nothing matches.
         </Command.Empty>
 
-        <Command.Group
-          heading="pages"
-          className="
-            [&_[cmdk-group-heading]]:label-mono
-            [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2
-          "
-        >
+        <Command.Group heading="pages" className="cmdk-group pb-1">
           {PAGES.map((p) => (
             <Command.Item
               key={p.href}
               value={`page ${p.label}`}
               onSelect={() => run(() => router.push(p.href))}
-              className="
-                flex items-center justify-between
-                px-3 py-2 cursor-pointer
-                data-[selected=true]:bg-(--color-accent-soft)
-                data-[selected=true]:text-(--color-accent)
-              "
+              className={ITEM_CLASS}
             >
               <span>{p.label}</span>
-              <span className="label-mono normal-case tracking-[0.04em]">
+              <span className="cmdk-hint text-[0.76rem] tracking-[0.03em]">
                 {p.href}
               </span>
             </Command.Item>
           ))}
         </Command.Group>
 
-        <Command.Group
-          heading="projects"
-          className="
-            [&_[cmdk-group-heading]]:label-mono
-            [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2
-          "
-        >
+        <Command.Group heading="projects" className="cmdk-group pb-1">
           {projects.map((p) => (
             <Command.Item
               key={p.slug}
               value={`project ${p.slug} ${p.name}`}
               onSelect={() => run(() => router.push(`/projects/${p.slug}`))}
-              className="
-                flex items-center justify-between
-                px-3 py-2 cursor-pointer
-                data-[selected=true]:bg-(--color-accent-soft)
-                data-[selected=true]:text-(--color-accent)
-              "
+              className={ITEM_CLASS}
             >
               <span>{p.name}</span>
-              <span className="label-mono normal-case tracking-[0.04em]">
+              <span className="cmdk-hint text-[0.76rem] tracking-[0.03em]">
                 /projects/{p.slug}
               </span>
             </Command.Item>
           ))}
         </Command.Group>
 
-        <Command.Group
-          heading="actions"
-          className="
-            [&_[cmdk-group-heading]]:label-mono
-            [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2
-          "
-        >
+        <Command.Group heading="actions" className="cmdk-group pb-1">
           <Command.Item
             value="action theme light"
             onSelect={() => run(() => applyTheme("light"))}
@@ -275,7 +239,7 @@ export const CommandPalette = ({ projects }: Props) => {
         </Command.Group>
       </Command.List>
 
-      <div className="border-t border-(--color-rule) px-3 py-2 flex items-center justify-between label-mono">
+      <div className="cmdk-footer flex items-center justify-between px-4 py-2.5 font-mono text-[0.72rem] uppercase tracking-[0.08em]">
         <span>↑↓ navigate</span>
         <span>↵ open</span>
         <span>esc close</span>

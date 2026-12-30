@@ -511,6 +511,149 @@ a[href] {
   animation-play-state: paused;
 }
 
+/* -----------------------------------------------------------------------------
+   Command palette (cmdk) — solid elevated surfaces and high-contrast states
+   in both light and dark themes.
+   ---------------------------------------------------------------------------*/
+
+.cmdk-overlay {
+  background-color: rgb(18 17 15 / 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.cmdk-dialog {
+  background-color: #ffffff;
+  color: #1a1919;
+  border: 1px solid rgb(26 25 25 / 0.22);
+  box-shadow:
+    0 24px 64px -12px rgb(0 0 0 / 0.28),
+    0 6px 20px -4px rgb(0 0 0 / 0.12);
+}
+
+.cmdk-input {
+  color: #1a1919;
+  border-bottom: 1px solid rgb(26 25 25 / 0.14);
+}
+.cmdk-input::placeholder {
+  color: #6c6a64;
+}
+
+.cmdk-group [cmdk-group-heading] {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #66645e;
+  padding: 0.65rem 0.75rem 0.35rem;
+}
+
+.cmdk-item {
+  color: #1a1919;
+}
+.cmdk-item .cmdk-hint {
+  color: #66645e;
+}
+.cmdk-item[data-selected="true"] {
+  background-color: rgb(200 79 50 / 0.16);
+  color: #9e351c;
+}
+.cmdk-item[data-selected="true"] .cmdk-hint {
+  color: #9e351c;
+  opacity: 0.85;
+}
+
+.cmdk-footer {
+  background-color: #f4f3f0;
+  color: #52504a;
+  border-top: 1px solid rgb(26 25 25 / 0.14);
+}
+
+:root[data-theme="dark"] .cmdk-overlay {
+  background-color: rgb(0 0 0 / 0.72);
+}
+:root[data-theme="dark"] .cmdk-dialog {
+  background-color: #161614;
+  color: #f4f2ed;
+  border-color: rgb(240 238 233 / 0.22);
+  box-shadow:
+    0 24px 72px -12px rgb(0 0 0 / 0.88),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+}
+:root[data-theme="dark"] .cmdk-input {
+  color: #f4f2ed;
+  border-bottom-color: rgb(240 238 233 / 0.16);
+}
+:root[data-theme="dark"] .cmdk-input::placeholder {
+  color: #9c9991;
+}
+:root[data-theme="dark"] .cmdk-group [cmdk-group-heading] {
+  color: #a6a39b;
+}
+:root[data-theme="dark"] .cmdk-item {
+  color: #f0eee9;
+}
+:root[data-theme="dark"] .cmdk-item .cmdk-hint {
+  color: #9c9991;
+}
+:root[data-theme="dark"] .cmdk-item[data-selected="true"] {
+  background-color: rgb(255 121 89 / 0.22);
+  color: #ff9f87;
+}
+:root[data-theme="dark"] .cmdk-item[data-selected="true"] .cmdk-hint {
+  color: #ff9f87;
+  opacity: 0.9;
+}
+:root[data-theme="dark"] .cmdk-footer {
+  background-color: #111110;
+  color: #a6a39b;
+  border-top-color: rgb(240 238 233 / 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .cmdk-overlay {
+    background-color: rgb(0 0 0 / 0.72);
+  }
+  :root:not([data-theme]) .cmdk-dialog {
+    background-color: #161614;
+    color: #f4f2ed;
+    border-color: rgb(240 238 233 / 0.22);
+    box-shadow:
+      0 24px 72px -12px rgb(0 0 0 / 0.88),
+      0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  :root:not([data-theme]) .cmdk-input {
+    color: #f4f2ed;
+    border-bottom-color: rgb(240 238 233 / 0.16);
+  }
+  :root:not([data-theme]) .cmdk-input::placeholder {
+    color: #9c9991;
+  }
+  :root:not([data-theme]) .cmdk-group [cmdk-group-heading] {
+    color: #a6a39b;
+  }
+  :root:not([data-theme]) .cmdk-item {
+    color: #f0eee9;
+  }
+  :root:not([data-theme]) .cmdk-item .cmdk-hint {
+    color: #9c9991;
+  }
+  :root:not([data-theme]) .cmdk-item[data-selected="true"] {
+    background-color: rgb(255 121 89 / 0.22);
+    color: #ff9f87;
+  }
+  :root:not([data-theme]) .cmdk-item[data-selected="true"] .cmdk-hint {
+    color: #ff9f87;
+    opacity: 0.9;
+  }
+  :root:not([data-theme]) .cmdk-footer {
+    background-color: #111110;
+    color: #a6a39b;
+    border-top-color: rgb(240 238 233 / 0.16);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-strip {
     animation: none !important;
