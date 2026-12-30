@@ -27,15 +27,6 @@ const applyTheme = (theme: "light" | "dark") => {
   }
 };
 
-const applyFont = (font: "maple" | "menlo") => {
-  document.documentElement.setAttribute("data-font", font);
-  try {
-    localStorage.setItem("font", font);
-  } catch {
-    /* ignore */
-  }
-};
-
 const ITEM_CLASS =
   "px-3 py-2 cursor-pointer data-[selected=true]:bg-(--color-accent-soft) data-[selected=true]:text-(--color-accent)";
 
@@ -176,20 +167,6 @@ export const CommandPalette = ({ projects }: Props) => {
             className={ITEM_CLASS}
           >
             theme — dark
-          </Command.Item>
-          <Command.Item
-            value="action font maple mono"
-            onSelect={() => run(() => applyFont("maple"))}
-            className={ITEM_CLASS}
-          >
-            font — maple mono
-          </Command.Item>
-          <Command.Item
-            value="action font menlo"
-            onSelect={() => run(() => applyFont("menlo"))}
-            className={ITEM_CLASS}
-          >
-            font — menlo
           </Command.Item>
           <Command.Item
             value="action search projects"

@@ -1,8 +1,8 @@
 /**
- * Inline blocking script. Runs before paint, reads localStorage for both the
- * colour theme and the typeface, falls back to system/dark defaults, and sets
- * `data-theme` + `data-font` on <html>. Keeping this in a dedicated component
- * so the layout stays readable.
+ * Inline blocking script. Runs before paint, reads localStorage for the
+ * colour theme, falls back to system/dark defaults, and sets `data-theme`
+ * on <html>. Keeping this in a dedicated component so the layout stays
+ * readable.
  */
 const SCRIPT = `(() => {
   try {
@@ -15,15 +15,6 @@ const SCRIPT = `(() => {
     }
   } catch (_) {
     document.documentElement.setAttribute("data-theme", "light");
-  }
-  try {
-    const storedFont = localStorage.getItem("font");
-    document.documentElement.setAttribute(
-      "data-font",
-      storedFont === "menlo" ? "menlo" : "maple",
-    );
-  } catch (_) {
-    document.documentElement.setAttribute("data-font", "maple");
   }
 })();`;
 

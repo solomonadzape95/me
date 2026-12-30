@@ -1,10 +1,8 @@
 "use client";
 
-import {
-  ArrowUpRight,
-  GithubLogo,
-  GlobeSimple,
-} from "@phosphor-icons/react";
+/* eslint-disable @next/next/no-img-element */
+
+import { GithubLogo, GlobeSimple } from "@phosphor-icons/react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
@@ -17,6 +15,7 @@ export type ProjectCardData = {
   year: string;
   status?: string;
   logo?: string;
+  thumb?: string;
   stack: string[];
   github?: string;
   website?: string;
@@ -25,9 +24,9 @@ export type ProjectCardData = {
 const PROJECT_COLORS: Record<string, string> = {
   aria: "#575d32",
   blockhive: "#253b59",
-  "call-bs": "#3f4a12",
+  "call-bs": "#84bd22",
   crypt: "#24384f",
-  decode: "#252a2c",
+  decode: "#c84f32",
   echo: "#6a4038",
   envelope: "#71462f",
   flipit: "#68412f",
@@ -35,17 +34,17 @@ const PROJECT_COLORS: Record<string, string> = {
   "gauntlet-base": "#343941",
   gdg: "#343941",
   jotter: "#32465a",
-  kai: "#4d5935",
+  kai: "#7c6bb8",
   lexis: "#684536",
   lisk: "#4b374f",
   nebula: "#52374f",
   offhrs: "#17364a",
-  pond: "#1e2a30",
+  pond: "#2f6f80",
   practice: "#4e5832",
   rizzlr: "#28545a",
   tiles: "#26282a",
-  workbench: "#544126",
-  wwz: "#3b2f6e",
+  workbench: "#d9822b",
+  wwz: "#5b46b8",
 };
 
 const FALLBACK_COLORS = [
@@ -63,73 +62,109 @@ const colorForSlug = (slug: string) => {
   return FALLBACK_COLORS[index % FALLBACK_COLORS.length];
 };
 
+const logoClassForSlug = (slug: string) => {
+  if (slug === "pond") return "pond-card-logo rounded-[7px] object-contain";
+  if (slug === "decode") {
+    return "rounded-[7px] object-contain ring-1 ring-white/15";
+  }
+  return "rounded-[7px] object-contain";
+};
+
 export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
   const color = colorForSlug(project.slug);
 
   return (
     <article
       style={{ "--project-color": color } as CSSProperties}
-      className="project-card group relative flex h-full min-h-[26rem] flex-col overflow-hidden rounded-[14px] p-5 transition-transform duration-200 hover:-translate-y-1 focus-within:-translate-y-1"
+      className="project-card group relative flex h-full min-h-[22rem] overflow-hidden rounded-[20px] p-3.5 transition-transform duration-200 hover:-translate-y-1"
     >
-      <Link
-        href={`/projects/${project.slug}`}
-        aria-label={`View ${project.name}`}
-        className="absolute inset-0 z-0 rounded-[14px]"
+      {project.thumb ? (
+        <img
+          src={project.thumb}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      ) : null}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-(--project-color) opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
       />
 
-      <div className="relative z-10 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${project.name} on GitHub`}
-              title="GitHub"
-              className="grid h-9 w-9 place-items-center rounded-full bg-black/18 text-white transition-colors hover:bg-black/32 focus-visible:bg-black/32"
-            >
-              <GithubLogo size={21} weight="fill" />
-            </a>
-          )}
-          {project.website && (
-            <a
-              href={project.website}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open ${project.name} live site`}
-              title="Live site"
-              className="grid h-9 w-9 place-items-center rounded-full bg-black/18 text-white transition-colors hover:bg-black/32 focus-visible:bg-black/32"
-            >
-              <GlobeSimple size={21} weight="bold" />
-            </a>
-          )}
-        </div>
-        <span className="project-card-muted text-[0.72rem] font-semibold uppercase tracking-[0.05em]">
-          {project.status
-            ? `${project.status.replace("-", " ")} · ${project.year}`
-            : project.year}
-        </span>
-      </div>
-
-      <div className="pointer-events-none relative z-[1] flex flex-1 items-center justify-center py-8">
-        <ProjectMark
-          name={project.name}
-          slug={project.slug}
-          logo={project.logo}
-          size={104}
-          colorful
-          className="transition-transform duration-200 group-hover:scale-105 group-focus-visible:scale-105"
+      <div className="relative z-10 flex h-full w-full flex-col justify-between rounded-[13px] border border-(--card-inner-border) bg-(--card-inner-bg) p-5 text-(--card-inner-ink) transition-colors duration-200">
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label={`View ${project.name}`}
+          className="absolute inset-0 z-10 rounded-[13px]"
         />
-      </div>
 
-      <div className="pointer-events-none relative z-[1] space-y-2">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-xl font-semibold leading-tight">{project.name}</h3>
-          <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
+        <div className="flex items-start justify-between gap-3">
+          {project.logo ? (
+            <img
+              src={project.logo}
+              alt=""
+              width={38}
+              height={38}
+              className={
+                "h-[38px] w-[38px] shrink-0 " + logoClassForSlug(project.slug)
+              }
+            />
+          ) : (
+            <ProjectMark
+              name={project.name}
+              slug={project.slug}
+              logo={project.logo}
+              size={38}
+              colorful
+            />
+          )}
+          <span className="pt-0.5 text-[0.72rem] font-semibold uppercase tracking-[0.05em] text-(--card-inner-muted)">
+            {project.status
+              ? `${project.status.replace("-", " ")} · ${project.year}`
+              : project.year}
+          </span>
         </div>
-        <p className="project-card-muted text-[0.9rem] leading-relaxed">
-          {project.description}
-        </p>
+
+        <div className="pt-8">
+          <h3 className="text-[1.15rem] font-semibold leading-snug tracking-[-0.015em] text-(--card-inner-ink)">
+            {project.name}
+          </h3>
+          <p className="mt-2 text-[0.88rem] leading-relaxed text-(--card-inner-muted)">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 pt-6">
+          <span className="text-[0.78rem] font-medium text-(--card-inner-muted) opacity-60 transition-all duration-200 group-hover:text-(--color-accent) group-hover:opacity-100 group-focus-within:text-(--color-accent) group-focus-within:opacity-100">
+            open project ↗
+          </span>
+          <div className="relative z-20 flex items-center gap-1">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.name} on GitHub`}
+                title="GitHub"
+                className="grid h-8 w-8 place-items-center rounded-full text-(--card-inner-muted) transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
+              >
+                <GithubLogo size={17} weight="fill" />
+              </a>
+            )}
+            {project.website && (
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${project.name} live site`}
+                title="Live site"
+                className="grid h-8 w-8 place-items-center rounded-full text-(--card-inner-muted) transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
+              >
+                <GlobeSimple size={17} weight="bold" />
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </article>
   );

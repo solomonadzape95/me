@@ -28,7 +28,7 @@ export default function AboutPage() {
             graduated with a{" "}
             <strong>B.Sc. in Computer Science</strong> from the University of
             Nigeria, Nsukka in <strong>November 2026</strong> —{" "}
-            <strong>4.73 / 5.00</strong>, First Class Honours.
+            <strong>4.73 / 5.00</strong>, first class honours.
           </p>
           <p>
             these days i build{" "}
@@ -69,12 +69,11 @@ export default function AboutPage() {
             moving closer to hardware.
           </p>
           <p>
-            i started out animating educational videos at{" "}
+            before software i animated lessons at{" "}
             <InlineMark src={accavePng} href="https://accave.com" alt="accave">
               accave
             </InlineMark>{" "}
-            before moving into software engineering. that background still
-            shapes how i think about pacing, clarity, and motion in interfaces.
+            — that still shapes how i think about pacing, clarity, and motion.
           </p>
         </div>
       </Section>

@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 
 import { Avatar } from "./avatar";
 import { CommandHint } from "./command-hint";
-import { FontToggle } from "./font-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV: { label: string; href: string }[] = [
@@ -137,7 +136,6 @@ export const MobileNav = () => {
           </nav>
 
           <div className="label-mono flex flex-col items-start gap-2 border-t border-(--color-rule) pt-4">
-            <FontToggle />
             <ThemeToggle />
             <CommandHint />
             <div className="pt-1 text-[0.7rem] leading-relaxed text-(--color-ink-soft)">

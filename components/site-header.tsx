@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 
 import { Avatar } from "./avatar";
 import { CommandHint } from "./command-hint";
-import { FontToggle } from "./font-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
 const NAV: { label: string; href: string }[] = [
@@ -58,7 +57,6 @@ export const SiteHeader = () => {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <FontToggle />
           <ThemeToggle />
           <span className="hidden md:inline-flex">
             <CommandHint />

@@ -158,7 +158,12 @@ export const ProjectListClient = ({ projects, initialType }: Props) => {
         <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project) => (
             <li key={project.slug}>
-              <ProjectCard project={project} />
+              <ProjectCard
+                project={{
+                  ...project,
+                  thumb: project.thumb,
+                }}
+              />
             </li>
           ))}
         </ol>

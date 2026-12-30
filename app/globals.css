@@ -44,6 +44,14 @@
   --color-rule: rgb(26 25 25 / 0.18);
   --color-accent: #c84f32;
   --color-accent-soft: rgb(200 79 50 / 0.14);
+
+  --card-inner-bg: #faf9f6;
+  --card-inner-border: rgb(0 0 0 / 0.1);
+  --card-inner-ink: #1a1919;
+  --card-inner-muted: #66645e;
+
+  --social-github: #3b4252;
+  --social-x: #1a1919;
 }
 
 :root[data-theme="dark"] {
@@ -55,6 +63,14 @@
   --color-rule: rgb(240 238 233 / 0.16);
   --color-accent: #ff7959;
   --color-accent-soft: rgb(255 121 89 / 0.18);
+
+  --card-inner-bg: #121211;
+  --card-inner-border: rgb(255 255 255 / 0.1);
+  --card-inner-ink: #f2f0eb;
+  --card-inner-muted: #9c9991;
+
+  --social-github: #f0eee9;
+  --social-x: #f0eee9;
 }
 
 /* If the visitor has not chosen, follow the system. The toggle sets
@@ -69,22 +85,15 @@
     --color-rule: rgb(240 238 233 / 0.16);
     --color-accent: #ff7959;
     --color-accent-soft: rgb(255 121 89 / 0.18);
+
+    --card-inner-bg: #121211;
+    --card-inner-border: rgb(255 255 255 / 0.1);
+    --card-inner-ink: #f2f0eb;
+    --card-inner-muted: #9c9991;
+
+    --social-github: #f0eee9;
+    --social-x: #f0eee9;
   }
-}
-
-/* Typeface family. Maple Mono ships with the site; Menlo is the native
-   fallback for anyone who prefers a quieter system monospace. */
-:root,
-:root[data-font="maple"] {
-  --font-display: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-body: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-mono: var(--font-maple-mono), ui-monospace, SFMono-Regular, monospace;
-}
-
-:root[data-font="menlo"] {
-  --font-display: Menlo, Monaco, ui-monospace, SFMono-Regular, Consolas, monospace;
-  --font-body: Menlo, Monaco, ui-monospace, SFMono-Regular, Consolas, monospace;
-  --font-mono: Menlo, Monaco, ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 /* -----------------------------------------------------------------------------
@@ -133,12 +142,19 @@ body {
 }
 
 .project-card {
-  background: var(--project-color, #28282f);
-  color: #f8f7f2;
+  background: color-mix(in srgb, var(--project-color, #28282f) 55%, #141414);
 }
 
-.project-card .project-card-muted {
-  color: color-mix(in srgb, currentColor 68%, transparent);
+/* pond's logo is light ink (#e8eaeb); invert it on the light inner card so
+   it stays crisp, and restore the original on dark cards. */
+:root:not([data-theme="dark"]) .pond-card-logo {
+  filter: brightness(0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pond-card-logo {
+    filter: none;
+  }
 }
 
 .experience-card {
@@ -269,10 +285,13 @@ a[href] {
 }
 
 .prose-lead strong,
-.prose-lead .em-ink,
+.prose-lead .em-ink {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
 .prose-lead a {
   color: var(--color-ink);
-  font-weight: 500;
 }
 
 .link-underline {
