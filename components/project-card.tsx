@@ -77,7 +77,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
   return (
     <article
       style={{ "--project-color": color } as CSSProperties}
-      className="project-card group relative flex h-full min-h-[22rem] overflow-hidden rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
+      className="project-card group relative flex h-full min-h-[22rem] overflow-hidden rounded-[22px] p-5 sm:p-6"
     >
       <CardDoodlePattern
         slug={project.slug}
@@ -133,8 +133,8 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-6">
-          <span className="project-card-desc text-[0.78rem] font-medium opacity-60 transition-all duration-200 group-hover:text-(--color-accent) group-hover:opacity-100 group-focus-within:text-(--color-accent) group-focus-within:opacity-100">
+        <div className="flex items-center justify-between gap-3 pt-6 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+          <span className="text-[0.78rem] font-medium text-(--color-accent)">
             open project ↗
           </span>
           <div className="relative z-20 flex items-center gap-1">
