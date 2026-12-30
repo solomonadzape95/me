@@ -8,7 +8,7 @@ export const IntroCopy = () => {
   return (
     <div className="prose-lead max-w-[64ch] space-y-4">
       <p>
-        online i go by <SolenoidName />. lately i&apos;ve been building{" "}
+        online i go by <SolenoidName />. lately i&apos;ve been working on{" "}
         <InlineMark
           src="/content/projects/pond/logo.svg"
           href="/projects/pond"
@@ -33,7 +33,7 @@ export const IntroCopy = () => {
         >
           kai
         </InlineMark>
-        , plus contributing to open source.
+        .
       </p>
       <p>
         previously i animated lessons at{" "}

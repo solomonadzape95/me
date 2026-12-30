@@ -45,7 +45,7 @@ export default function AboutPage() {
               <strong>good design</strong>.
             </p>
             <p>
-              lately i&apos;ve been building{" "}
+              lately i&apos;ve been working on{" "}
               <InlineMark
                 src="/content/projects/pond/logo.svg"
                 href="/projects/pond"
@@ -78,8 +78,7 @@ export default function AboutPage() {
               >
                 word war z
               </InlineMark>
-              . i also build <strong>hardware</strong> products and contribute
-              to <strong>foss</strong>.
+              . i also build <strong>hardware</strong> products.
             </p>
             <p>
               previously i animated lessons at{" "}
