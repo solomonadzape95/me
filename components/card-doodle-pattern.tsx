@@ -4,6 +4,7 @@ type Props = {
   slug: string;
   name: string;
   logo?: string;
+  wide?: boolean;
 };
 
 const DOODLE_KINDS = [
@@ -148,8 +149,10 @@ type RowItem =
   | { kind: "doodle"; key: string; doodle: DoodleKind; size: number }
   | { kind: "lockup"; key: string };
 
-export const CardDoodlePattern = ({ slug, name, logo }: Props) => {
+export const CardDoodlePattern = ({ slug, name, logo, wide = false }: Props) => {
   const rng = mulberry32(hashSeed(slug));
+  const rowCount = wide ? 7 : ROW_COUNT;
+  const pairsPerRow = wide ? 12 : PAIRS_PER_ROW;
 
   // Strictly inside -14deg..-22deg, or +14deg..+18deg for variety.
   const tiltSign = rng() < 0.35 ? 1 : -1;
@@ -158,9 +161,9 @@ export const CardDoodlePattern = ({ slug, name, logo }: Props) => {
 
   const stagger = Number((28 + rng() * 14).toFixed(1));
 
-  // Enough doodles for every row (max 6 rows x 12 slots when there is no logo).
+  // Enough doodles for every row (both card and widescreen banner widths).
   const doodlePool = shuffle(
-    DOODLE_KINDS.flatMap((kind) => Array<DoodleKind>(12).fill(kind)),
+    DOODLE_KINDS.flatMap((kind) => Array<DoodleKind>(wide ? 28 : 12).fill(kind)),
     rng,
   );
   let doodleIndex = 0;
@@ -172,10 +175,10 @@ export const CardDoodlePattern = ({ slug, name, logo }: Props) => {
   const nextIconSize = () => 28 + Math.floor(rng() * 4) * 2;
 
   const rows: Array<{ key: string; items: RowItem[]; offset: number }> = [];
-  for (let row = 0; row < ROW_COUNT; row += 1) {
+  for (let row = 0; row < rowCount; row += 1) {
     const items: RowItem[] = [];
     if (logo) {
-      for (let pair = 0; pair < PAIRS_PER_ROW; pair += 1) {
+      for (let pair = 0; pair < pairsPerRow; pair += 1) {
         const doodleItem: RowItem = {
           kind: "doodle",
           key: `d-${row}-${pair}`,
@@ -194,7 +197,8 @@ export const CardDoodlePattern = ({ slug, name, logo }: Props) => {
       }
     } else {
       // Never orphan the project name: without a logo the rows stay icon-only.
-      for (let slot = 0; slot < 12; slot += 1) {
+      const iconCount = wide ? 24 : 12;
+      for (let slot = 0; slot < iconCount; slot += 1) {
         items.push({
           kind: "doodle",
           key: `d-${row}-${slot}`,
@@ -222,7 +226,10 @@ export const CardDoodlePattern = ({ slug, name, logo }: Props) => {
       className="card-doodle-mat pointer-events-none absolute inset-0 select-none overflow-hidden"
     >
       <div
-        className="absolute inset-[-32%] flex flex-col justify-between gap-4"
+        className={
+          "absolute flex flex-col justify-between gap-4 " +
+          (wide ? "inset-[-42%]" : "inset-[-32%]")
+        }
         style={{ transform: `rotate(${tilt}deg)` }}
       >
         {rows.map((row) => (

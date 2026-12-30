@@ -48,9 +48,11 @@ export default async function ProjectPage({
   ]);
   if (!project) notFound();
 
-  const heroImage = project.thumbnail ?? project.images[0];
-  const shots = heroImage
-    ? project.images.filter((src) => src !== heroImage)
+  const shots = project.thumbnail
+    ? [
+        project.thumbnail,
+        ...project.images.filter((src) => src !== project.thumbnail),
+      ]
     : project.images;
 
   const sections = splitProjectSections(project.body);
@@ -81,7 +83,6 @@ export default async function ProjectPage({
           website: project.website,
           github: project.github,
         }}
-        heroImage={heroImage}
         sections={sections}
         shots={shots}
         prevProject={

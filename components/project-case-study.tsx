@@ -3,10 +3,12 @@
 import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { CardDoodlePattern } from "./card-doodle-pattern";
+import { colorForSlug } from "./project-card";
 import { ProjectMark } from "./project-mark";
 
 export type CaseStudySection = {
@@ -34,7 +36,6 @@ export type NeighborProject = {
 
 type Props = {
   project: CaseStudyProject;
-  heroImage?: string;
   sections: CaseStudySection[];
   shots: string[];
   prevProject?: NeighborProject;
@@ -378,7 +379,6 @@ const NeighborMark = ({ project }: { project: NeighborProject }) => (
 
 export const ProjectCaseStudy = ({
   project,
-  heroImage,
   sections,
   shots,
   prevProject,
@@ -581,18 +581,35 @@ export const ProjectCaseStudy = ({
 
   return (
     <article className="w-full space-y-8">
-      {heroImage ? (
-        <div className="relative aspect-[21/8] w-full overflow-hidden rounded-[6px] border-0 bg-(--color-surface) outline-none ring-0 lg:aspect-auto lg:h-[45vh] lg:min-h-[300px] lg:max-h-[520px]">
-          <Image
-            src={heroImage}
-            alt={`${project.name} project preview`}
-            fill
-            priority
-            sizes="100vw"
-            className="border-0 object-cover outline-none ring-0"
-          />
+      <div
+        style={{ "--project-color": colorForSlug(project.slug) } as CSSProperties}
+        className="relative grid aspect-[21/8] w-full place-items-center overflow-hidden rounded-[6px] p-4 sm:p-8 lg:aspect-auto lg:h-[45vh] lg:min-h-[300px] lg:max-h-[520px]"
+      >
+        <CardDoodlePattern
+          slug={project.slug}
+          name={project.name}
+          logo={project.logo}
+          wide
+        />
+        <div className="project-card-inner relative z-10 flex max-w-[34rem] flex-col items-center gap-3 rounded-[6px] px-6 py-5 text-center sm:px-10 sm:py-7">
+          <div className="flex items-center justify-center gap-3 sm:gap-4">
+            <ProjectMark
+              name={project.name}
+              slug={project.slug}
+              logo={project.logo}
+              size={44}
+              colorful
+              className={markClassFor(project.slug)}
+            />
+            <span className="project-card-title font-display text-[clamp(1.5rem,3vw,2.45rem)] font-semibold leading-none tracking-[-0.025em]">
+              {project.name}
+            </span>
+          </div>
+          <p className="project-card-desc max-w-[42ch] text-[0.84rem] leading-relaxed sm:text-[0.95rem]">
+            {project.description}
+          </p>
         </div>
-      ) : null}
+      </div>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-12">
         <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">

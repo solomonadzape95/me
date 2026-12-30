@@ -57,7 +57,7 @@ const FALLBACK_COLORS = [
   "#6b5b95",
 ];
 
-const colorForSlug = (slug: string) => {
+export const colorForSlug = (slug: string) => {
   if (PROJECT_COLORS[slug]) return PROJECT_COLORS[slug];
   const index = [...slug].reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return FALLBACK_COLORS[index % FALLBACK_COLORS.length];
