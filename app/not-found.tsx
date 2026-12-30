@@ -32,6 +32,11 @@ export default function NotFound() {
               videos
             </Link>
           </li>
+          <li>
+            <Link href="/blog" className="link-underline">
+              blog
+            </Link>
+          </li>
         </ul>
       </Section>
     </SiteShell>

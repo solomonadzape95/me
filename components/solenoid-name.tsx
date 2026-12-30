@@ -67,7 +67,7 @@ export const SolenoidName = ({ className = "" }: Props) => {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[80] bg-black/20 backdrop-blur-[2px]"
+            className="cmdk-overlay fixed inset-0 z-[80]"
             role="presentation"
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) setOpen(false);
@@ -82,7 +82,7 @@ export const SolenoidName = ({ className = "" }: Props) => {
                 left: position.left,
                 maxHeight: `calc(100dvh - ${position.top}px - 1rem)`,
               }}
-              className="fixed w-[min(27rem,calc(100vw-2rem))] overflow-y-auto rounded-[14px] border border-(--color-rule) bg-(--color-paper) p-5 shadow-2xl sm:p-6"
+              className="cmdk-dialog fixed w-[min(27rem,calc(100vw-2rem))] overflow-y-auto rounded-[14px] p-5 sm:p-6"
             >
               <div className="flex items-start justify-between gap-6">
                 <div>
@@ -98,7 +98,7 @@ export const SolenoidName = ({ className = "" }: Props) => {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="close"
-                  className="display-toggle shrink-0"
+                  className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-(--color-ink-soft) transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent)"
                 >
                   <X size={16} weight="bold" />
                 </button>

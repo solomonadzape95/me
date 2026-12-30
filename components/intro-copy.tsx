@@ -8,35 +8,7 @@ export const IntroCopy = () => {
   return (
     <div className="prose-lead max-w-[64ch] space-y-4">
       <p>
-        online i go by <SolenoidName />. lately i&apos;ve been working on{" "}
-        <InlineMark
-          src="/content/projects/pond/logo.svg"
-          href="/projects/pond"
-          alt="pond"
-          darkBackdrop
-        >
-          pond
-        </InlineMark>
-        ,{" "}
-        <InlineMark
-          src="/content/projects/workbench/logo.svg"
-          href="/projects/workbench"
-          alt="workbench"
-        >
-          workbench
-        </InlineMark>
-        , and{" "}
-        <InlineMark
-          src="/content/projects/kai/logo.png"
-          href="/projects/kai"
-          alt="kai"
-        >
-          kai
-        </InlineMark>
-        .
-      </p>
-      <p>
-        previously i animated lessons at{" "}
+        online i go by <SolenoidName />. previously i animated lessons at{" "}
         <InlineMark src={accavePng} href="https://accave.com" alt="accave">
           accave
         </InlineMark>{" "}
