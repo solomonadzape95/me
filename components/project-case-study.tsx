@@ -122,7 +122,7 @@ const ProjectProse = ({
         p: (props) => (
           <p
             {...props}
-            className="text-[1.02rem] leading-relaxed text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
+            className="text-[0.98rem] leading-[1.78] text-(--color-ink-soft) sm:text-[1.02rem] sm:leading-relaxed [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
           />
         ),
         ul: (props) => <ul {...props} className="list-none space-y-2 pl-0" />,
@@ -132,7 +132,7 @@ const ProjectProse = ({
         li: (props) => (
           <li
             {...props}
-            className="relative pl-4 text-[1.02rem] leading-relaxed text-(--color-ink-soft) before:absolute before:left-0 before:content-['·'] before:text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
+            className="relative pl-4 text-[0.98rem] leading-[1.78] text-(--color-ink-soft) sm:text-[1.02rem] sm:leading-relaxed before:absolute before:left-0 before:content-['·'] before:text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
           />
         ),
         a: (props) => (
