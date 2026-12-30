@@ -21,8 +21,7 @@ export const HomeHero = () => {
           </span>
         </span>
         <span className="mt-3 block max-w-[24ch] text-(--color-ink-soft) md:mt-2.5">
-          i&apos;m an <span className="text-(--color-ink)">engineer</span>. i
-          build stuff across{" "}
+          i build stuff across{" "}
           <span className="text-(--color-ink)">software</span> and{" "}
           <span className="text-(--color-ink)">hardware</span>.
         </span>
