@@ -9,7 +9,7 @@ import { SolenoidName } from "@/components/solenoid-name";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Solomon Adzape: software engineer building local-first apps, developer tools, and systems with TypeScript, Rust, and Go.",
+    "About Solomon Adzape: engineer building local-first apps, developer tools, and systems with TypeScript, Rust, and Go.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
 };
@@ -24,14 +24,13 @@ export default function AboutPage() {
       <Section label="bio">
         <div className="prose-lead max-w-[66ch] space-y-5">
           <p>
-            i&apos;m <SolenoidName />, a software engineer from nigeria. i
-            graduated with a{" "}
-            <strong>B.Sc. in Computer Science</strong> from the University of
-            Nigeria, Nsukka in <strong>November 2026</strong> —{" "}
-            <strong>4.73 / 5.00</strong>, first class honours.
+            i&apos;m <SolenoidName />, an <strong>engineer</strong> from
+            nigeria who studied computer science. i like{" "}
+            <strong>solving problems</strong> and{" "}
+            <strong>good design</strong>.
           </p>
           <p>
-            these days i build{" "}
+            lately i&apos;ve been building{" "}
             <InlineMark
               src="/content/projects/pond/logo.svg"
               href="/projects/pond"
@@ -63,81 +62,50 @@ export default function AboutPage() {
               alt="word war z"
             >
               word war z
-            </InlineMark>{" "}
-            — plus open-source tooling in <strong>TypeScript</strong>,{" "}
-            <strong>Rust</strong>, and <strong>Go</strong>. i&apos;m slowly
-            moving closer to hardware.
+            </InlineMark>
+            , and contributing to open source. mostly typescript, rust, and go
+            for now — hardware next.
           </p>
           <p>
-            before software i animated lessons at{" "}
+            before writing code i animated lessons at{" "}
             <InlineMark src={accavePng} href="https://accave.com" alt="accave">
               accave
-            </InlineMark>{" "}
-            — that still shapes how i think about pacing, clarity, and motion.
+            </InlineMark>
+            . when i&apos;m not building, i&apos;m into{" "}
+            <strong>football</strong>, <strong>learning random stuff</strong>,{" "}
+            <strong>music</strong>, and <strong>chess</strong>.
           </p>
         </div>
       </Section>
 
-      <Section label="currently">
-        <dl className="space-y-5">
-          <div className="grid gap-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
-            <dt className="label-mono normal-case tracking-[0.04em] text-(--color-ink-soft)">
-              building
-            </dt>
-            <dd>pond browser extensions and small local-first tools</dd>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
-            <dt className="label-mono normal-case tracking-[0.04em] text-(--color-ink-soft)">
-              contributing
-            </dt>
-            <dd>open-source developer tools</dd>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
-            <dt className="label-mono normal-case tracking-[0.04em] text-(--color-ink-soft)">
-              learning
-            </dt>
-            <dd>embedded systems and hardware</dd>
-          </div>
-        </dl>
-      </Section>
-
       <Section label="experience">
-        <article className="rounded-xl border border-(--color-rule) bg-(--color-surface) p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-1.5">
-              <h3 className="font-display text-xl font-semibold tracking-[-0.015em] text-(--color-ink)">
-                <a
-                  href="https://accave.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-(--color-accent)"
-                >
-                  Accave ↗
-                </a>
-              </h3>
-              <p className="text-[0.9rem] text-(--color-ink-soft)">
+        <a
+          href="https://accave.com"
+          target="_blank"
+          rel="noreferrer"
+          className="group flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-center gap-4">
+            <Image
+              src={accavePng}
+              alt="Accave"
+              width={44}
+              height={44}
+              className="h-11 w-11 shrink-0 rounded-lg object-contain transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110 group-focus-visible:-rotate-6 group-focus-visible:scale-110"
+            />
+            <div>
+              <span className="inline-block rounded-[6px] px-1 -mx-1 font-display text-[1.15rem] font-semibold leading-tight text-(--color-ink) transition-all duration-200 group-hover:bg-(--color-accent-soft) group-hover:text-(--color-accent) group-hover:underline underline-offset-[3px]">
+                Accave
+              </span>
+              <span className="block text-[0.9rem] text-(--color-ink-soft)">
                 Animator &amp; Motion Designer
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Image
-                src={accavePng}
-                alt=""
-                width={36}
-                height={36}
-                className="h-9 w-9 rounded-md object-contain"
-              />
-              <span className="label-mono whitespace-nowrap">
-                Jun 2022 — Jul 2024
               </span>
             </div>
           </div>
-          <p className="mt-4 max-w-[64ch] text-[0.98rem] leading-relaxed text-(--color-ink-soft)">
-            produced educational videos and motion graphics that made complex
-            technical subjects easier to follow — the start of a path that led
-            into software engineering.
-          </p>
-        </article>
+          <span className="label-mono whitespace-nowrap">
+            Jun 2022 — Jul 2024
+          </span>
+        </a>
       </Section>
     </SiteShell>
   );

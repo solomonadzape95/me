@@ -26,7 +26,7 @@ export default async function HomePage() {
         <HomeHero />
 
         <Section
-          label="selected work"
+          label="side projects"
           action={
             <Link
               href="/projects"

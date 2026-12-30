@@ -76,7 +76,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
   return (
     <article
       style={{ "--project-color": color } as CSSProperties}
-      className="project-card group relative flex h-full min-h-[22rem] overflow-hidden rounded-[20px] p-3.5 transition-transform duration-200 hover:-translate-y-1"
+      className="project-card group relative flex h-full min-h-[22rem] overflow-hidden rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
     >
       {project.thumb ? (
         <img
@@ -91,11 +91,11 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
         className="pointer-events-none absolute inset-0 bg-(--project-color) opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
       />
 
-      <div className="relative z-10 flex h-full w-full flex-col justify-between rounded-[13px] border border-(--card-inner-border) bg-(--card-inner-bg) p-5 text-(--card-inner-ink) transition-colors duration-200">
+      <div className="project-card-inner relative z-10 flex h-full w-full flex-col justify-between rounded-[14px] p-5 transition-colors duration-200">
         <Link
           href={`/projects/${project.slug}`}
           aria-label={`View ${project.name}`}
-          className="absolute inset-0 z-10 rounded-[13px]"
+          className="absolute inset-0 z-10 rounded-[14px]"
         />
 
         <div className="flex items-start justify-between gap-3">
@@ -118,7 +118,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
               colorful
             />
           )}
-          <span className="pt-0.5 text-[0.72rem] font-semibold uppercase tracking-[0.05em] text-(--card-inner-muted)">
+          <span className="project-card-desc pt-0.5 text-[0.72rem] font-semibold uppercase tracking-[0.05em]">
             {project.status
               ? `${project.status.replace("-", " ")} · ${project.year}`
               : project.year}
@@ -126,16 +126,16 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
         </div>
 
         <div className="pt-8">
-          <h3 className="text-[1.15rem] font-semibold leading-snug tracking-[-0.015em] text-(--card-inner-ink)">
+          <h3 className="project-card-title text-[1.15rem] font-semibold leading-snug tracking-[-0.015em]">
             {project.name}
           </h3>
-          <p className="mt-2 text-[0.88rem] leading-relaxed text-(--card-inner-muted)">
+          <p className="project-card-desc mt-2 text-[0.88rem] leading-relaxed">
             {project.description}
           </p>
         </div>
 
         <div className="flex items-center justify-between gap-3 pt-6">
-          <span className="text-[0.78rem] font-medium text-(--card-inner-muted) opacity-60 transition-all duration-200 group-hover:text-(--color-accent) group-hover:opacity-100 group-focus-within:text-(--color-accent) group-focus-within:opacity-100">
+          <span className="project-card-desc text-[0.78rem] font-medium opacity-60 transition-all duration-200 group-hover:text-(--color-accent) group-hover:opacity-100 group-focus-within:text-(--color-accent) group-focus-within:opacity-100">
             open project ↗
           </span>
           <div className="relative z-20 flex items-center gap-1">
@@ -146,7 +146,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
                 rel="noreferrer"
                 aria-label={`${project.name} on GitHub`}
                 title="GitHub"
-                className="grid h-8 w-8 place-items-center rounded-full text-(--card-inner-muted) transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
+                className="project-card-desc grid h-8 w-8 place-items-center rounded-full transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
               >
                 <GithubLogo size={17} weight="fill" />
               </a>
@@ -158,7 +158,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
                 rel="noreferrer"
                 aria-label={`Open ${project.name} live site`}
                 title="Live site"
-                className="grid h-8 w-8 place-items-center rounded-full text-(--card-inner-muted) transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
+                className="project-card-desc grid h-8 w-8 place-items-center rounded-full transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
               >
                 <GlobeSimple size={17} weight="bold" />
               </a>

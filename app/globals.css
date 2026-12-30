@@ -45,8 +45,8 @@
   --color-accent: #c84f32;
   --color-accent-soft: rgb(200 79 50 / 0.14);
 
-  --card-inner-bg: #faf9f6;
-  --card-inner-border: rgb(0 0 0 / 0.1);
+  --card-inner-bg: #ffffff;
+  --card-inner-border: rgb(0 0 0 / 0.08);
   --card-inner-ink: #1a1919;
   --card-inner-muted: #66645e;
 
@@ -64,8 +64,8 @@
   --color-accent: #ff7959;
   --color-accent-soft: rgb(255 121 89 / 0.18);
 
-  --card-inner-bg: #121211;
-  --card-inner-border: rgb(255 255 255 / 0.1);
+  --card-inner-bg: #0e0e0d;
+  --card-inner-border: rgb(255 255 255 / 0.09);
   --card-inner-ink: #f2f0eb;
   --card-inner-muted: #9c9991;
 
@@ -86,8 +86,8 @@
     --color-accent: #ff7959;
     --color-accent-soft: rgb(255 121 89 / 0.18);
 
-    --card-inner-bg: #121211;
-    --card-inner-border: rgb(255 255 255 / 0.1);
+    --card-inner-bg: #0e0e0d;
+    --card-inner-border: rgb(255 255 255 / 0.09);
     --card-inner-ink: #f2f0eb;
     --card-inner-muted: #9c9991;
 
@@ -145,14 +145,31 @@ body {
   background: color-mix(in srgb, var(--project-color, #28282f) 55%, #141414);
 }
 
-/* pond's logo is light ink (#e8eaeb); invert it on the light inner card so
+/* Explicit inner-card styles: Tailwind v4 does not emit `bg-(--card-inner-bg)`
+   because the token is not in the `--color-*` namespace. */
+.project-card-inner {
+  background-color: var(--card-inner-bg);
+  border: 1px solid var(--card-inner-border);
+  color: var(--card-inner-ink);
+}
+.project-card-title {
+  color: var(--card-inner-ink);
+}
+.project-card-desc {
+  color: var(--card-inner-muted);
+}
+
+/* pond's logo is light ink (#e8eaeb); darken it on the light inner card so
    it stays crisp, and restore the original on dark cards. */
-:root:not([data-theme="dark"]) .pond-card-logo {
+.pond-card-logo {
   filter: brightness(0.12);
+}
+:root[data-theme="dark"] .pond-card-logo {
+  filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pond-card-logo {
+  :root:not([data-theme]) .pond-card-logo {
     filter: none;
   }
 }
