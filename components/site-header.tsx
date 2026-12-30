@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -23,63 +24,82 @@ const isActive = (pathname: string, href: string) =>
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /**
- * Half-pyramid of squares peaking on the right side (5x5 grid) with a few
- * intentionally missing squares. Each filled square acts as a window into the
- * site's accent-colored `/patterns/pattern.svg` doodle pattern.
+ * Half-pyramid of large squares peaking on the right side (4x4 grid) with
+ * intentionally missing tiles. Filled tiles show the site's accent-colored
+ * `/patterns/pattern.svg` doodle pattern, and one featured tile displays the
+ * site avatar/logo.
  */
-const PYRAMID_CELLS: Array<{ row: number; col: number } | null> = [
+type PyramidCell = { row: number; col: number; logo?: true };
+
+const PYRAMID_CELLS: Array<PyramidCell | null> = [
   // row 0 (peak on right)
-  null, null, null, null, { row: 0, col: 4 },
+  null, null, null, { row: 0, col: 3 },
   // row 1
-  null, null, null, { row: 1, col: 3 }, { row: 1, col: 4 },
-  // row 2 (one missing)
-  null, null, { row: 2, col: 2 }, null, { row: 2, col: 4 },
-  // row 3 (one missing)
-  null, { row: 3, col: 1 }, { row: 3, col: 2 }, null, { row: 3, col: 4 },
-  // row 4 (base, one missing)
-  { row: 4, col: 0 }, null, { row: 4, col: 2 }, { row: 4, col: 3 }, { row: 4, col: 4 },
+  null, null, { row: 1, col: 2 }, { row: 1, col: 3 },
+  // row 2 (col 2 missing; site logo in col 3)
+  null, { row: 2, col: 1 }, null, { row: 2, col: 3, logo: true },
+  // row 3 (base, col 1 missing)
+  { row: 3, col: 0 }, null, { row: 3, col: 2 }, { row: 3, col: 3 },
 ];
+
+const TILE_SIZE =
+  "h-12 w-12 min-[420px]:h-14 min-[420px]:w-14 sm:h-[4.25rem] sm:w-[4.25rem]";
 
 const MenuPyramidPattern = ({ open }: { open: boolean }) => (
   <div
     aria-hidden="true"
-    className="pointer-events-none grid grid-cols-5 gap-1.5 select-none"
+    className="pointer-events-none grid grid-cols-4 gap-2 select-none"
   >
     {PYRAMID_CELLS.map((cell, index) => {
       if (!cell) {
-        return <span key={`empty-${index}`} className="h-7 w-7 sm:h-9 sm:w-9" />;
+        return <span key={`empty-${index}`} className={TILE_SIZE} />;
       }
-      const delay = open ? `${100 + (cell.row * 4 + (4 - cell.col)) * 22}ms` : "0ms";
-      const posX = `${cell.col * 25}%`;
-      const posY = `${cell.row * 25}%`;
+      const delay = open
+        ? `${90 + (cell.row * 3 + (3 - cell.col)) * 28}ms`
+        : "0ms";
+      const posX = `${cell.col * 30}%`;
+      const posY = `${cell.row * 30}%`;
       return (
         <span
           key={`tile-${cell.row}-${cell.col}`}
           style={{
             transitionTimingFunction: EASE,
             transitionDelay: delay,
-            backgroundColor:
-              "color-mix(in srgb, var(--color-accent) 20%, var(--color-paper))",
+            backgroundColor: cell.logo
+              ? "var(--color-accent)"
+              : "color-mix(in srgb, var(--color-accent) 20%, var(--color-paper))",
           }}
           className={
-            "relative block h-7 w-7 overflow-hidden rounded-[5px] transition-[opacity,transform] duration-350 sm:h-9 sm:w-9 " +
+            "relative block overflow-hidden rounded-[8px] transition-[opacity,transform] duration-350 " +
+            TILE_SIZE +
+            " " +
             (open ? "scale-100 opacity-100" : "scale-75 opacity-0")
           }
         >
-          <span
-            style={{
-              backgroundColor: "var(--color-accent)",
-              maskImage: 'url("/patterns/pattern.svg")',
-              WebkitMaskImage: 'url("/patterns/pattern.svg")',
-              maskRepeat: "no-repeat",
-              WebkitMaskRepeat: "no-repeat",
-              maskSize: "240px auto",
-              WebkitMaskSize: "240px auto",
-              maskPosition: `${posX} ${posY}`,
-              WebkitMaskPosition: `${posX} ${posY}`,
-            }}
-            className="absolute inset-0"
-          />
+          {cell.logo ? (
+            <Image
+              src="/avatar.jpeg"
+              alt=""
+              fill
+              sizes="72px"
+              className="object-cover"
+            />
+          ) : (
+            <span
+              style={{
+                backgroundColor: "var(--color-accent)",
+                maskImage: 'url("/patterns/pattern.svg")',
+                WebkitMaskImage: 'url("/patterns/pattern.svg")',
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+                maskSize: "280px auto",
+                WebkitMaskSize: "280px auto",
+                maskPosition: `${posX} ${posY}`,
+                WebkitMaskPosition: `${posX} ${posY}`,
+              }}
+              className="absolute inset-0"
+            />
+          )}
         </span>
       );
     })}
