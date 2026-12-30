@@ -32,6 +32,8 @@ const REQUIRED_STRINGS = [
   "Workbench",
   "Kai",
   "Word War Z",
+  "Listacc",
+  "Jun 2025",
   "Accave",
   "4.73 / 5.00",
   "Nov 2026",
