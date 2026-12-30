@@ -195,12 +195,30 @@ body {
 
 .project-card:hover .card-doodle-card,
 .project-card:focus-within .card-doodle-card {
-  background-color: var(--project-color, #68665f);
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 16%, #f4f3f0);
 }
 .project-card:hover .card-doodle-card .card-doodle-waves,
 .project-card:focus-within .card-doodle-card .card-doodle-waves {
-  background-color: color-mix(in srgb, var(--project-color, #68665f) 42%, #ffffff);
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 52%, #ffffff);
   transform: scale(1.06);
+}
+:root[data-theme="dark"] .project-card:hover .card-doodle-card,
+:root[data-theme="dark"] .project-card:focus-within .card-doodle-card {
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 20%, #141412);
+}
+:root[data-theme="dark"] .project-card:hover .card-doodle-card .card-doodle-waves,
+:root[data-theme="dark"] .project-card:focus-within .card-doodle-card .card-doodle-waves {
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 60%, #ffffff);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .project-card:hover .card-doodle-card,
+  :root:not([data-theme]) .project-card:focus-within .card-doodle-card {
+    background-color: color-mix(in srgb, var(--project-color, #68665f) 20%, #141412);
+  }
+  :root:not([data-theme]) .project-card:hover .card-doodle-card .card-doodle-waves,
+  :root:not([data-theme]) .project-card:focus-within .card-doodle-card .card-doodle-waves {
+    background-color: color-mix(in srgb, var(--project-color, #68665f) 60%, #ffffff);
+  }
 }
 
 .card-doodle-mat {
