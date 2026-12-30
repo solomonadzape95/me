@@ -1,12 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import ajanwachukuPng from "@/assets/inspo-ajanwachuku.png";
+import iamrobinSvg from "@/assets/inspo-iamrobin.svg";
+import nexxelPng from "@/assets/inspo-nexxel.png";
 import { HomeHero } from "@/components/home-hero";
-import {
-  INLINE_MARK_LINK_CLASS,
-  INLINE_MARK_TEXT_BASE,
-  INLINE_MARK_TEXT_HOVER,
-} from "@/components/inline-mark";
+import { InlineMark } from "@/components/inline-mark";
 import { ProjectCard } from "@/components/project-card";
 import { Section, SiteShell } from "@/components/site-shell";
 import { SocialLinks } from "@/components/social-links";
@@ -63,50 +62,30 @@ export default async function HomePage() {
           <div className="prose-lead max-w-[64ch]">
             <p>
               this site borrows ideas and inspiration from{" "}
-              <a
+              <InlineMark
+                src={ajanwachukuPng}
                 href="https://ajanwachuku.work"
-                target="_blank"
-                rel="noreferrer"
-                className={INLINE_MARK_LINK_CLASS}
+                alt="ajanwachuku.work"
               >
-                <span
-                  className={
-                    INLINE_MARK_TEXT_BASE + " " + INLINE_MARK_TEXT_HOVER
-                  }
-                >
-                  ajanwachuku.work
-                </span>
-              </a>
+                ajanwachuku.work
+              </InlineMark>
               ,{" "}
-              <a
+              <InlineMark
+                src={iamrobinSvg}
                 href="https://iamrob.in"
-                target="_blank"
-                rel="noreferrer"
-                className={INLINE_MARK_LINK_CLASS}
+                alt="iamrob.in"
+                iconClassName="theme-invert-dark"
               >
-                <span
-                  className={
-                    INLINE_MARK_TEXT_BASE + " " + INLINE_MARK_TEXT_HOVER
-                  }
-                >
-                  iamrob.in
-                </span>
-              </a>
+                iamrob.in
+              </InlineMark>
               , and{" "}
-              <a
+              <InlineMark
+                src={nexxelPng}
                 href="https://nexxel.dev"
-                target="_blank"
-                rel="noreferrer"
-                className={INLINE_MARK_LINK_CLASS}
+                alt="nexxel.dev"
               >
-                <span
-                  className={
-                    INLINE_MARK_TEXT_BASE + " " + INLINE_MARK_TEXT_HOVER
-                  }
-                >
-                  nexxel.dev
-                </span>
-              </a>
+                nexxel.dev
+              </InlineMark>
               .
             </p>
           </div>

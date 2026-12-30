@@ -30,7 +30,7 @@ Word War Z is a **real-time two-player word-territory game** for web and Android
 ## evidence
 
 - The engine, move timeline, level-balance simulation, pack dealing (1,080 boards), and **28 `convex-test` tests** pass.
-- Live web play is at `wwz.thesolenoid.space`, with direct **Android APK** releases on GitHub; the 600-game simulation and an Android performance pass document measured frame-time and UI-thread improvements from moving decorative loops to the native driver.
+- Live web play is at [wwz.thesolenoid.space](https://wwz.thesolenoid.space), with direct [Android APK releases](https://github.com/solomonadzape95/word-war-z-releases/releases) on GitHub; the 600-game simulation and an Android performance pass document measured frame-time and UI-thread improvements from moving decorative loops to the native driver.
 
 ## limitations
 

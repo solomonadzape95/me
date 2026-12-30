@@ -163,32 +163,37 @@ body {
   background: var(--card-mat-bg);
 }
 
-/* Hand-drawn doodle frame surface behind each project card. The inner card
-   sits opaque above it, so only the outer p-5/sm:p-6 mat shows. Doodle
-   mat & strokes derive lighter tints of each card's `--project-color`. */
+/* Organic pattern frame surface behind each project card & hero banner.
+   Base mat and masked waves derive lighter tonal versions of `--project-color`. */
 .card-doodle-mat {
-  background-color: color-mix(in srgb, var(--project-color, #68665f) 14%, #f4f3f0);
-  color: color-mix(in srgb, var(--project-color, #68665f) 52%, #ffffff);
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 16%, #f4f3f0);
+}
+.card-doodle-waves {
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 52%, #ffffff);
 }
 :root[data-theme="dark"] .card-doodle-mat {
-  background-color: color-mix(in srgb, var(--project-color, #68665f) 18%, #151513);
-  color: color-mix(in srgb, var(--project-color, #68665f) 64%, #ffffff);
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 20%, #141412);
+}
+:root[data-theme="dark"] .card-doodle-waves {
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 60%, #ffffff);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .card-doodle-mat {
-    background-color: color-mix(in srgb, var(--project-color, #68665f) 18%, #151513);
-    color: color-mix(in srgb, var(--project-color, #68665f) 64%, #ffffff);
+    background-color: color-mix(in srgb, var(--project-color, #68665f) 20%, #141412);
+  }
+  :root:not([data-theme]) .card-doodle-waves {
+    background-color: color-mix(in srgb, var(--project-color, #68665f) 60%, #ffffff);
   }
 }
-.card-doodle-svg {
-  shape-rendering: geometricPrecision;
+
+/* Invert monochrome dark marks cleanly in dark mode (e.g. iamrob.in pixel bird). */
+:root[data-theme="dark"] .theme-invert-dark {
+  filter: invert(1);
 }
-.card-doodle-logo {
-  opacity: var(--card-doodle-logo-opacity);
-  filter: grayscale(1);
-}
-.card-doodle-name {
-  color: inherit;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-invert-dark {
+    filter: invert(1);
+  }
 }
 
 /* Explicit inner-card styles: Tailwind v4 does not emit `bg-(--card-inner-bg)`

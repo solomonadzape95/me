@@ -28,7 +28,7 @@ Pond keeps **drops local in IndexedDB** first with zero account required. Turn o
 
 ## evidence
 
-- Live at `pond.thesolenoid.space`, with the Chrome and Firefox extension packaged.
+- Live at [pond.thesolenoid.space](https://pond.thesolenoid.space), with the Chrome and Firefox extension packaged.
 - Both clients share `@pinboard/core`, whose encryption and sync tests pass.
 
 ## limitations

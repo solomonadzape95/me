@@ -8,6 +8,7 @@ type Props = {
   href?: string;
   alt?: string;
   darkBackdrop?: boolean;
+  iconClassName?: string;
   className?: string;
 };
 
@@ -38,11 +39,13 @@ export const InlineMark = ({
   href,
   alt = "",
   darkBackdrop = false,
+  iconClassName = "",
   className = "",
 }: Props) => {
   const imageClass =
     INLINE_MARK_ICON_BASE +
     (darkBackdrop ? " bg-[#1e2a30] p-[2.5px]" : "") +
+    (iconClassName ? " " + iconClassName : "") +
     (href ? " " + INLINE_MARK_ICON_HOVER : "");
   const textClass =
     INLINE_MARK_TEXT_BASE + (href ? " " + INLINE_MARK_TEXT_HOVER : "");

@@ -28,7 +28,7 @@ Call BS is a fast multiplayer game that asks players to **spot the AI-mutated de
 
 ## evidence
 
-- Live at `callbs.lol`, with the web app and sweeper running as separate Render services.
+- Live at [callbs.lol](https://callbs.lol), with the web app and sweeper running as separate Render services.
 - A funded async staked match and a no-show forfeit both settled on Solana devnet through the deployed worker.
 - **522 tests pass** across the stack: 109 shared, 393 web, 7 Rust, and 13 Anchor integration tests; the Next production build is clean.
 

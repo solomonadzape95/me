@@ -28,9 +28,9 @@ Workbench is a Go terminal workbench with **65 operations** across image, audio,
 
 ## evidence
 
-- Shipped as v0.1.2 with 65 operations, installable via the **Homebrew tap `solomonadzape95/tap/workbench`** or a curl installer, with release archives on GitHub.
+- Shipped as v0.1.2 with 65 operations, installable via the Homebrew tap [solomonadzape95/tap/workbench](https://github.com/solomonadzape95/homebrew-tap) or a curl installer, with release archives on [GitHub](https://github.com/solomonadzape95/workbench/releases).
 - The TUI, CLI, HTTP API, and MCP server share the same operations and limits; the website documents the agent API and product spec.
 
 ## limitations
 
-Workbench targets **macOS and Linux** only. Many operations depend on separately installed external engines, and AI features require a **local OpenCode** service.
+Workbench targets **macOS and Linux** only. Many operations depend on separately installed external engines, and AI features require a local [OpenCode](https://opencode.ai) service.

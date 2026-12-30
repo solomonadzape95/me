@@ -140,13 +140,13 @@ const ProjectProse = ({
             {...props}
             target="_blank"
             rel="noreferrer"
-            className="link-underline text-(--color-ink)"
+            className="inline rounded-[4px] px-0.5 -mx-0.5 font-medium text-(--color-ink) underline decoration-(--color-accent) decoration-[1.5px] underline-offset-[3px] transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) after:ml-0.5 after:inline-block after:text-[0.78em] after:text-(--color-accent) after:content-['↗']"
           />
         ),
         code: (props) => (
           <code
             {...props}
-            className="rounded-[4px] bg-(--color-accent-soft) px-1 py-0.5 font-mono text-[0.86em] text-(--color-ink)"
+            className="rounded-[4px] border border-(--color-rule) bg-(--color-surface) px-1.5 py-0.5 font-mono text-[0.84em] text-(--color-ink)"
           />
         ),
         strong: (props) => (
@@ -295,10 +295,10 @@ const EditorialSection = ({
     id={id}
     className="scroll-mt-8 border-t border-(--color-rule) pt-8"
   >
-    <h2 className="font-display text-[clamp(1.25rem,1.7vw,1.55rem)] font-semibold leading-snug tracking-[-0.02em] text-(--color-ink)">
+    <h2 className="font-display text-[1.15rem] font-semibold lowercase leading-snug tracking-[-0.02em] text-(--color-ink) sm:text-[1.25rem]">
       {section.heading}
     </h2>
-    <div className="mt-4">
+    <div className="mt-3.5">
       <ProjectProse markdown={section.body} />
     </div>
   </section>
@@ -662,12 +662,12 @@ export const ProjectCaseStudy = ({
             {project.stack.length > 0 ? (
               <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-start gap-3">
                 <dt className="label-mono pt-0.5 text-[0.68rem]">stack</dt>
-                <dd className="font-mono text-[0.78rem] leading-relaxed text-(--color-ink-soft)">
+                <dd className="font-mono text-[0.78rem] leading-relaxed text-(--color-ink)">
                   {project.stack.map((tag, index) => (
                     <span key={tag}>
                       {tag}
                       {index < project.stack.length - 1 ? (
-                        <span className="mx-0.5 font-semibold text-(--color-ink)">
+                        <span className="mx-1 font-normal text-(--color-ink-soft) opacity-55">
                           *
                         </span>
                       ) : null}
@@ -749,14 +749,18 @@ export const ProjectCaseStudy = ({
             <section id="section-overview" className="scroll-mt-8">
               <div className="grid gap-8 md:grid-cols-2">
                 {problemSection ? (
-                  <div className="space-y-2.5">
-                    <h2 className="label-mono text-[0.68rem]">problem</h2>
+                  <div className="space-y-3">
+                    <h2 className="font-display text-[1.15rem] font-semibold lowercase leading-snug tracking-[-0.02em] text-(--color-ink) sm:text-[1.25rem]">
+                      problem
+                    </h2>
                     <ProjectProse markdown={problemSection.body} />
                   </div>
                 ) : null}
                 {solutionSection ? (
-                  <div className="space-y-2.5">
-                    <h2 className="label-mono text-[0.68rem]">solution</h2>
+                  <div className="space-y-3">
+                    <h2 className="font-display text-[1.15rem] font-semibold lowercase leading-snug tracking-[-0.02em] text-(--color-ink) sm:text-[1.25rem]">
+                      solution
+                    </h2>
                     <ProjectProse markdown={solutionSection.body} />
                   </div>
                 ) : null}

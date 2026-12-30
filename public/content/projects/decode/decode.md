@@ -28,7 +28,7 @@ Decode is a **group-chat murder mystery** with **hybrid on-device + cloud routin
 
 ## evidence
 
-- Live at `deadair-30303.web.app`, with **judge mode at `?judge=1`**.
+- Live at [deadair-30303.web.app](https://deadair-30303.web.app), with judge mode at [?judge=1](https://deadair-30303.web.app/?judge=1).
 - The hybrid path is visible in the product: header uplink lamp, per-message route stamps, signal log, and an offline queue.
 - Typecheck and Vitest coverage verify routing, prompting, sanitization, and contact logic.
 
