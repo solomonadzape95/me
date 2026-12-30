@@ -1,7 +1,7 @@
 ---
 published: true
 name: workbench
-description: a keyboard-driven go terminal workbench for batch local file pipelines, backed by one runner across tui, cli, http api, and an mcp server.
+description: go terminal workbench for batch local file pipelines and mcp.
 logo: logo.svg
 thumbnail: thumb.png
 images: [shot-2.png]

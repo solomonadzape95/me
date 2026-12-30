@@ -6,6 +6,7 @@ import { GithubLogo, GlobeSimple } from "@phosphor-icons/react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
+import { CardDoodlePattern } from "./card-doodle-pattern";
 import { ProjectMark } from "./project-mark";
 
 export type ProjectCardData = {
@@ -78,14 +79,11 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
       style={{ "--project-color": color } as CSSProperties}
       className="project-card group relative flex h-full min-h-[22rem] overflow-hidden rounded-[22px] p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
     >
-      {project.thumb ? (
-        <img
-          src={project.thumb}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-      ) : null}
+      <CardDoodlePattern
+        slug={project.slug}
+        name={project.name}
+        logo={project.logo}
+      />
       <span
         aria-hidden="true"
         style={{ backgroundColor: color }}
@@ -130,7 +128,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
           <h3 className="project-card-title text-[1.15rem] font-semibold leading-snug tracking-[-0.015em]">
             {project.name}
           </h3>
-          <p className="project-card-desc mt-2 text-[0.88rem] leading-relaxed">
+          <p className="project-card-desc mt-2 line-clamp-2 text-[0.88rem] leading-relaxed">
             {project.description}
           </p>
         </div>

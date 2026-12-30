@@ -50,6 +50,10 @@
   --card-inner-ink: #1a1919;
   --card-inner-muted: #66645e;
 
+  --card-mat-bg: #e4e1d9;
+  --card-doodle-ink: rgb(26 25 25 / 0.22);
+  --card-doodle-logo-opacity: 0.18;
+
   --social-github: #3b4252;
   --social-github-soft: rgb(59 66 82 / 0.14);
   --social-x: #1a1919;
@@ -70,6 +74,10 @@
   --card-inner-border: rgb(255 255 255 / 0.09);
   --card-inner-ink: #f2f0eb;
   --card-inner-muted: #9c9991;
+
+  --card-mat-bg: #1a1a18;
+  --card-doodle-ink: rgb(240 238 233 / 0.18);
+  --card-doodle-logo-opacity: 0.16;
 
   --social-github: #f0eee9;
   --social-github-soft: rgb(240 238 233 / 0.14);
@@ -94,6 +102,10 @@
     --card-inner-border: rgb(255 255 255 / 0.09);
     --card-inner-ink: #f2f0eb;
     --card-inner-muted: #9c9991;
+
+    --card-mat-bg: #1a1a18;
+    --card-doodle-ink: rgb(240 238 233 / 0.18);
+    --card-doodle-logo-opacity: 0.16;
 
     --social-github: #f0eee9;
     --social-github-soft: rgb(240 238 233 / 0.14);
@@ -148,7 +160,24 @@ body {
 }
 
 .project-card {
-  background: color-mix(in srgb, var(--project-color, #28282f) 55%, #141414);
+  background: var(--card-mat-bg);
+}
+
+/* Hand-drawn doodle frame surface behind each project card. The inner card
+   sits opaque above it, so only the outer p-5/sm:p-6 mat shows. */
+.card-doodle-mat {
+  background-color: var(--card-mat-bg);
+  color: var(--card-doodle-ink);
+}
+.card-doodle-svg {
+  shape-rendering: geometricPrecision;
+}
+.card-doodle-logo {
+  opacity: var(--card-doodle-logo-opacity);
+  filter: grayscale(1);
+}
+.card-doodle-name {
+  color: var(--card-doodle-ink);
 }
 
 /* Explicit inner-card styles: Tailwind v4 does not emit `bg-(--card-inner-bg)`

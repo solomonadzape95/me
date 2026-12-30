@@ -1,7 +1,7 @@
 ---
 published: true
 name: call bs
-description: a live web game where players spot the AI-mutated detail in real headlines, play free survival, or stake a 1v1 duel on Solana.
+description: spot the ai-mutated detail in real headlines — solo or 1v1.
 logo: logo.png
 thumbnail: thumb.webp
 images: [shot-1.webp, shot-2.webp, shot-3.webp]

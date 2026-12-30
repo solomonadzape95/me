@@ -1,12 +1,26 @@
 import type { ReactNode } from "react";
 
 /**
- * Pages wrap themselves in `<SiteShell>` as a pass-through. The header,
- * footer and route-animator live in `app/layout.tsx` so they persist across
- * navigations. Kept so pages don't need to change their outer wrapper.
+ * Page container. The header, footer and route-animator live in
+ * `app/layout.tsx` so they persist across navigations. Regular pages keep the
+ * 68rem reading measure; showcase pages opt into `fullWidth`.
  */
-export const SiteShell = ({ children }: { children: ReactNode }) => (
-  <>{children}</>
+export const SiteShell = ({
+  children,
+  fullWidth = false,
+}: {
+  children: ReactNode;
+  fullWidth?: boolean;
+}) => (
+  <div
+    className={
+      fullWidth
+        ? "w-full px-4 sm:px-6 lg:px-8"
+        : "mx-auto w-full max-w-[68rem] px-6 md:px-10"
+    }
+  >
+    {children}
+  </div>
 );
 
 type SectionProps = {

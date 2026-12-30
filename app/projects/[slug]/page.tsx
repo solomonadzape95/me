@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { ProjectCaseStudy } from "@/components/project-case-study";
@@ -55,61 +54,55 @@ export default async function ProjectPage({
     : project.images;
 
   const sections = splitProjectSections(project.body);
-  const problemSection = sections.find((section) => section.heading === "problem");
-  const storySections = sections.filter(
-    (section) => section.heading !== "problem",
-  );
 
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
+  const prevProject =
+    projects.length > 1
+      ? projects[
+          (currentIndex - 1 + projects.length) % projects.length
+        ]
+      : undefined;
   const nextProject =
     projects.length > 1
       ? projects[(currentIndex + 1) % projects.length]
       : undefined;
 
   return (
-    <SiteShell>
-      <article className="space-y-10">
-        {heroImage ? (
-          <div className="overflow-hidden rounded-2xl border border-(--color-rule) bg-(--color-surface)">
-            <Image
-              src={heroImage}
-              alt={`${project.name} project preview`}
-              width={1600}
-              height={1000}
-              priority
-              sizes="(min-width: 68rem) 63rem, calc(100vw - 3rem)"
-              className="block h-auto w-full"
-            />
-          </div>
-        ) : null}
-
-        <ProjectCaseStudy
-          project={{
-            slug: project.slug,
-            name: project.name,
-            description: project.description,
-            year: project.year,
-            status: project.status,
-            logo: project.logo,
-            stack: project.stack,
-            website: project.website,
-            github: project.github,
-          }}
-          problemBody={problemSection?.body}
-          storySections={storySections}
-          shots={shots}
-          nextProject={
-            nextProject
-              ? {
-                  slug: nextProject.slug,
-                  name: nextProject.name,
-                  description: nextProject.description,
-                  logo: nextProject.logo,
-                }
-              : undefined
-          }
-        />
-      </article>
+    <SiteShell fullWidth>
+      <ProjectCaseStudy
+        project={{
+          slug: project.slug,
+          name: project.name,
+          description: project.description,
+          year: project.year,
+          status: project.status,
+          logo: project.logo,
+          stack: project.stack,
+          website: project.website,
+          github: project.github,
+        }}
+        heroImage={heroImage}
+        sections={sections}
+        shots={shots}
+        prevProject={
+          prevProject
+            ? {
+                slug: prevProject.slug,
+                name: prevProject.name,
+                logo: prevProject.logo,
+              }
+            : undefined
+        }
+        nextProject={
+          nextProject
+            ? {
+                slug: nextProject.slug,
+                name: nextProject.name,
+                logo: nextProject.logo,
+              }
+            : undefined
+        }
+      />
     </SiteShell>
   );
 }

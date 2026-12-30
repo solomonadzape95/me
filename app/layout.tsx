@@ -160,7 +160,7 @@ export default function RootLayout({
           }}
         />
         <SiteHeader />
-        <main className="mx-auto w-full max-w-[68rem] px-6 md:px-10 pt-8 pb-20 md:pt-14 md:pb-28">
+        <main className="w-full pt-8 pb-20 md:pt-14 md:pb-28">
           <RouteAnimator>{children}</RouteAnimator>
         </main>
         <SiteFooter />

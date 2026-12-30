@@ -1,7 +1,7 @@
 ---
 published: true
 name: pond
-description: a local-first, end-to-end encrypted bookmark wall and browser extension with passkey-wrapped sync and in-browser semantic search.
+description: local-first encrypted bookmark wall and browser extension.
 logo: logo.svg
 thumbnail: thumb.png
 images: [shot-2.png, shot-3.png, shot-4.png]
@@ -11,23 +11,20 @@ website: https://pond.thesolenoid.space
 date: 2026-12-28
 status: shipped
 ---
-## problem
-Bookmark tools either lock your saved pages in a cloud account or leave them scattered in a single browser. Pond asks for neither: save a page from a browser extension, keep it locally by default, and opt into encrypted sync across devices without the server ever seeing plaintext.
+## What if saving the web didn't mean handing your reading history to another cloud?
+Pond starts in your browser with no account required. Save pages in one click, search them locally by meaning, and turn on end-to-end encrypted sync only when you want another device.
 
-## my role
-I designed and built the monorepo end to end: the Next.js dashboard (`apps/web`), the WXT cross-browser extension (`apps/extension`), and the shared `@pinboard/core` package covering types, crypto, auto-tagging, embeddings, search, graph helpers, and sync.
+## Why local-first?
+Bookmarks shouldn't vanish when a service shuts down. Drops live in IndexedDB first; sync is opt-in, and every record leaves your device encrypted with a random 256-bit key.
 
-## decisions
-- Drops live first in IndexedDB with no account required; sync is an explicit choice, and only a local pond is created until the user connects one.
-- When sync is enabled, drops are encrypted on-device with a random 256-bit DEK wrapped by a WebAuthn passkey PRF or a one-time recovery code; the server stores only ciphertext in SQLite via `better-sqlite3`.
-- The extension reads the active page only after a user gesture and asks for narrow permissions, with no persistent content script and no `<all_urls>` access.
-- Search combines MiniSearch for instant title/tag/note recall with optional in-browser MiniLM sentence embeddings, reciprocal rank fusion, and KeyBERT-style tags to surface related drops by meaning.
-- Deterministic drop IDs from the pond and canonical URL let the same page converge across devices instead of duplicating, and a server sequence cursor keeps sync from skipping records under clock skew.
+## How does sync stay blind?
+Your pond key is wrapped by a WebAuthn passkey PRF or a one-time recovery code. The SQLite server stores only ciphertext and a sequence cursor — never plaintext or keys.
 
-## evidence
-- The production web app and extension builds pass typecheck and test suites, including the web sync and encryption flows and the extension smoke tests.
-- The live dashboard is deployed at pond.thesolenoid.space, and Chrome Web Store and Firefox store assets are packaged for submission.
-- The shared core keeps encryption, sync state, tagging, and search independent of either client, so the extension and dashboard stay in lockstep.
+## How do you find anything later?
+MiniSearch handles instant title and tag recall, paired with optional in-browser MiniLM embeddings and reciprocal rank fusion to connect drops by meaning.
 
-## limitations
-The extension store listings are packaged for submission but are not yet publicly listed; Chromium and Firefox builds work today, while Safari still requires Apple's Web Extension Converter. The sync server is designed for single-person scale, and auto-tagging starts heuristic until the optional local embedding model is enabled.
+## What's shipped today?
+The Next.js web app is live at pond.thesolenoid.space, the cross-browser WXT extension builds cleanly for Chrome and Firefox, and both clients share `@pinboard/core` with passing sync and encryption tests.
+
+## What's still rough?
+Store listings are packaged for submission but not public yet, Safari needs Apple's converter, and the SQLite sync server is built for single-person scale.

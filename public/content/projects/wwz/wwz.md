@@ -1,7 +1,7 @@
 ---
 published: true
 name: word war z
-description: a fast two-player word-territory battle for browser and android with real-time convex multiplayer, 24 campaign levels, daily seeded boards, and custom native audio.
+description: real-time two-player word-territory game for web and android.
 logo: logo.png
 thumbnail: thumb.png
 images: [shot-1.png, shot-2.png, shot-3.png, shot-4.png]

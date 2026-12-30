@@ -1,7 +1,7 @@
 ---
 published: true
 name: decode
-description: a hybrid-AI murder mystery told in a group chat, with on-device interviews, cloud voice notes, and a verdict against the sealed case.
+description: hybrid-ai group-chat murder mystery with on-device interviews.
 logo: logo.svg
 thumbnail: thumb.webp
 images: [shot-1.webp, shot-2.webp, shot-3.webp, shot-4.webp]

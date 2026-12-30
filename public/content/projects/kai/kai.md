@@ -1,7 +1,7 @@
 ---
 published: true
 name: kai
-description: a local-first desktop assistant with on-device inference, reminders, voice notes, connected services, and governed tool use.
+description: local-first desktop assistant with on-device ai and governed tools.
 logo: logo.png
 thumbnail: thumb.webp
 images: [shot-1.webp, shot-2.webp, shot-3.webp, shot-4.webp, shot-5.webp, shot-6.webp, shot-7.webp, shot-8.webp]
