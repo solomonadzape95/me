@@ -125,7 +125,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
           <h3 className="project-card-title text-[1.15rem] font-semibold leading-snug tracking-[-0.015em]">
             {project.name}
           </h3>
-          <p className="project-card-desc mt-2 line-clamp-2 text-[0.88rem] leading-relaxed">
+          <p className="project-card-desc mt-2 line-clamp-3 text-[0.88rem] leading-relaxed">
             {project.description}
           </p>
         </div>
