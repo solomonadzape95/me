@@ -591,21 +591,33 @@ export const ProjectCaseStudy = ({
           logo={project.logo}
           wide
         />
-        <div className="project-card-inner relative z-10 flex max-w-[34rem] flex-col items-center gap-3 rounded-[6px] px-6 py-5 text-center sm:px-10 sm:py-7">
-          <div className="flex items-center justify-center gap-3 sm:gap-4">
-            <ProjectMark
-              name={project.name}
-              slug={project.slug}
-              logo={project.logo}
-              size={44}
-              colorful
-              className={markClassFor(project.slug)}
-            />
-            <span className="project-card-title font-display text-[clamp(1.5rem,3vw,2.45rem)] font-semibold leading-none tracking-[-0.025em]">
+        <div className="project-card-inner relative z-10 flex w-full max-w-[34rem] flex-col items-center gap-3 rounded-[6px] px-6 py-5 text-center sm:px-10 sm:py-7 lg:max-w-[48rem] lg:gap-4 lg:px-16 lg:py-12 xl:max-w-[54rem]">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 lg:gap-5">
+            <span className="inline-flex shrink-0 lg:hidden">
+              <ProjectMark
+                name={project.name}
+                slug={project.slug}
+                logo={project.logo}
+                size={40}
+                colorful
+                className={markClassFor(project.slug)}
+              />
+            </span>
+            <span className="hidden shrink-0 lg:inline-flex">
+              <ProjectMark
+                name={project.name}
+                slug={project.slug}
+                logo={project.logo}
+                size={56}
+                colorful
+                className={markClassFor(project.slug)}
+              />
+            </span>
+            <span className="project-card-title font-display text-[clamp(1.5rem,3.5vw,3.25rem)] font-semibold leading-none tracking-[-0.025em]">
               {project.name}
             </span>
           </div>
-          <p className="project-card-desc max-w-[42ch] text-[0.84rem] leading-relaxed sm:text-[0.95rem]">
+          <p className="project-card-desc max-w-[48ch] text-[0.84rem] leading-relaxed sm:text-[0.98rem] lg:text-[1.12rem]">
             {project.description}
           </p>
         </div>
