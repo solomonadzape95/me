@@ -2,7 +2,9 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 import accavePng from "@/assets/accave.png";
+import amarillolabsPng from "@/assets/amarillolabs.png";
 import listaccPng from "@/assets/listacc.png";
+import tariotyPng from "@/assets/tarioty.png";
 import { InlineMark } from "@/components/inline-mark";
 import { Section, SiteShell } from "@/components/site-shell";
 import { SolenoidName } from "@/components/solenoid-name";
@@ -22,6 +24,20 @@ const EXPERIENCE = [
     logo: listaccPng,
     role: "Software Engineering Intern",
     period: "Jun 2025 — Jan 2026",
+  },
+  {
+    company: "Amarillo Labs",
+    href: "https://amarillolabs.com",
+    logo: amarillolabsPng,
+    role: "Software Engineer · Contract",
+    period: "Aug 2025 — Oct 2025",
+  },
+  {
+    company: "Tarioty",
+    href: "https://tari0ty.com",
+    logo: tariotyPng,
+    role: "Software Engineer · Contract",
+    period: "Dec 2024 — Mar 2025",
   },
   {
     company: "Accave",
