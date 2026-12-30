@@ -88,7 +88,8 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
       ) : null}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-(--project-color) opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+        style={{ backgroundColor: color }}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
       />
 
       <div className="project-card-inner relative z-10 flex h-full w-full flex-col justify-between rounded-[14px] p-5 transition-colors duration-200">
