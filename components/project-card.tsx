@@ -83,14 +83,7 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
         slug={project.slug}
         name={project.name}
         logo={project.logo}
-        tone="neutral"
-      />
-      <CardDoodlePattern
-        slug={project.slug}
-        name={project.name}
-        logo={project.logo}
-        tone="hover"
-        className="opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+        tone="card"
       />
 
       <div className="project-card-inner relative z-10 flex h-full w-full flex-col justify-between rounded-[14px] p-5 transition-colors duration-200">

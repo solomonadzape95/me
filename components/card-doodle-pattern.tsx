@@ -5,7 +5,7 @@ type Props = {
   name?: string;
   logo?: string;
   wide?: boolean;
-  tone?: "color" | "neutral" | "hover";
+  tone?: "color" | "card";
   className?: string;
 };
 
@@ -23,8 +23,10 @@ const hashSlug = (slug: string) =>
 
 /**
  * Renders the vectorized organic wave pattern (`/patterns/pattern.svg`)
- * via CSS `mask-image`. Supports neutral B&W (`neutral`), soft tinted
- * (`color`), and rich hover (`hover`) tones.
+ * via CSS `mask-image`.
+ * - `tone="card"`: single layer that rests in B&W monochrome and morphs its
+ *   own mat + wave colors and scale directly on `.project-card:hover`.
+ * - `tone="color"`: coloured banner pattern.
  */
 export const CardDoodlePattern = ({
   slug,
@@ -46,12 +48,7 @@ export const CardDoodlePattern = ({
     WebkitMaskSize: wide ? "100% auto" : "cover",
   };
 
-  const toneClass =
-    tone === "neutral"
-      ? "card-doodle-neutral"
-      : tone === "hover"
-        ? "card-doodle-hover"
-        : "card-doodle-mat";
+  const toneClass = tone === "card" ? "card-doodle-card" : "card-doodle-mat";
 
   return (
     <div

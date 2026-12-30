@@ -28,23 +28,31 @@ const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
  * mobile menu. Pattern tiles window into the site's accent-colored
  * `/patterns/pattern.svg`, and one featured square displays the site logo.
  */
-type MosaicCell = { row: number; col: number; logo?: true };
+type MosaicCell = { row: number; col: number; slot: number };
 
 const MOSAIC_CELLS: Array<MosaicCell | null> = [
   // row 0
-  null, { row: 0, col: 1 },
-  // row 1 (site logo in right tile)
-  { row: 1, col: 0 }, { row: 1, col: 1, logo: true },
+  null, { row: 0, col: 1, slot: 0 },
+  // row 1
+  { row: 1, col: 0, slot: 1 }, { row: 1, col: 1, slot: 2 },
   // row 2
-  null, { row: 2, col: 1 },
+  null, { row: 2, col: 1, slot: 3 },
   // row 3
-  { row: 3, col: 0 }, null,
+  { row: 3, col: 0, slot: 4 }, null,
 ];
+
+const MOSAIC_TILE_COUNT = 5;
 
 const TILE_SIZE =
   "h-[4.75rem] w-[4.75rem] min-[420px]:h-24 min-[420px]:w-24 sm:h-28 sm:w-28";
 
-const MenuMosaic = ({ open }: { open: boolean }) => (
+const MenuMosaic = ({
+  open,
+  logoSlot,
+}: {
+  open: boolean;
+  logoSlot: number;
+}) => (
   <div
     aria-hidden="true"
     className="pointer-events-none grid grid-cols-2 gap-2.5 select-none"
@@ -53,6 +61,7 @@ const MenuMosaic = ({ open }: { open: boolean }) => (
       if (!cell) {
         return <span key={`empty-${index}`} className={TILE_SIZE} />;
       }
+      const isLogo = cell.slot === logoSlot;
       const delay = open ? `${80 + index * 32}ms` : "0ms";
       const posX = `${cell.col * 45 + 15}%`;
       const posY = `${cell.row * 28 + 5}%`;
@@ -62,7 +71,7 @@ const MenuMosaic = ({ open }: { open: boolean }) => (
           style={{
             transitionTimingFunction: EASE,
             transitionDelay: delay,
-            backgroundColor: cell.logo
+            backgroundColor: isLogo
               ? "var(--color-accent)"
               : "color-mix(in srgb, var(--color-accent) 20%, var(--color-paper))",
           }}
@@ -73,7 +82,7 @@ const MenuMosaic = ({ open }: { open: boolean }) => (
             (open ? "scale-100 opacity-100" : "scale-75 opacity-0")
           }
         >
-          {cell.logo ? (
+          {isLogo ? (
             <Image
               src="/avatar.jpeg"
               alt=""
@@ -221,6 +230,22 @@ const MenuWordmark = ({ open }: { open: boolean }) => (
 export const SiteHeader = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoSlot, setLogoSlot] = useState(2);
+
+  const toggleMenu = () => {
+    setMenuOpen((currentlyOpen) => {
+      if (!currentlyOpen) {
+        setLogoSlot((prev) => {
+          const candidates = Array.from(
+            { length: MOSAIC_TILE_COUNT },
+            (_, i) => i,
+          ).filter((i) => i !== prev);
+          return candidates[Math.floor(Math.random() * candidates.length)];
+        });
+      }
+      return !currentlyOpen;
+    });
+  };
 
   useEffect(() => {
     setMenuOpen(false);
@@ -290,7 +315,7 @@ export const SiteHeader = () => {
               type="button"
               aria-label={menuOpen ? "close menu" : "open menu"}
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
+              onClick={toggleMenu}
               className="inline-flex min-w-[4.5rem] cursor-pointer items-center justify-end py-1 text-(--color-ink) transition-colors hover:text-(--color-accent) md:hidden"
             >
               <MenuWordmark open={menuOpen} />
@@ -344,7 +369,7 @@ export const SiteHeader = () => {
           </nav>
 
           <div className="shrink-0 self-center">
-            <MenuMosaic open={menuOpen} />
+            <MenuMosaic open={menuOpen} logoSlot={logoSlot} />
           </div>
         </div>
 

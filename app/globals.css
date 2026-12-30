@@ -163,28 +163,44 @@ body {
 }
 
 /* Organic pattern frame surface behind each project card & hero banner.
-   Cards rest in crisp black-and-white monochrome (`.card-doodle-neutral`)
-   and burst into the project's coloured pattern (`.card-doodle-hover`) on
-   hover. Hero banners show the coloured pattern directly. */
-.card-doodle-neutral {
+   Cards use a single pattern layer (`.card-doodle-card`) that rests in crisp
+   black-and-white monochrome and smoothly morphs its own mat + wave colors
+   and scale into the project's vibrant colour on hover — no overlay hack.
+   Hero banners (`.card-doodle-mat`) show the coloured pattern directly. */
+.card-doodle-card {
   background-color: #f7f6f2;
+  transition: background-color 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.card-doodle-neutral .card-doodle-waves {
+.card-doodle-card .card-doodle-waves {
   background-color: #1a1919;
+  transform: scale(1);
+  transition:
+    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-:root[data-theme="dark"] .card-doodle-neutral {
+:root[data-theme="dark"] .card-doodle-card {
   background-color: #0d0d0c;
 }
-:root[data-theme="dark"] .card-doodle-neutral .card-doodle-waves {
+:root[data-theme="dark"] .card-doodle-card .card-doodle-waves {
   background-color: #eceae4;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .card-doodle-neutral {
+  :root:not([data-theme]) .card-doodle-card {
     background-color: #0d0d0c;
   }
-  :root:not([data-theme]) .card-doodle-neutral .card-doodle-waves {
+  :root:not([data-theme]) .card-doodle-card .card-doodle-waves {
     background-color: #eceae4;
   }
+}
+
+.project-card:hover .card-doodle-card,
+.project-card:focus-within .card-doodle-card {
+  background-color: var(--project-color, #68665f);
+}
+.project-card:hover .card-doodle-card .card-doodle-waves,
+.project-card:focus-within .card-doodle-card .card-doodle-waves {
+  background-color: color-mix(in srgb, var(--project-color, #68665f) 42%, #ffffff);
+  transform: scale(1.06);
 }
 
 .card-doodle-mat {
@@ -206,14 +222,6 @@ body {
   :root:not([data-theme]) .card-doodle-mat .card-doodle-waves {
     background-color: color-mix(in srgb, var(--project-color, #68665f) 60%, #ffffff);
   }
-}
-
-/* Rich coloured pattern revealed on card hover. */
-.card-doodle-hover {
-  background-color: var(--project-color, #68665f);
-}
-.card-doodle-hover .card-doodle-waves {
-  background-color: color-mix(in srgb, var(--project-color, #68665f) 55%, #ffffff);
 }
 
 /* Invert monochrome dark marks cleanly in dark mode (e.g. iamrob.in pixel bird). */
