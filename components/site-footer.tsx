@@ -8,6 +8,8 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import type { ComponentType, CSSProperties } from "react";
 
+import { ThemeToggle } from "./theme-toggle";
+
 type IconComponent = ComponentType<{
   size?: number;
   weight?: "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
@@ -124,7 +126,10 @@ export const FooterSocialIcons = ({ className = "" }: { className?: string }) =>
 export const SiteFooter = () => (
   <footer className="mx-auto w-full max-w-[68rem] px-6 md:px-10">
     <div className="flex flex-col gap-4 border-t border-dotted border-(--color-rule) py-10 text-[0.78rem] text-(--color-ink-soft) sm:flex-row sm:items-center sm:justify-between">
-      <p>© {new Date().getFullYear()} solomon adzape</p>
+      <div className="flex items-center gap-4">
+        <p>© {new Date().getFullYear()} solomon adzape</p>
+        <ThemeToggle />
+      </div>
       <FooterSocialIcons />
     </div>
   </footer>

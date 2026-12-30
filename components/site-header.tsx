@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Avatar } from "./avatar";
 import { CommandHint } from "./command-hint";
@@ -119,7 +119,7 @@ const MenuMosaic = ({
  * - Right slot counter-rolls `NU` <-> `SE`
  */
 const MenuWordmark = ({ open }: { open: boolean }) => (
-  <span className="inline-flex items-center font-mono text-[0.82rem] font-semibold uppercase leading-none tracking-[0.08em]">
+  <span className="inline-flex items-center font-mono text-[1rem] font-semibold uppercase leading-none tracking-[0.09em] sm:text-[1.06rem]">
     {/* Left rolling slot: M <-> CL (right-aligned so text hugs the morphing icon) */}
     <span className="relative inline-grid h-[1.15em] overflow-hidden text-right">
       <span
@@ -152,7 +152,7 @@ const MenuWordmark = ({ open }: { open: boolean }) => (
     <svg
       aria-hidden="true"
       viewBox="0 0 12 12"
-      className="mx-[0.08em] inline-block h-[1.02em] w-[1.02em] shrink-0 overflow-visible"
+      className="mx-[0.08em] inline-block h-[1.04em] w-[1.04em] shrink-0 overflow-visible"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
@@ -231,10 +231,14 @@ export const SiteHeader = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoSlot, setLogoSlot] = useState(2);
+  const [headerVisible, setHeaderVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const lastScrollY = useRef(0);
 
   const toggleMenu = () => {
     setMenuOpen((currentlyOpen) => {
       if (!currentlyOpen) {
+        setHeaderVisible(true);
         setLogoSlot((prev) => {
           const candidates = Array.from(
             { length: MOSAIC_TILE_COUNT },
@@ -249,7 +253,39 @@ export const SiteHeader = () => {
 
   useEffect(() => {
     setMenuOpen(false);
+    setHeaderVisible(true);
   }, [pathname]);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+    setScrolled(window.scrollY > 16);
+
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      setScrolled(y > 16);
+      if (menuOpen) {
+        setHeaderVisible(true);
+        lastScrollY.current = y;
+        return;
+      }
+      if (y < 24) {
+        setHeaderVisible(true);
+        lastScrollY.current = y;
+        return;
+      }
+      const delta = y - lastScrollY.current;
+      if (Math.abs(delta) < 6) return;
+      if (delta > 0 && y > 56) {
+        setHeaderVisible(false);
+      } else if (delta < 0) {
+        setHeaderVisible(true);
+      }
+      lastScrollY.current = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -269,10 +305,21 @@ export const SiteHeader = () => {
     };
   }, [menuOpen]);
 
+  const showHeader = headerVisible || menuOpen;
+
   return (
     <>
-      <header className="relative z-50 mx-auto w-full max-w-[68rem] px-6 pt-6 md:px-10 md:pt-8">
-        <div className="flex items-center justify-between gap-4">
+      <header
+        style={{ transitionTimingFunction: EASE }}
+        className={
+          "sticky top-0 z-50 w-full transition-[transform,background-color,border-color] duration-300 " +
+          (showHeader ? "translate-y-0 " : "-translate-y-full ") +
+          (scrolled && !menuOpen
+            ? "border-b border-dotted border-(--color-rule) bg-(--color-paper)/90 backdrop-blur-md"
+            : "border-b border-transparent bg-transparent")
+        }
+      >
+        <div className="mx-auto flex w-full max-w-[68rem] items-center justify-between gap-4 px-6 py-4 md:px-10 md:py-5">
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
@@ -306,9 +353,9 @@ export const SiteHeader = () => {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <ThemeToggle />
-            <span className="hidden md:inline-flex">
+          <div className="flex items-center gap-3">
+            <span className="hidden md:inline-flex items-center gap-3">
+              <ThemeToggle />
               <CommandHint />
             </span>
             <button
@@ -316,7 +363,7 @@ export const SiteHeader = () => {
               aria-label={menuOpen ? "close menu" : "open menu"}
               aria-expanded={menuOpen}
               onClick={toggleMenu}
-              className="inline-flex min-w-[4.5rem] cursor-pointer items-center justify-end py-1 text-(--color-ink) transition-colors hover:text-(--color-accent) md:hidden"
+              className="inline-flex min-w-[5.4rem] cursor-pointer items-center justify-end py-1 text-(--color-ink) transition-colors hover:text-(--color-accent) md:hidden"
             >
               <MenuWordmark open={menuOpen} />
             </button>
@@ -386,7 +433,10 @@ export const SiteHeader = () => {
           }
         >
           <FooterSocialIcons />
-          <p>© {new Date().getFullYear()} solomon adzape</p>
+          <div className="flex items-center justify-between gap-4">
+            <p>© {new Date().getFullYear()} solomon adzape</p>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </>
