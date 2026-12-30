@@ -7,34 +7,30 @@ type Props = {
   wide?: boolean;
 };
 
-const PATTERN_BY_SLUG: Record<string, { file: string; pos: string }> = {
-  pond: { file: "/patterns/pattern-1.png", pos: "20% 30%" },
-  workbench: { file: "/patterns/pattern-2.png", pos: "50% 40%" },
-  kai: { file: "/patterns/pattern-1.png", pos: "75% 65%" },
-  wwz: { file: "/patterns/pattern-2.png", pos: "15% 75%" },
-  "call-bs": { file: "/patterns/pattern-1.png", pos: "45% 15%" },
-  decode: { file: "/patterns/pattern-2.png", pos: "80% 25%" },
+const POS_BY_SLUG: Record<string, string> = {
+  pond: "15% 25%",
+  workbench: "70% 20%",
+  kai: "30% 75%",
+  wwz: "85% 70%",
+  "call-bs": "50% 45%",
+  decode: "10% 80%",
 };
 
 const hashSlug = (slug: string) =>
   [...slug].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
 
 /**
- * Renders the organic wave pattern (`pattern-1.png` / `pattern-2.png` derived
- * from `pattern.jpg` and `pattern2.png`) tinted via CSS `mask-image` to lighter
- * versions of each project's `--project-color`.
+ * Renders the vectorized organic wave pattern (`/patterns/pattern.svg`)
+ * tinted via CSS `mask-image` to lighter versions of each project's
+ * `--project-color`.
  */
 export const CardDoodlePattern = ({ slug, wide = false }: Props) => {
-  const mapped = PATTERN_BY_SLUG[slug];
   const hash = hashSlug(slug);
-  const file =
-    mapped?.file ??
-    (hash % 2 === 0 ? "/patterns/pattern-1.png" : "/patterns/pattern-2.png");
-  const pos = mapped?.pos ?? `${(hash * 17) % 100}% ${(hash * 31) % 100}%`;
+  const pos = POS_BY_SLUG[slug] ?? `${(hash * 17) % 100}% ${(hash * 31) % 100}%`;
 
   const maskStyle: CSSProperties = {
-    maskImage: `url("${file}")`,
-    WebkitMaskImage: `url("${file}")`,
+    maskImage: 'url("/patterns/pattern.svg")',
+    WebkitMaskImage: 'url("/patterns/pattern.svg")',
     maskRepeat: "no-repeat",
     WebkitMaskRepeat: "no-repeat",
     maskPosition: wide ? "top center" : pos,
