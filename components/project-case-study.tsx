@@ -132,7 +132,7 @@ const ProjectProse = ({
         li: (props) => (
           <li
             {...props}
-            className="grid grid-cols-[1ch_minmax(0,1fr)] gap-2 text-[1.02rem] leading-relaxed text-(--color-ink-soft) before:content-['·'] before:text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
+            className="relative pl-4 text-[1.02rem] leading-relaxed text-(--color-ink-soft) before:absolute before:left-0 before:content-['·'] before:text-(--color-ink-soft) [&_a]:text-(--color-ink) [&_strong]:font-semibold [&_strong]:text-(--color-ink)"
           />
         ),
         a: (props) => (
