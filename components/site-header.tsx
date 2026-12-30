@@ -20,45 +20,122 @@ const NAV: { label: string; href: string }[] = [
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
 /**
- * Stylized all-caps MENU / CLOSE wordmark trigger:
- * - Closed: M [≡] N U  (bigger 3-bar hamburger icon replacing the E)
- * - Open:   C L [×] S E (X icon replacing the O)
+ * Kinetic all-caps MENU <-> CLOSE trigger:
+ * - Left slot rolls `M` <-> `CL`
+ * - Center SVG morphs the 3 hamburger bars (`≡`) directly into `×`
+ * - Right slot counter-rolls `NU` <-> `SE`
  */
-const MenuWordmark = ({ open }: { open: boolean }) =>
-  open ? (
-    <span className="inline-flex items-center font-mono text-[0.82rem] font-semibold uppercase tracking-[0.08em]">
-      <span>CL</span>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 12 12"
-        className="mx-[0.06em] inline-block h-[1.02em] w-[1.02em] shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinecap="round"
+const MenuWordmark = ({ open }: { open: boolean }) => (
+  <span className="inline-flex items-center font-mono text-[0.82rem] font-semibold uppercase leading-none tracking-[0.08em]">
+    {/* Left rolling slot: M <-> CL (right-aligned so text hugs the morphing icon) */}
+    <span className="relative inline-grid h-[1.15em] overflow-hidden text-right">
+      <span
+        aria-hidden={open}
+        style={{ transitionTimingFunction: EASE }}
+        className={
+          "col-start-1 row-start-1 inline-flex items-center justify-end transition-all duration-300 " +
+          (open
+            ? "-translate-y-full opacity-0 blur-[1px]"
+            : "translate-y-0 opacity-100 blur-0")
+        }
       >
-        <path d="M1.4 1.4L10.6 10.6M10.6 1.4L1.4 10.6" />
-      </svg>
-      <span>SE</span>
-    </span>
-  ) : (
-    <span className="inline-flex items-center font-mono text-[0.82rem] font-semibold uppercase tracking-[0.08em]">
-      <span>M</span>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 12 12"
-        className="mx-[0.08em] inline-block h-[1.02em] w-[1.02em] shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
+        M
+      </span>
+      <span
+        aria-hidden={!open}
+        style={{ transitionTimingFunction: EASE }}
+        className={
+          "col-start-1 row-start-1 inline-flex items-center justify-end transition-all duration-300 " +
+          (open
+            ? "translate-y-0 opacity-100 blur-0"
+            : "translate-y-full opacity-0 blur-[1px]")
+        }
       >
-        <path d="M1 2H11M1 6H11M1 10H11" />
-      </svg>
-      <span>NU</span>
+        CL
+      </span>
     </span>
-  );
+
+    {/* Center morphing glyph: 3-bar hamburger (≡) <-> cross (×) */}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 12"
+      className="mx-[0.08em] inline-block h-[1.02em] w-[1.02em] shrink-0 overflow-visible"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    >
+      <line
+        x1="1"
+        y1="6"
+        x2="11"
+        y2="6"
+        style={{
+          transformOrigin: "6px 6px",
+          transitionTimingFunction: EASE,
+          transform: open ? "rotate(45deg)" : "translateY(-3.8px)",
+        }}
+        className="transition-transform duration-300"
+      />
+      <line
+        x1="1"
+        y1="6"
+        x2="11"
+        y2="6"
+        style={{
+          transformOrigin: "6px 6px",
+          transitionTimingFunction: EASE,
+          transform: open ? "scaleX(0)" : "scaleX(1)",
+          opacity: open ? 0 : 1,
+        }}
+        className="transition-[transform,opacity] duration-250"
+      />
+      <line
+        x1="1"
+        y1="6"
+        x2="11"
+        y2="6"
+        style={{
+          transformOrigin: "6px 6px",
+          transitionTimingFunction: EASE,
+          transform: open ? "rotate(-45deg)" : "translateY(3.8px)",
+        }}
+        className="transition-transform duration-300"
+      />
+    </svg>
+
+    {/* Right counter-rolling slot: NU <-> SE */}
+    <span className="relative inline-grid h-[1.15em] overflow-hidden text-left">
+      <span
+        aria-hidden={open}
+        style={{ transitionTimingFunction: EASE }}
+        className={
+          "col-start-1 row-start-1 inline-flex items-center justify-start transition-all duration-300 " +
+          (open
+            ? "translate-y-full opacity-0 blur-[1px]"
+            : "translate-y-0 opacity-100 blur-0")
+        }
+      >
+        NU
+      </span>
+      <span
+        aria-hidden={!open}
+        style={{ transitionTimingFunction: EASE }}
+        className={
+          "col-start-1 row-start-1 inline-flex items-center justify-start transition-all duration-300 " +
+          (open
+            ? "translate-y-0 opacity-100 blur-0"
+            : "-translate-y-full opacity-0 blur-[1px]")
+        }
+      >
+        SE
+      </span>
+    </span>
+  </span>
+);
 
 export const SiteHeader = () => {
   const pathname = usePathname();
@@ -86,36 +163,20 @@ export const SiteHeader = () => {
     };
   }, [menuOpen]);
 
-  const brandMark = (
-    <Link
-      href="/"
-      onClick={() => setMenuOpen(false)}
-      className="group inline-flex items-center gap-2.5 text-(--color-ink) transition-colors hover:text-(--color-accent)"
-    >
-      <Avatar size={30} />
-      <span className="font-brand text-[1.9rem] leading-none tracking-[0.02em]">
-        solenoid
-      </span>
-    </Link>
-  );
-
-  const mobileTrigger = (open: boolean) => (
-    <button
-      type="button"
-      aria-label={open ? "close menu" : "open menu"}
-      aria-expanded={open}
-      onClick={() => setMenuOpen((v) => !v)}
-      className="inline-flex min-w-[4.5rem] cursor-pointer items-center justify-end py-1 text-(--color-ink) transition-colors hover:text-(--color-accent) md:hidden"
-    >
-      <MenuWordmark open={open} />
-    </button>
-  );
-
   return (
     <>
-      <header className="relative z-30 mx-auto w-full max-w-[68rem] px-6 pt-6 md:px-10 md:pt-8">
+      <header className="relative z-50 mx-auto w-full max-w-[68rem] px-6 pt-6 md:px-10 md:pt-8">
         <div className="flex items-center justify-between gap-4">
-          {brandMark}
+          <Link
+            href="/"
+            onClick={() => setMenuOpen(false)}
+            className="group inline-flex items-center gap-2.5 text-(--color-ink) transition-colors hover:text-(--color-accent)"
+          >
+            <Avatar size={30} />
+            <span className="font-brand text-[1.9rem] leading-none tracking-[0.02em]">
+              solenoid
+            </span>
+          </Link>
 
           <nav
             aria-label="primary"
@@ -144,38 +205,34 @@ export const SiteHeader = () => {
             <span className="hidden md:inline-flex">
               <CommandHint />
             </span>
-            {mobileTrigger(false)}
+            <button
+              type="button"
+              aria-label={menuOpen ? "close menu" : "open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+              className="inline-flex min-w-[4.5rem] cursor-pointer items-center justify-end py-1 text-(--color-ink) transition-colors hover:text-(--color-accent) md:hidden"
+            >
+              <MenuWordmark open={menuOpen} />
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Full-page fading mobile menu overlay with an identical pinned top bar
-          so the underlying page never shifts and M≡NU / CL×SE stay at the exact
-          same coordinates. */}
       <div
         aria-hidden={!menuOpen}
+        style={{ transitionTimingFunction: EASE }}
         className={
-          "fixed inset-0 z-50 flex flex-col justify-between bg-(--color-paper) transition-opacity duration-200 ease-out md:hidden " +
+          "fixed inset-0 z-40 flex flex-col justify-between bg-(--color-paper) px-6 pb-8 pt-28 transition-opacity duration-350 md:hidden " +
           (menuOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0")
         }
       >
-        <div className="mx-auto w-full max-w-[68rem] px-6 pt-6">
-          <div className="flex items-center justify-between gap-4">
-            {brandMark}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <ThemeToggle />
-              {mobileTrigger(true)}
-            </div>
-          </div>
-        </div>
-
         <nav
           aria-label="mobile primary"
-          className="my-auto flex flex-col gap-4 px-6"
+          className="my-auto flex flex-col gap-4"
         >
-          {NAV.map((item) => {
+          {NAV.map((item, index) => {
             const active = isActive(pathname, item.href);
             return (
               <Link
@@ -184,8 +241,15 @@ export const SiteHeader = () => {
                 tabIndex={menuOpen ? 0 : -1}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
+                style={{
+                  transitionTimingFunction: EASE,
+                  transitionDelay: menuOpen ? `${index * 45 + 60}ms` : "0ms",
+                }}
                 className={
-                  "font-display text-[clamp(2rem,9vw,3rem)] font-semibold lowercase leading-[1.15] tracking-[-0.025em] transition-colors duration-150 " +
+                  "font-display text-[clamp(2rem,9vw,3rem)] font-semibold lowercase leading-[1.15] tracking-[-0.025em] transition-[opacity,transform,color] duration-350 " +
+                  (menuOpen
+                    ? "translate-y-0 opacity-100 "
+                    : "translate-y-3 opacity-0 ") +
                   (active
                     ? "text-(--color-accent)"
                     : "text-(--color-ink-soft) hover:text-(--color-ink)")
@@ -197,11 +261,20 @@ export const SiteHeader = () => {
           })}
         </nav>
 
-        <div className="mx-auto w-full max-w-[68rem] px-6 pb-8">
-          <div className="flex flex-col gap-4 border-t border-dotted border-(--color-rule) pt-6 text-[0.78rem] text-(--color-ink-soft)">
-            <FooterSocialIcons />
-            <p>© {new Date().getFullYear()} solomon adzape</p>
-          </div>
+        <div
+          style={{
+            transitionTimingFunction: EASE,
+            transitionDelay: menuOpen ? "240ms" : "0ms",
+          }}
+          className={
+            "flex flex-col gap-4 border-t border-dotted border-(--color-rule) pt-6 text-[0.78rem] text-(--color-ink-soft) transition-[opacity,transform] duration-350 " +
+            (menuOpen
+              ? "translate-y-0 opacity-100"
+              : "translate-y-2 opacity-0")
+          }
+        >
+          <FooterSocialIcons />
+          <p>© {new Date().getFullYear()} solomon adzape</p>
         </div>
       </div>
     </>
