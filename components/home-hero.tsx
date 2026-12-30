@@ -1,4 +1,5 @@
-import { Avatar } from "./avatar";
+import Image from "next/image";
+
 import { IntroCopy } from "./intro-copy";
 
 export const HomeHero = () => {
@@ -7,8 +8,15 @@ export const HomeHero = () => {
       <h1 className="page-title md:col-span-11">
         <span className="block text-(--color-ink-soft)">
           hey, i&apos;m{" "}
-          <span className="inline-flex items-center gap-[0.2em] whitespace-nowrap align-baseline text-(--color-ink)">
-            <Avatar size={44} className="-rotate-6" />
+          <span className="whitespace-nowrap text-(--color-ink)">
+            <Image
+              src="/avatar.jpeg"
+              alt="Solomon Adzape"
+              width={88}
+              height={88}
+              priority
+              className="mr-[0.2em] inline-block h-[1.08em] w-[1.08em] -rotate-6 rounded-full object-cover align-[-0.18em]"
+            />
             solomon.
           </span>
         </span>

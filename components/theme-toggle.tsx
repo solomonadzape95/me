@@ -76,11 +76,11 @@ export const ThemeToggle = () => {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-      title={`Current theme: ${theme}`}
+      title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
       className="cursor-pointer px-1.5 py-1 font-mono text-[0.74rem] uppercase tracking-[0.06em] text-(--color-ink-soft) transition-colors hover:text-(--color-accent)"
     >
-      <span className="theme-label-light">light</span>
       <span className="theme-label-dark">dark</span>
+      <span className="theme-label-light">light</span>
     </button>
   );
 };

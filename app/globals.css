@@ -196,27 +196,26 @@ body {
   }
 }
 
-/* Zero-flash ThemeToggle label visibility: displays current theme ("light" /
-   "dark") immediately from [data-theme] and prefers-color-scheme before React
-   hydrates. */
+/* Zero-flash ThemeToggle action label: in light mode show "DARK" (switch to
+   dark); in dark mode show "LIGHT" (switch to light). */
 .theme-label-dark {
-  display: none;
+  display: inline;
 }
 .theme-label-light {
-  display: inline;
+  display: none;
 }
 :root[data-theme="dark"] .theme-label-dark {
-  display: inline;
+  display: none;
 }
 :root[data-theme="dark"] .theme-label-light {
-  display: none;
+  display: inline;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .theme-label-dark {
-    display: inline;
+    display: none;
   }
   :root:not([data-theme]) .theme-label-light {
-    display: none;
+    display: inline;
   }
 }
 
