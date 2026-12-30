@@ -35,89 +35,77 @@ const EXPERIENCE = [
 export default function AboutPage() {
   return (
     <SiteShell>
-      <header className="space-y-5">
-        <h1 className="page-title">a little about me.</h1>
-      </header>
+      <div className="space-y-12">
+        <header className="space-y-7">
+          <h1 className="page-title">a little about me.</h1>
+          <div className="prose-lead max-w-[66ch] space-y-5">
+            <p>
+              i&apos;m <SolenoidName />, a <strong>cs grad</strong> from
+              nigeria. i like <strong>solving problems</strong> and{" "}
+              <strong>good design</strong>.
+            </p>
+            <p>
+              lately i&apos;ve been building{" "}
+              <InlineMark
+                src="/content/projects/pond/logo.svg"
+                href="/projects/pond"
+                alt="pond"
+                darkBackdrop
+              >
+                pond
+              </InlineMark>
+              ,{" "}
+              <InlineMark
+                src="/content/projects/workbench/logo.svg"
+                href="/projects/workbench"
+                alt="workbench"
+              >
+                workbench
+              </InlineMark>
+              ,{" "}
+              <InlineMark
+                src="/content/projects/kai/logo.png"
+                href="/projects/kai"
+                alt="kai"
+              >
+                kai
+              </InlineMark>
+              , and{" "}
+              <InlineMark
+                src="/content/projects/wwz/logo.png"
+                href="/projects/wwz"
+                alt="word war z"
+              >
+                word war z
+              </InlineMark>
+              . i also build <strong>hardware</strong> products and contribute
+              to <strong>foss</strong>.
+            </p>
+            <p>
+              previously i animated lessons at{" "}
+              <InlineMark
+                src={accavePng}
+                href="https://accave.com"
+                alt="accave"
+              >
+                accave
+              </InlineMark>{" "}
+              and built software at its parent company{" "}
+              <InlineMark
+                src={listaccPng}
+                href="https://listacc.com"
+                alt="listacc"
+              >
+                listacc
+              </InlineMark>
+              . when i&apos;m not building, i&apos;m into{" "}
+              <strong>football</strong>, <strong>learning random stuff</strong>,{" "}
+              <strong>music</strong>, and <strong>chess</strong>.
+            </p>
+          </div>
+        </header>
 
-      <Section label="bio">
-        <div className="prose-lead max-w-[66ch] space-y-5">
-          <p>
-            i&apos;m <SolenoidName />, a <strong>cs grad</strong> from nigeria.
-            i like <strong>solving problems</strong> and{" "}
-            <strong>good design</strong>.
-          </p>
-          <p>
-            lately i&apos;ve been building{" "}
-            <InlineMark
-              src="/content/projects/pond/logo.svg"
-              href="/projects/pond"
-              alt="pond"
-              darkBackdrop
-            >
-              pond
-            </InlineMark>
-            ,{" "}
-            <InlineMark
-              src="/content/projects/workbench/logo.svg"
-              href="/projects/workbench"
-              alt="workbench"
-            >
-              workbench
-            </InlineMark>
-            ,{" "}
-            <InlineMark
-              src="/content/projects/kai/logo.png"
-              href="/projects/kai"
-              alt="kai"
-            >
-              kai
-            </InlineMark>
-            , and{" "}
-            <InlineMark
-              src="/content/projects/wwz/logo.png"
-              href="/projects/wwz"
-              alt="word war z"
-            >
-              word war z
-            </InlineMark>
-            . i also build <strong>hardware</strong> products and contribute to{" "}
-            <strong>foss</strong>.
-          </p>
-          <p>
-            previously i animated lessons at{" "}
-            <InlineMark src={accavePng} href="https://accave.com" alt="accave">
-              accave
-            </InlineMark>{" "}
-            and built software at its parent company{" "}
-            <InlineMark
-              src={listaccPng}
-              href="https://listacc.com"
-              alt="listacc"
-            >
-              listacc
-            </InlineMark>
-            . when i&apos;m not building, i&apos;m into{" "}
-            <span className="whitespace-nowrap">
-              ⚽ <strong>football</strong>
-            </span>
-            ,{" "}
-            <span className="whitespace-nowrap">
-              🧠 <strong>learning random stuff</strong>
-            </span>
-            ,{" "}
-            <span className="whitespace-nowrap">
-              🎵 <strong>music</strong>
-            </span>
-            , and{" "}
-            <span className="whitespace-nowrap">
-              ♟️ <strong>chess</strong>
-            </span>
-            .
-          </p>
-        </div>
-      </Section>
-
-      <Section label="experience">
+        <Section label="experience">
         <div className="space-y-4">
           {EXPERIENCE.map((item) => (
             <a
@@ -150,7 +138,8 @@ export default function AboutPage() {
             </a>
           ))}
         </div>
-      </Section>
+        </Section>
+      </div>
     </SiteShell>
   );
 }

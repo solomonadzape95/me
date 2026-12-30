@@ -15,7 +15,7 @@ export const SiteShell = ({
   <div
     className={
       fullWidth
-        ? "w-full px-4 pt-2 sm:px-6 md:pt-4 lg:px-8"
+        ? "w-full px-4 pt-5 sm:px-6 md:pt-8 lg:px-8"
         : "mx-auto w-full max-w-[68rem] px-6 pt-8 md:px-10 md:pt-14"
     }
   >

@@ -6,7 +6,6 @@ import "./globals.css";
 
 import { CommandPaletteMount } from "@/components/command-palette-mount";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
-import { MobileNav } from "@/components/mobile-nav";
 import { RouteAnimator } from "@/components/route-animator";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -164,7 +163,6 @@ export default function RootLayout({
           <RouteAnimator>{children}</RouteAnimator>
         </main>
         <SiteFooter />
-        <MobileNav />
         <AnalyticsTracker />
         <CommandPaletteMount />
         <Script

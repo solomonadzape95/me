@@ -140,14 +140,11 @@ const ProjectProse = ({
             {...props}
             target="_blank"
             rel="noreferrer"
-            className="inline rounded-[4px] px-0.5 -mx-0.5 font-medium text-(--color-ink) underline decoration-(--color-accent) decoration-[1.5px] underline-offset-[3px] transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) after:ml-0.5 after:inline-block after:text-[0.78em] after:text-(--color-accent) after:content-['↗']"
+            className="inline rounded-[4px] px-0.5 -mx-0.5 font-semibold text-(--color-ink) underline decoration-(--color-accent) decoration-[1.5px] underline-offset-[3px] transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) after:ml-0.5 after:inline-block after:text-[0.78em] after:text-(--color-accent) after:content-['↗']"
           />
         ),
         code: (props) => (
-          <code
-            {...props}
-            className="rounded-[4px] border border-(--color-rule) bg-(--color-surface) px-1.5 py-0.5 font-mono text-[0.84em] text-(--color-ink)"
-          />
+          <code {...props} className="font-semibold text-(--color-ink)" />
         ),
         strong: (props) => (
           <strong {...props} className="font-semibold text-(--color-ink)" />
@@ -386,7 +383,6 @@ export const ProjectCaseStudy = ({
 }: Props) => {
   const [tldr, setTldr] = useState(false);
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
-  const [activeSection, setActiveSection] = useState("section-overview");
 
   const problemSection =
     sections.find((s) => s.heading.trim().toLowerCase() === "problem") ??
@@ -402,55 +398,8 @@ export const ProjectCaseStudy = ({
     (section, index) =>
       `section-${slugifyHeading(section.heading) || String(index + 1)}`,
   );
-  const storyIdsKey = storySectionIds.join(",");
 
   const shotBlocks = groupShots(shots);
-
-  const navItems = [
-    { id: "section-overview", label: "problem & solution" },
-    ...storySections.map((section, index) => ({
-      id: storySectionIds[index],
-      label: section.heading.toLowerCase(),
-    })),
-  ];
-
-  useEffect(() => {
-    if (tldr) return;
-    const ids = ["section-overview", ...storyIdsKey.split(",").filter(Boolean)];
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (elements.length === 0) return;
-
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        if (visible.size > 0) {
-          const firstVisible = ids.find((id) => visible.has(id));
-          if (firstVisible) setActiveSection(firstVisible);
-        }
-      },
-      { rootMargin: "-15% 0px -60% 0px", threshold: 0 },
-    );
-    elements.forEach((element) => observer.observe(element));
-
-    const onScroll = () => {
-      const doc = document.documentElement;
-      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
-        setActiveSection(ids[ids.length - 1]);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [tldr, storyIdsKey]);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -682,60 +631,6 @@ export const ProjectCaseStudy = ({
           </dl>
 
           <ProjectLinks project={project} />
-
-          {!tldr ? (
-            <nav
-              aria-label="article sections"
-              className="border-t border-(--color-rule) pt-5"
-            >
-              <p className="label-mono text-[0.66rem]">index</p>
-              <ul className="mt-3 space-y-1">
-                {navItems.map((item) => {
-                  const active = activeSection === item.id;
-                  return (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        aria-current={active ? "location" : undefined}
-                        onClick={(event) => {
-                          event.preventDefault();
-                          document
-                            .getElementById(item.id)
-                            ?.scrollIntoView({
-                              behavior: "smooth",
-                              block: "start",
-                            });
-                          setActiveSection(item.id);
-                          window.history.replaceState(
-                            null,
-                            "",
-                            `#${item.id}`,
-                          );
-                        }}
-                        className={
-                          "relative flex items-center py-0.5 pl-3 font-mono text-[0.78rem] leading-snug transition-colors " +
-                          (active
-                            ? "text-(--color-accent)"
-                            : "text-(--color-ink-soft) hover:text-(--color-ink)")
-                        }
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={
-                            "absolute left-0 top-0 h-full w-[2px] rounded-full transition-colors " +
-                            (active
-                              ? "bg-(--color-accent)"
-                              : "bg-transparent")
-                          }
-                        />
-                        {item.label}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          ) : null}
 
           <div className="border-t border-(--color-rule) pt-5">
             <Switch
