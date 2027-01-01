@@ -149,6 +149,15 @@ export default function RootLayout({
     >
       <head>
         <ThemeBootstrap />
+        <script
+          src="https://cdn.databuddy.cc/databuddy.js"
+          data-client-id="2783f0ad-018d-4eed-950d-b26e010eefb1"
+          data-track-outgoing-links="true"
+          data-track-web-vitals="true"
+          data-track-errors="true"
+          crossOrigin="anonymous"
+          async
+        />
       </head>
       <body className="font-body text-[1.0625rem] text-(--color-ink) bg-(--color-paper)">
         <script
