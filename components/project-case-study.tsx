@@ -217,6 +217,8 @@ const ProjectLinks = ({ project }: { project: CaseStudyProject }) => {
           target="_blank"
           rel="noreferrer"
           aria-label={`open ${project.name} live site`}
+          data-project-slug={project.slug}
+          data-analytics-role="live"
           className="inline-flex items-center gap-1.5 text-[0.92rem] font-medium text-(--color-ink) transition-colors hover:text-(--color-accent)"
         >
           <ArrowUpRight size={20} weight="bold" aria-hidden="true" />
@@ -229,6 +231,8 @@ const ProjectLinks = ({ project }: { project: CaseStudyProject }) => {
           target="_blank"
           rel="noreferrer"
           aria-label={`view ${project.name} source on github`}
+          data-project-slug={project.slug}
+          data-analytics-role="source"
           className="inline-flex items-center gap-1.5 text-[0.92rem] font-medium text-(--color-ink) transition-colors hover:text-(--color-accent)"
         >
           <GithubLogo size={20} weight="fill" aria-hidden="true" />

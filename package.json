@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@databuddy/sdk": "^3.12.41",
     "@phosphor-icons/react": "^2.1.10",
     "cmdk": "^1.1.1",
     "gray-matter": "^4.0.3",

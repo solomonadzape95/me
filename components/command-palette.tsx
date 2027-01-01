@@ -4,6 +4,8 @@ import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { trackDatabuddy } from "@/lib/analytics";
+
 type Slug = { slug: string; name: string };
 
 type Props = {
@@ -184,43 +186,62 @@ export const CommandPalette = ({ projects }: Props) => {
           </Command.Item>
           <Command.Item
             value="action open resume pdf"
-            onSelect={() =>
-              openExternal("/content/resume/resume.pdf")
-            }
+            onSelect={() => {
+              trackDatabuddy("resume_opened", { source: "command_palette" });
+              openExternal("/content/resume/resume.pdf");
+            }}
             className={ITEM_CLASS}
           >
             open resume pdf
           </Command.Item>
           <Command.Item
             value="action open github"
-            onSelect={() =>
-              openExternal("https://github.com/solomonadzape95")
-            }
+            onSelect={() => {
+              trackDatabuddy("contact_clicked", {
+                channel: "github",
+                source: "command_palette",
+              });
+              openExternal("https://github.com/solomonadzape95");
+            }}
             className={ITEM_CLASS}
           >
             open github
           </Command.Item>
           <Command.Item
             value="action open x twitter"
-            onSelect={() => openExternal("https://x.com/0xsolenoid")}
+            onSelect={() => {
+              trackDatabuddy("contact_clicked", {
+                channel: "x",
+                source: "command_palette",
+              });
+              openExternal("https://x.com/0xsolenoid");
+            }}
             className={ITEM_CLASS}
           >
             open x
           </Command.Item>
           <Command.Item
             value="action open discord"
-            onSelect={() =>
-              openExternal("https://discord.com/users/1146837971375505428")
-            }
+            onSelect={() => {
+              trackDatabuddy("contact_clicked", {
+                channel: "discord",
+                source: "command_palette",
+              });
+              openExternal("https://discord.com/users/1146837971375505428");
+            }}
             className={ITEM_CLASS}
           >
             open discord
           </Command.Item>
           <Command.Item
             value="action open linkedin"
-            onSelect={() =>
-              openExternal("https://www.linkedin.com/in/solomon-adzape/")
-            }
+            onSelect={() => {
+              trackDatabuddy("contact_clicked", {
+                channel: "linkedin",
+                source: "command_palette",
+              });
+              openExternal("https://www.linkedin.com/in/solomon-adzape/");
+            }}
             className={ITEM_CLASS}
           >
             open linkedin
@@ -229,6 +250,10 @@ export const CommandPalette = ({ projects }: Props) => {
             value="action email"
             onSelect={() =>
               run(() => {
+                trackDatabuddy("contact_clicked", {
+                  channel: "email",
+                  source: "command_palette",
+                });
                 window.location.href = "mailto:adzapesolomon@gmail.com";
               })
             }

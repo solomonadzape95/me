@@ -9,7 +9,7 @@ import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeBootstrap } from "@/components/theme-bootstrap";
-import { UMAMI_WEBSITE_ID } from "@/lib/analytics";
+import { DATABUDDY_CLIENT_ID, UMAMI_WEBSITE_ID } from "@/lib/analytics";
 
 const selera = localFont({
   src: "../public/fonts/selera-regular.ttf",
@@ -151,10 +151,16 @@ export default function RootLayout({
         <ThemeBootstrap />
         <script
           src="https://cdn.databuddy.cc/databuddy.js"
-          data-client-id="2783f0ad-018d-4eed-950d-b26e010eefb1"
+          data-client-id={DATABUDDY_CLIENT_ID}
           data-track-outgoing-links="true"
           data-track-web-vitals="true"
           data-track-errors="true"
+          crossOrigin="anonymous"
+          async
+        />
+        <script
+          src="https://cdn.databuddy.cc/replay.js"
+          data-client-id={DATABUDDY_CLIENT_ID}
           crossOrigin="anonymous"
           async
         />

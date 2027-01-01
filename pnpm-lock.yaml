@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@databuddy/sdk':
+        specifier: ^3.12.41
+        version: 3.12.41(next@16.2.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react@19.1.0)
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -69,6 +72,21 @@ packages:
   '@alloc/quick-lru@5.2.0':
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
     engines: {node: '>=10'}
+
+  '@databuddy/sdk@3.12.41':
+    resolution: {integrity: sha512-xCPiUc5wn/AD50qpmhRuDkOex2LWGU4g3zNqxLJgAhOIwDYNqHmnPbL6y6jY73NaLYFKLVkgLOKXnpPGlXPcMQ==}
+    hasBin: true
+    peerDependencies:
+      next: '>=13'
+      react: '>=18'
+      vue: '>=3.5'
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
+      vue:
+        optional: true
 
   '@emnapi/core@1.5.0':
     resolution: {integrity: sha512-sbP8GzB1WDzacS8fgNPpHlp6C9VZe+SJP3F90W9rLemaQj2PzIuTEl1qDOYQf58YIpyjViI24y9aPWCjEzY2cg==}
@@ -2480,6 +2498,11 @@ packages:
 snapshots:
 
   '@alloc/quick-lru@5.2.0': {}
+
+  '@databuddy/sdk@3.12.41(next@16.2.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0))(react@19.1.0)':
+    optionalDependencies:
+      next: 16.2.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      react: 19.1.0
 
   '@emnapi/core@1.5.0':
     dependencies:

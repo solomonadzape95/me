@@ -142,6 +142,8 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
                 rel="noreferrer"
                 aria-label={`${project.name} on GitHub`}
                 title="GitHub"
+                data-project-slug={project.slug}
+                data-analytics-role="source"
                 className="project-card-desc grid h-8 w-8 place-items-center rounded-full transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
               >
                 <GithubLogo size={17} weight="fill" />
@@ -154,6 +156,8 @@ export const ProjectCard = ({ project }: { project: ProjectCardData }) => {
                 rel="noreferrer"
                 aria-label={`Open ${project.name} live site`}
                 title="Live site"
+                data-project-slug={project.slug}
+                data-analytics-role="live"
                 className="project-card-desc grid h-8 w-8 place-items-center rounded-full transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:bg-(--color-accent-soft) focus-visible:text-(--color-accent)"
               >
                 <GlobeSimple size={17} weight="bold" />

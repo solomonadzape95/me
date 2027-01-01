@@ -94,6 +94,8 @@ export const FooterSocialIcons = ({ className = "" }: { className?: string }) =>
             target={item.newTab ? "_blank" : undefined}
             rel={item.newTab ? "noreferrer" : undefined}
             aria-label={item.label}
+            data-contact-channel={item.id}
+            data-contact-source="footer"
             style={
               {
                 "--social-brand": item.brand,

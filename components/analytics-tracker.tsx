@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+import { trackDatabuddy } from "@/lib/analytics";
+
 declare global {
   interface Window {
     umami?: {
@@ -120,6 +122,25 @@ export const AnalyticsTracker = () => {
         path: pathname,
         role,
       });
+
+      const contactChannel = anchor.dataset.contactChannel;
+      const contactSource = anchor.dataset.contactSource ?? "page";
+      if (contactChannel === "resume" || target.pathname.endsWith("/resume.pdf")) {
+        trackDatabuddy("resume_opened", { source: contactSource });
+      } else if (contactChannel) {
+        trackDatabuddy("contact_clicked", {
+          channel: contactChannel,
+          source: contactSource,
+        });
+      }
+
+      const projectSlug = anchor.dataset.projectSlug;
+      if (projectSlug && (role === "live" || role === "source")) {
+        trackDatabuddy("project_external_clicked", {
+          project: projectSlug,
+          destination: role,
+        });
+      }
     };
 
     document.addEventListener("click", onClick, true);

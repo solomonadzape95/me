@@ -87,6 +87,8 @@ const ProseSocialLink = ({
       href={item.href}
       target={item.newTab ? "_blank" : undefined}
       rel={item.newTab ? "noreferrer" : undefined}
+      data-contact-channel={item.id}
+      data-contact-source="social_links"
       className={INLINE_MARK_LINK_CLASS + " text-(--color-ink)"}
     >
       <Icon
